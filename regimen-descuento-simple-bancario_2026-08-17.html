@@ -48,6 +48,8 @@ window.MathJax = {
     --pastel-blue:#E7EEF7;
     --pastel-red:#F8E1DF;
     --pastel-green:#D9F0DF;
+    --chart-grid:#E4E9E7;
+    --chart-curve:#C7CFCC;
     --radius:4px;
     --serif:'Fraunces', Georgia, serif;
     --sans:'Source Sans 3', -apple-system, sans-serif;
@@ -59,18 +61,21 @@ window.MathJax = {
     --gold:#D9B24C; --gold-soft:#4A3F22; --teal:#5FC4B8; --teal-soft:#173A38;
     --line:#28394C; --line-strong:#3C5066;
     --pastel-gold:#3A3221; --pastel-teal:#16302D; --pastel-blue:#1A2A3E; --pastel-red:#3D2423; --pastel-green:#1B3626;
+    --chart-grid:var(--line); --chart-curve:var(--ink-soft);
   }
   html[data-theme="contraste"]{
     --ink:#000000; --ink-soft:#2E2E2E; --paper:#FFFFFF; --paper-alt:#EFEFEF; --paper-deep:#E2E2E2;
     --gold:#7A5900; --gold-soft:#FFE6A0; --teal:#00594E; --teal-soft:#CBEAE4;
     --line:#A6A6A6; --line-strong:#707070;
     --pastel-gold:#FFEFC2; --pastel-teal:#CFEEE8; --pastel-blue:#D6E4F5; --pastel-red:#F9D5D2; --pastel-green:#C6EBD0;
+    --chart-grid:var(--line); --chart-curve:var(--line-strong);
   }
   html[data-theme="sepia"]{
     --ink:#3B2F22; --ink-soft:#70604A; --paper:#F6EFDD; --paper-alt:#EFE4C9; --paper-deep:#E6D8B7;
     --gold:#9C6B26; --gold-soft:#E6CC93; --teal:#5C7B67; --teal-soft:#DCE5D3;
     --line:#DDCEA5; --line-strong:#C6B285;
     --pastel-gold:#F1E1B5; --pastel-teal:#DEE8D6; --pastel-blue:#E1E6EA; --pastel-red:#EBCFC2; --pastel-green:#CFE5C2;
+    --chart-grid:var(--line); --chart-curve:var(--line-strong);
   }
   *{box-sizing:border-box; font-feature-settings:"zero" 0; font-variant-numeric:normal;}
   html{scroll-behavior:smooth;}
@@ -1483,6 +1488,9 @@ window.MathJax = {
 .te1 .result-box .lbl{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:10.5px;letter-spacing:0.1em;color:var(--gold-bright);text-transform:uppercase;margin-bottom:8px;}
 .te1 .result-box .val{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;color:var(--parchment);}
 .te1 .subresults{display:flex;flex-direction:column;gap:10px;}
+.te1 .te1-pivote{opacity:.5;}
+.te1 .te1-pivote-nota{font-size:12px;font-style:italic;color:var(--ink-soft);}
+
 .te1 .subresults .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px;}
 .te1 .subresults .row span:first-child{color:var(--parchment-dim);}
 .te1 .subresults .row span:last-child{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;}
@@ -1706,12 +1714,29 @@ table.data tr.escenario-valido td, table.data tr.escenario-valido:hover td{backg
 #mdc-fs-2.abierta .ledger-body > :nth-child(5){grid-column:1 / 4; grid-row:3; margin-top:0 !important;}
 #mdc-fs-2.abierta .ledger-body > :nth-child(6){grid-column:1 / 4; grid-row:4; min-height:0;}
 #mdc-fs-2.abierta .ledger-body > :nth-child(7){grid-column:1 / 4; grid-row:5;}
+/* Veredictos en pantalla completa: compactos, uno al lado del otro, sin achicarse sobre el gráfico */
+.mdc-fs.abierta > *{flex-shrink:0;}
+.mdc-fs.abierta > .ledger-body{flex:1 1 auto;}
+.mdc-fs.abierta #mdc-mov-warning, .mdc-fs.abierta #mdc-shift-warning{display:grid; grid-template-columns:1fr 1fr; column-gap:10px; font-family:var(--sans); padding:0 16px;}
+.mdc-fs.abierta #mdc-shift-warning{padding:0;}
+.mdc-fs.abierta #mdc-shift-warning > p{grid-column:1 / 3;}
+.mdc-fs.abierta .verdict{margin-top:6px; padding:8px 10px; font-size:.82rem;}
+.mdc-fs.abierta .verdict .scen-table{font-size:.75rem; margin-top:6px;}
 /* Ceros sin punto ni barra en todo el documento (texto y fórmulas) */
 html, body, input, select, button, mjx-container{
   font-feature-settings:"zero" 0 !important;
   -webkit-font-feature-settings:"zero" 0 !important;
   font-variant-numeric:normal !important;
 }
+  .mdc-modo{margin:18px 0 6px; padding:12px 14px; border:1px solid var(--line); border-radius:8px; background:var(--paper-alt);}
+  .mdc-modo-q{margin:0 0 8px; font-weight:700; color:var(--ink); font-size:.92rem;}
+  .mdc-modo-nota{margin:8px 0 0; font-size:.85rem; color:var(--ink-soft);}
+  /* ---------- veredictos de una parametrización ---------- */
+  .verdict{margin:12px 0 0; padding:12px 14px; border-radius:8px; border:1px solid var(--teal); background:var(--pastel-teal); font-size:.92rem; color:var(--ink); line-height:1.55;}
+  .verdict.bad{border-color:var(--gold); background:var(--pastel-gold);}
+  .verdict-title{font-weight:700; margin-bottom:4px;}
+  .verdict .scen-table{margin:10px 0 0; font-size:.85rem;}
+  .verdict .scen-table tr.scen-hit td{background:var(--gold-soft); font-weight:700;}
 </style>
 <script>
 (function(){
@@ -2803,8 +2828,8 @@ html, body, input, select, button, mjx-container{
           <option>Semestral</option>
           <option>Cuatrimestral</option>
           <option>Trimestral</option>
-          <option selected>Mensual</option>
           <option>Bimestral</option>
+          <option selected>Mensual</option>
           <option value="Otro">Otro (en días)</option>
         </select>
       </div>
@@ -2826,24 +2851,26 @@ html, body, input, select, button, mjx-container{
   <div class="card">
     <div class="card-title"><span class="card-num">2</span>Plazo de la operación financiera</div>
     <div class="card-desc">El plazo n para el cual se calcula la equivalencia (aplica a ambas tasas, dato y a obtener).</div>
+    <div class="install-hint" style="margin:0 0 14px;">Dentro del RDSB, el plazo de la operación no interviene en la equivalencia de tasas. Se habilita al relacionar tasas de distintos regímenes.</div>
     <div class="grid">
-      <div class="field">
+      <div class="field disabled">
         <label>Plazo n</label>
-        <input type="number" id="te1_op_n" value="90" step="0.0001">
+        <input type="number" id="te1_op_n" value="1" step="0.0001" disabled>
       </div>
-      <div class="field">
+      <div class="field disabled">
         <label>Unidad del plazo</label>
-        <select id="te1_op_unidad">
+        <select id="te1_op_unidad" disabled>
           <option>Año</option>
           <option>Semestre</option>
           <option>Cuatrimestre</option>
           <option>Trimestre</option>
           <option>Bimestre</option>
           <option>Mes</option>
-          <option value="Día" selected>Otro (en días)</option>
+          <option value="Día">Otro (en días)</option>
         </select>
-        <div class="hint">De mes a año, los plazos se relacionan como ciclos. Si el plazo viene en días, elegí "Otro (en días)" y cargá la cantidad de días en "Plazo n".</div>
       </div>
+    </div>
+    <div class="grid">
       <div class="field" id="te1_anio_dias_wrap">
         <label>Días del año</label>
         <input type="number" id="te1_anio_dias" value="365" min="1" step="1">
@@ -2963,8 +2990,9 @@ html, body, input, select, button, mjx-container{
         <div class="val" id="te1_r_final">—</div>
         <div class="formula-block" id="te1_r_formula"></div>
       </div>
-      <div class="subresults">
-        <div class="row"><span>Tasa pivote i (efectiva anual, interés compuesto)</span><span id="te1_r_pivot">—</span></div>
+      <div class="subresults te1-pivote">
+        <div class="te1-pivote-nota">Se usa al relacionar tasas de distintos regímenes; dentro del RDSB no interviene.</div>
+        <div class="row"><span>Tasa de referencia interna</span><span id="te1_r_pivot">—</span></div>
         <div class="row"><span>Plazo de la tasa dato (períodos/año, py_bt)</span><span id="te1_r_pybt">—</span></div>
         <div class="row"><span>Plazo de capitalización dato (py_bc)</span><span id="te1_r_pybc">—</span></div>
         <div class="row"><span>Plazo de la operación en años (n)</span><span id="te1_r_nyears">—</span></div>
@@ -2975,7 +3003,7 @@ html, body, input, select, button, mjx-container{
   </div>
 </div>
 
-<footer>MOTOR: régimen pivote = interés compuesto efectivo anual (i). Toda tasa dato se normaliza a i según su régimen, tipo, carácter y plazos; desde i se deriva la tasa pedida en la hoja "3. Tasa a obtener", reexpresada en su plazo/capitalización, para el mismo plazo de operación n.</footer>
+<footer>MOTOR: dentro del RDSB, la tasa equivalente se obtiene en forma directa, porque la tasa es proporcional al plazo. La tasa de referencia interna solo se usa al relacionar tasas de distintos regímenes.</footer>
 
 
           </div>
@@ -3072,8 +3100,8 @@ html, body, input, select, button, mjx-container{
           <option>Semestral</option>
           <option>Cuatrimestral</option>
           <option>Trimestral</option>
-          <option selected>Mensual</option>
           <option>Bimestral</option>
+          <option selected>Mensual</option>
           <option value="Otro">Otro (en días)</option>
         </select>
       </div>
@@ -3265,7 +3293,7 @@ html, body, input, select, button, mjx-container{
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-        <p>En la sección 05 viste cómo cambia el capital actual cuando se dejan fijas dos variables y varía la tercera, con los datos de las tablas. Esta calculadora hace un análisis del mismo tipo, pero con los valores que vos elijas, y te permite recorrer la variable independiente libre de forma continua, con un control deslizante, en lugar de saltar de un valor a otro.</p>
+        <p>En la sección 05 viste cómo cambia el capital actual cuando se dejan fijas dos variables y varía la tercera, con los datos de las tablas. Esta calculadora hace un análisis del mismo tipo, pero con los valores que vos elijas: podés cargar tus propios parámetros o recorrer la variable independiente libre de forma continua, con una barra deslizante, en lugar de saltar de un valor a otro.</p>
         <p class="plain-intro">La fórmula madre del RDSB es la función valor actual, que vincula 4 variables a la vez (C₀, Cₙ, d, n). Pero un gráfico fácil de representar en una superficie plana (en un papel) solo tiene 2 dimensiones. La salida: elegir como resultado a la función valor actual (C₀), dejar fijas dos de las otras tres variables y dejar libre una sola, para poder graficar cómo responde el resultado, es decir, la función, ante los cambios de esa única variable.</p>
         <p>Es la misma pregunta que te hiciste en la sección 05 con el documento descontado: ¿qué pasaría si cambiamos solo una cosa? Con la función valor actual, el resultado es C₀: se dejan fijas dos de las otras tres variables (Cₙ, d, n) y se deja libre una sola, para ver cómo responde C₀ ante ella. Pero, como se explica a continuación, en el marco teórico del RDSB, tomar una variable distinta de C₀ como variable resultado es matemáticamente correcto, a partir de un despeje. En ese caso se reasignan los roles matemáticos, pero no los financieros, porque la única función de esta unidad temática es la función valor actual, cuyo resultado es C₀.</p>
 
@@ -3371,10 +3399,10 @@ html, body, input, select, button, mjx-container{
           </div>
         </div>
 
-        <p class="soft">Los campos de <b>y</b> y <b>z</b> son el punto de partida para ambos gráficos: el Gráfico 1 los usa como valores fijos "de fondo", y el Gráfico 2 los toma como el "antes" del desplazamiento, siempre en vivo, reflejando lo último que hayas cargado acá. El "nuevo valor" que cargues en el Gráfico 2 nunca modifica estos campos: para cambiar el punto de partida hay que editarlo acá, a mano. Las barras deslizadoras solo están disponibles arriba de cada gráfico, para la variable que se explora ahí.</p>
+        <p class="soft">Los valores que cargás acá para <b>x</b>, <b>y</b> y <b>z</b> definen el <b>caso base</b>, el punto de partida de ambos gráficos: el Gráfico 1 arranca en el valor de x y usa y y z como valores fijos "de fondo", y el Gráfico 2 toma y y z como el "antes" del desplazamiento, siempre en vivo, reflejando lo último que hayas cargado acá. Lo que cambies dentro de cada gráfico nunca modifica estos campos: para cambiar el caso base hay que editarlo acá, a mano. Las barras deslizantes, si elegís usarlas, están arriba de cada gráfico, para la variable que se explora ahí.</p>
 
         <div class="callout">
-          <b>Antes de usar esta calculadora con un caso concreto:</b> esta calculadora trabaja con el caso genérico, donde se asume que la tasa y el plazo ya están sincronizados (misma unidad de tiempo) y que el producto d · n está dentro del dominio de trabajo válido, 0 < d · n < 1 (el límite de aplicabilidad que vimos en la sección 04). Antes de usarla para un caso concreto, asegurate de esas dos condiciones; de lo contrario, los gráficos van a mostrar una relación matemática correcta, pero que no corresponde a la operación real que estás analizando.
+          <b>Antes de usar esta calculadora con un caso concreto:</b> esta calculadora trabaja con el caso genérico, donde se asume que la tasa y el plazo ya están sincronizados (misma unidad de tiempo). Antes de usarla para un caso concreto, asegurate de esa condición; de lo contrario, los gráficos van a mostrar una relación matemática correcta, pero que no corresponde a la operación real que estás analizando. Además, debajo de cada gráfico vas a ver dos veredictos sobre los valores cargados: si existe respuesta matemática y si la parametrización es válida para el marco teórico de la disciplina, que exige, entre otras condiciones, que el producto d · n esté dentro del dominio de trabajo válido, 0 < d · n < 1 (el límite de aplicabilidad que vimos en la sección 04).
         </div>
 
         <div class="tutor-block" data-section>
@@ -3397,13 +3425,22 @@ html, body, input, select, button, mjx-container{
           </div>
         </div>
 
+        <div class="mdc-modo">
+          <p class="mdc-modo-q">¿Cómo querés generar los gráficos?</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="var-select-btn active" data-mdc-modo="barra">Con la barra deslizante</button>
+            <button type="button" class="var-select-btn" data-mdc-modo="propios">Con mis propios parámetros</button>
+          </div>
+          <p class="mdc-modo-nota" id="mdc-modo-nota"></p>
+        </div>
+
         <div class="mdc-fs-bar"><button type="button" class="apply-btn mdc-fs-open" data-target="mdc-fs-1">Ver el Gráfico 1: movimiento de la variable resultado</button></div>
         <div class="ledger mdc-fs" id="mdc-fs-1" role="dialog" aria-modal="true" aria-label="Gráfico 1: movimiento de la variable resultado">
           <div class="ledger-head"><h3>Gráfico 1: movimiento de la variable resultado</h3><span id="mdc-mov-tag">variable independiente libre: x</span><button type="button" class="mdc-fs-cerrar" aria-label="Cerrar">✕</button></div>
           <div class="ledger-controls" style="grid-template-columns:1fr;">
             <div class="ctrl mdc-ctrl-libre">
               <label id="mdc-x-label"><span id="mdc-x-label-text">x</span>: <span class="val" id="mdc-x-val">0</span></label>
-              <input type="range" id="mdc-x-slider" min="0" max="10" step="1" value="0">
+              <input type="range" id="mdc-x-slider" min="0" max="10" step="any" value="0">
               <input type="text" class="manual-input" id="mdc-x-manual" inputmode="decimal" placeholder="o ingresá un valor manual (admite decimales)">
             </div>
           </div>
@@ -3425,8 +3462,8 @@ html, body, input, select, button, mjx-container{
             </div>
             <div class="ledger-controls" style="grid-template-columns:1fr;margin-bottom:16px;">
               <div class="ctrl mdc-ctrl-fija">
-                <label id="mdc-shift-label"><span id="mdc-shift-label-text">y</span>: <span class="val" id="mdc-shift-val">0</span> <span style="font-weight:400;">(arrastrá para ver varios desplazamientos de forma ágil)</span></label>
-                <input type="range" id="mdc-shift-slider" min="0" max="10" step="1" value="0">
+                <label id="mdc-shift-label"><span id="mdc-shift-label-text">y</span>: <span class="val" id="mdc-shift-val">0</span> <span style="font-weight:400;" id="mdc-shift-drag-hint">(arrastrá para ver varios desplazamientos de forma ágil)</span></label>
+                <input type="range" id="mdc-shift-slider" min="0" max="10" step="any" value="0">
               </div>
             </div>
             <div class="ctrl" style="border:none;padding:0;">
@@ -3434,7 +3471,7 @@ html, body, input, select, button, mjx-container{
               <input type="text" class="manual-input" id="mdc-shift-manual" inputmode="decimal" placeholder="nuevo valor">
             </div>
             <button type="button" class="apply-btn" id="mdc-shift-apply">Aplicar desplazamiento</button>
-            <div class="ledger-status" id="mdc-shift-status" style="margin-top:14px;">Elegí una variable independiente fija, escribí su nuevo valor (o arrastrá la barra), y aplicá.</div>
+            <div class="ledger-status" id="mdc-shift-status" style="margin-top:14px;">Elegí una variable independiente fija, escribí su nuevo valor (o arrastrá la barra) y aplicá.</div>
             <div class="formula-error" id="mdc-shift-warning"></div>
             <div class="chart-wrap"><div id="mdc-chart-shift"></div><p class="chart-caption">Variable resultado antes (punteada, diluida) y después (sólida, resaltada); la variable independiente libre no interviene acá</p></div>
           </div>
@@ -3484,11 +3521,11 @@ html, body, input, select, button, mjx-container{
           <div id="indic-fields-wrap" style="display:none;">
             <div class="indic-fields" style="grid-template-columns:1fr 1fr;">
               <div class="indic-field" id="indic-field-cn">
-                <label>Capital final (Cₙ / VN)</label>
+                <label>Valor nominal o capital final (Cₙ / VN)</label>
                 <div class="indic-wrap"><span>Cₙ</span><input type="text" inputmode="decimal" id="indic-cn" placeholder="ej. 1.000"></div>
               </div>
               <div class="indic-field" id="indic-field-c0">
-                <label>Capital actual (C₀ / VA)</label>
+                <label>Capital actual o valor actual (C₀ / VA)</label>
                 <div class="indic-wrap"><span>C₀</span><input type="text" inputmode="decimal" id="indic-c0" placeholder="ej. 900"></div>
               </div>
             </div>
@@ -3503,7 +3540,9 @@ html, body, input, select, button, mjx-container{
                 <select id="indic-d-unidad" class="indic-select">
                   <option>Anual</option><option>Semestral</option><option>Cuatrimestral</option>
                   <option>Trimestral</option><option selected>Bimestral</option><option>Mensual</option>
+                  <option value="Otro">Otro (en días)</option>
                 </select>
+                <div class="indic-wrap indic-dias" id="indic-d-dias-wrap" style="display:none;margin-top:6px;"><span>días</span><input type="text" inputmode="decimal" id="indic-d-dias" placeholder="ej. 17"></div>
               </div>
             </div>
 
@@ -3517,8 +3556,18 @@ html, body, input, select, button, mjx-container{
                 <select id="indic-n-unidad" class="indic-select">
                   <option>Anual</option><option>Semestral</option><option>Cuatrimestral</option>
                   <option>Trimestral</option><option>Bimestral</option><option selected>Mensual</option>
+                  <option value="Otro">Otro (en días)</option>
                 </select>
+                <div class="indic-wrap indic-dias" id="indic-n-dias-wrap" style="display:none;margin-top:6px;"><span>días</span><input type="text" inputmode="decimal" id="indic-n-dias" value="1" placeholder="ej. 1"></div>
               </div>
+            </div>
+
+            <div class="indic-fields" id="indic-anio-row" style="grid-template-columns:1fr 1fr;margin-top:2px;display:none;">
+              <div class="indic-field">
+                <label>Días del año</label>
+                <div class="indic-wrap"><span>año</span><input type="text" inputmode="decimal" id="indic-anio" value="365"></div>
+              </div>
+              <p class="indic-sub" style="align-self:end;margin:0 0 8px;">Por defecto, 365. Podés cambiarlo (por ejemplo, 366 o la base que fije el contrato).</p>
             </div>
           </div>
 
@@ -3545,6 +3594,108 @@ html, body, input, select, button, mjx-container{
   </div>
 </footer>
 
+<script>
+/* ===== Números exactos (fracciones) y criterio de presentación =====
+   Se calcula con toda la precisión (fracciones exactas). Se muestran hasta 4 decimales
+   para tasas y plazos y hasta 2 para capitales, truncados (no redondeados), con «…» si el
+   número continúa; si la parte periódica entra en los decimales visibles, va con raya arriba. */
+const NX = (function(){
+  function gcd(a,b){ a=a<0n?-a:a; b=b<0n?-b:b; while(b){ const t=a%b; a=b; b=t; } return a; }
+  function F(n,d){ if(d===undefined) d=1n; n=BigInt(n); d=BigInt(d); if(d===0n) return null; if(d<0n){ n=-n; d=-d; } const g=gcd(n,d)||1n; return {n:n/g, d:d/g}; }
+  function fromStr(s){
+    const m=String(s).trim().match(/^([+-]?)(\d*)(?:\.(\d*))?(?:e([+-]?\d+))?$/i);
+    if(!m || (m[2]==='' && (m[3]===undefined || m[3]===''))) return null;
+    const ip=m[2]||'0', fp=m[3]||''; const e=parseInt(m[4]||'0',10);
+    let n=BigInt(ip+fp)*(m[1]==='-'?-1n:1n), d=10n**BigInt(fp.length);
+    if(e>0) n*=10n**BigInt(e); else if(e<0) d*=10n**BigInt(-e);
+    return F(n,d);
+  }
+  // número tipeado en formato es-AR -> fracción exacta (mismo criterio que parseEsNumber)
+  function parse(str){
+    if(typeof str!=='string') return null; let s=str.trim().replace(/\s/g,''); if(s==='') return null;
+    if(s.includes(',')){ s=s.replace(/\./g,'').replace(',', '.'); }
+    else if(s.includes('.')){ const p=s.split('.'); if(p.length>1 && p.slice(1).every(x=>x.length===3)) s=s.replace(/\./g,''); }
+    s=s.replace('−','-');
+    return fromStr(s);
+  }
+  function fromNum(x){ if(typeof x!=='number' || !isFinite(x)) return null; return fromStr(Number(x.toPrecision(15)).toString()); }
+  const add=(a,b)=>(a&&b)?F(a.n*b.d+b.n*a.d,a.d*b.d):null;
+  const sub=(a,b)=>(a&&b)?F(a.n*b.d-b.n*a.d,a.d*b.d):null;
+  const mul=(a,b)=>(a&&b)?F(a.n*b.n,a.d*b.d):null;
+  const div=(a,b)=>(a&&b&&b.n!==0n)?F(a.n*b.d,a.d*b.n):null;
+  const sgn=a=>a.n>0n?1:(a.n<0n?-1:0);
+  const cmp=(a,b)=>sgn(sub(a,b));
+  const isZero=a=>a!==null && a.n===0n;
+  const toNum=a=>a===null?NaN:Number(a.n*1000000000000n/a.d)/1e12;
+  const I=k=>F(BigInt(k),1n);
+  function group(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g,'.'); }
+  // mode: 'html' (raya con <span class="per">), 'tex' (\overline{}), 'text' (solo truncado con «…»)
+  function show(a, maxDec, mode){
+    if(a===null || a===undefined) return '—';
+    mode=mode||'html';
+    const neg=a.n<0n; const num=neg?-a.n:a.n, den=a.d;
+    const ip=num/den; let r=num%den;
+    const digits=[]; const seen=new Map(); let per=-1, finite=(r===0n);
+    if(!finite){
+      for(let i=0;i<maxDec;i++){
+        if(seen.has(r)){ per=seen.get(r); break; }
+        seen.set(r,i); r*=10n; digits.push(String(r/den)); r%=den;
+        if(r===0n){ finite=true; break; }
+      }
+      if(!finite && per<0 && seen.has(r)) per=seen.get(r);
+    }
+    const sep = mode==='tex' ? '{,}' : ',';
+    const intS = group(ip.toString());
+    let s=(neg?(mode==='tex'?'-':'−'):'')+intS;
+    if(finite){ if(digits.length) s+=sep+digits.join(''); return s; }
+    if(per>=0 && mode!=='text'){
+      const pre=digits.slice(0,per).join(''), p=digits.slice(per).join('');
+      return s+sep+pre+(mode==='tex' ? '\\overline{'+p+'}' : '<span class="per">'+p+'</span>');
+    }
+    // truncado: completar hasta maxDec dígitos
+    let r2=num%den; const tr=[];
+    for(let i=0;i<maxDec;i++){ r2*=10n; tr.push(String(r2/den)); r2%=den; }
+    return s+sep+tr.join('')+(r2===0n?'':'…');
+  }
+  // valor exacto completo (para reescribir lo que tipeó la persona, sin redondear)
+  function full(a){ return a===null?'':show(a, 40, 'text'); }
+  function scenario(dn){ if(dn===null) return null; const c0=sgn(dn), c1=cmp(dn,I(1)); if(c0<0) return 1; if(c0===0) return 2; if(c1<0) return 3; if(c1===0) return 4; return 5; }
+  const SCEN_ROWS=[
+    ['1','d \\cdot n < 0','C_0 > C_n','inválido'],
+    ['2','d \\cdot n = 0','C_0 = C_n','inválido'],
+    ['3','0 < d \\cdot n < 1','0 < C_0 < C_n','válido'],
+    ['4','d \\cdot n = 1','C_0 = 0','inválido'],
+    ['5','d \\cdot n > 1','C_0 < 0','inválido']];
+  function scenTable(k){
+    let h='<table class="data scen-table"><thead><tr><th>Escenario</th><th>\\( d \\cdot n \\)</th><th>Resultado</th><th>Para el marco teórico de la disciplina</th></tr></thead><tbody>';
+    SCEN_ROWS.forEach((r,i)=>{ h+=`<tr class="${(i+1)===k?'scen-hit':''}"><td>${r[0]}</td><td>\\( ${r[1]} \\)</td><td>\\( ${r[2]} \\)</td><td>${r[3]}</td></tr>`; });
+    return h+'</tbody></table>';
+  }
+  /* Veredictos de una parametrización. o = {label, value (html), mathOk, n, d, cn, c0} (fracciones; d en tanto por uno) */
+  function verdict(o){
+    let h='';
+    h+= o.mathOk
+      ? `<div class="verdict"><div class="verdict-title">Respuesta matemática</div>Existe: ${o.label} = ${o.value}.</div>`
+      : `<div class="verdict bad"><div class="verdict-title">Respuesta matemática</div>No existe respuesta matemática (división por cero).</div>`;
+    const dn = (o.d && o.n) ? mul(o.d,o.n) : null;
+    let motivo=null;
+    if(o.n && sgn(o.n)<=0) motivo=`el plazo de la operación tiene que ser positivo (n &gt; 0), y acá n = ${show(o.n,4)}.`;
+    else if(o.d && sgn(o.d)<=0) motivo=`la tasa de descuento tiene que ser positiva (d &gt; 0), y acá d = ${show(mul(o.d,I(100)),4)}%.`;
+    else {
+      const bad=[]; if(o.cn && sgn(o.cn)<=0) bad.push(`Cₙ = ${show(o.cn,2)}`); if(o.c0 && sgn(o.c0)<=0) bad.push(`C₀ = ${show(o.c0,2)}`);
+      if(bad.length) motivo=`los dos movimientos tienen que ser positivos (Cₙ &gt; 0 y C₀ &gt; 0), y acá ${bad.join(' y ')}.`+(dn?` Con d · n = ${show(dn,4)}, la operación cae en el escenario ${scenario(dn)} del cuadro.`:'');
+      else if(dn && scenario(dn)!==3) motivo=`d · n = ${show(dn,4)}: la operación cae en el escenario ${scenario(dn)} del cuadro, fuera del dominio de trabajo válido (0 &lt; d · n &lt; 1), que es la condición de las operaciones válidas (0 &lt; C₀ &lt; Cₙ).`;
+    }
+    if(motivo===null){
+      h+=`<div class="verdict ok"><div class="verdict-title">Marco teórico de la disciplina</div>Válida: n &gt; 0, d &gt; 0, Cₙ &gt; 0, C₀ &gt; 0 y ${dn?`d · n = ${show(dn,4)}, dentro del dominio de trabajo válido (0 &lt; d · n &lt; 1, escenario 3)`:'0 &lt; d · n &lt; 1 (escenario 3)'}.</div>`;
+    } else {
+      h+=`<div class="verdict bad"><div class="verdict-title">Marco teórico de la disciplina</div>Inválida: ${motivo}${dn?scenTable(scenario(dn)):''}</div>`;
+    }
+    return h;
+  }
+  return {F, I, fromStr, fromNum, parse, add, sub, mul, div, sgn, cmp, isZero, toNum, show, full, scenario, verdict};
+})();
+</script>
 <script>
   // Accordion
   document.querySelectorAll('[data-toggle]').forEach(btn=>{
@@ -3698,27 +3849,41 @@ html, body, input, select, button, mjx-container{
     labelsEl.appendChild(l2);
   }
 
+  // Datos del simulador: se calcula con el dato tal como se escribió; la barra deslizante lo acompaña, no lo reemplaza.
+  // (exactos: fracciones; para dibujar: números)
+  const heroData = { cn: NX.I(1000), dPct: NX.I(2), n: NX.I(5) };
+
   // Recalculates everything EXCEPT the text currently being typed into the numeric fields
   function recalc(){
-    const cn = parseFloat(cnInput.value);
-    const d = parseFloat(dInput.value)/100;
-    const n = parseInt(nInput.value);
+    const S = NX.show;
+    const cnF = heroData.cn, dF = NX.div(heroData.dPct, NX.I(100)), nF = heroData.n;
+    const c0F = NX.mul(cnF, NX.sub(NX.I(1), NX.mul(dF, nF)));
+    const cn = NX.toNum(cnF), d = NX.toNum(dF), nExact = NX.toNum(nF);
 
-    cnVal.textContent = fmt(cn,0);
-    dVal.textContent = (d*100).toLocaleString('es-AR')+'%';
-    nVal.textContent = n;
+    cnVal.innerHTML = S(cnF,2);
+    dVal.innerHTML = S(heroData.dPct,4)+'%';
+    nVal.innerHTML = S(nF,4);
 
-    const c0 = cn * (1 - d*n);
-    const totalDesc = cn*d*n;
+    const c0 = NX.toNum(c0F);
+    const totalDesc = cn*d*nExact;
 
-    formulaLine.textContent = `C₀ = ${fmt(cn,0)} · (1 − ${d.toFixed(3).replace('.',',')} · ${n})`;
-    resultBig.innerHTML = `${fmt(c0,2)} <small>capital actual (C<sub>0</sub>)</small>`;
+    formulaLine.innerHTML = `C₀ = ${S(cnF,2)} · (1 − ${S(dF,4)} · ${S(nF,4)})`;
+    const dn = NX.mul(dF, nF), fuera = NX.sgn(cnF) <= 0 || NX.sgn(dF) <= 0 || NX.sgn(nF) <= 0 || NX.scenario(dn) !== 3;
+    resultBig.innerHTML = `${S(c0F,2)} <small>capital actual (C<sub>0</sub>)</small>` +
+      (fuera ? `<small style="display:block;margin-top:6px;">Estos valores no forman una operación válida para el marco teórico de la disciplina (n &gt; 0, d &gt; 0, Cₙ &gt; 0 y 0 &lt; d · n &lt; 1, ver la sección 04).</small>` : '');
+
+    // Los gráficos por período necesitan una cantidad de períodos positiva y razonable para dibujarse
+    const n = Math.ceil(nExact - 1e-12);
+    periodStrip.innerHTML = '';
+    if(!(n >= 1 && n <= 120) || !(cn > 0)){
+      ['chartDeveng','axisDeveng','chartPago','axisPago','chartAmort','axisAmort','chartFlujo','axisFlujo','flowLabels'].forEach(id=>{ const el=document.getElementById(id); if(el) el.innerHTML=''; });
+      return;
+    }
 
     // period strip (hero) — muestra cómo decrece el valor actualizado a medida que se acerca al vencimiento
-    periodStrip.innerHTML = '';
     const maxVal = cn;
     for(let t=0;t<=n;t++){
-      const val = cn * (1 - d*(n-t));
+      const val = cn * (1 - d*Math.max(0, nExact-t));
       const h = Math.max(6, (val/maxVal)*70);
       const bar = document.createElement('div');
       bar.className = 'period-bar';
@@ -3731,8 +3896,8 @@ html, body, input, select, button, mjx-container{
     const periods = [];
     for(let t=1;t<=n;t++) periods.push(t);
 
-    // Devengamiento: Cₙ*d en cada período (constante, porque la base Cₙ no cambia)
-    const devengVals = periods.map(()=> cn*d);
+    // Devengamiento: Cₙ*d en cada período (constante, porque la base Cₙ no cambia); si n no es entero, el último período es parcial
+    const devengVals = periods.map(t=> cn*d*Math.min(1, nExact-(t-1)));
     renderBars(document.getElementById('chartDeveng'), document.getElementById('axisDeveng'), devengVals, periods, {gold:true});
 
     // Pago/realización del descuento: ocurre todo en el momento 0, no en el n —
@@ -3750,43 +3915,30 @@ html, body, input, select, button, mjx-container{
     renderFlow(document.getElementById('chartFlujo'), document.getElementById('axisFlujo'), document.getElementById('flowLabels'), c0, totalDesc, cn, n);
   }
 
-  // Reformats the numeric fields to canonical es-AR display (punto de miles, coma decimal)
+  // Reescribe los campos con formato es-AR, sin redondear el dato
   function syncNumFields(){
-    const cn = parseFloat(cnInput.value);
-    const d = parseFloat(dInput.value);
-    const n = parseInt(nInput.value);
-    cnNum.value = fmt(cn,0);
-    dNum.value = fmt(d,1);
-    nNum.value = String(n);
+    cnNum.value = NX.full(heroData.cn);
+    dNum.value = NX.full(heroData.dPct);
+    nNum.value = NX.full(heroData.n);
   }
 
   function clamp(val, min, max){ return Math.min(max, Math.max(min, val)); }
 
-  // Sliders drive the numeric fields
-  [cnInput, dInput, nInput].forEach(el=>el.addEventListener('input', ()=>{ syncNumFields(); recalc(); }));
+  // La barra deslizante fija el dato (con su paso) y actualiza el campo
+  [[cnInput,'cn'],[dInput,'dPct'],[nInput,'n']].forEach(([el,key])=>el.addEventListener('input', ()=>{
+    heroData[key] = NX.fromNum(parseFloat(el.value));
+    syncNumFields(); recalc();
+  }));
 
-  // Numeric fields drive the sliders while typing (without reformatting the field mid-keystroke)
-  cnNum.addEventListener('input', ()=>{
-    const parsed = parseEsNumber(cnNum.value);
-    if(!isNaN(parsed)){
-      cnInput.value = clamp(parsed, parseFloat(cnInput.min), parseFloat(cnInput.max));
+  // El campo manda: se calcula con el dato escrito; la barra solo se acerca a ese valor (no lo recorta ni lo redondea)
+  [[cnNum,cnInput,'cn'],[dNum,dInput,'dPct'],[nNum,nInput,'n']].forEach(([field,slider,key])=>field.addEventListener('input', ()=>{
+    const f = NX.parse(field.value);
+    if(f !== null){
+      heroData[key] = f;
+      slider.value = clamp(NX.toNum(f), parseFloat(slider.min), parseFloat(slider.max));
       recalc();
     }
-  });
-  dNum.addEventListener('input', ()=>{
-    const parsed = parseEsNumber(dNum.value);
-    if(!isNaN(parsed)){
-      dInput.value = clamp(parsed, parseFloat(dInput.min), parseFloat(dInput.max));
-      recalc();
-    }
-  });
-  nNum.addEventListener('input', ()=>{
-    const parsed = parseEsNumber(nNum.value);
-    if(!isNaN(parsed)){
-      nInput.value = clamp(Math.round(parsed), parseInt(nInput.min), parseInt(nInput.max));
-      recalc();
-    }
-  });
+  }));
 
   // On blur, reformat the field to the canonical es-AR display
   [cnNum, dNum, nNum].forEach(el=>el.addEventListener('blur', syncNumFields));
@@ -3809,7 +3961,8 @@ html, body, input, select, button, mjx-container{
   applyTheme(savedTheme);
 
 
-/* ===== Indicadores RDSB: enunciado -> sincronía -> despeje de las 4 variables ===== */
+/* ===== Indicadores RDSB: enunciado -> sincronía -> despeje de las 4 variables =====
+   Se calcula con fracciones exactas (NX). El paso a paso usa los mismos datos que tipeó la persona. */
 (function(){
   const fields = {
     c0: document.getElementById('indic-c0'),
@@ -3825,254 +3978,282 @@ html, body, input, select, button, mjx-container{
   };
   const unidadD = document.getElementById('indic-d-unidad');
   const unidadN = document.getElementById('indic-n-unidad');
+  const diasD = document.getElementById('indic-d-dias');
+  const diasN = document.getElementById('indic-n-dias');
+  const diasDWrap = document.getElementById('indic-d-dias-wrap');
+  const diasNWrap = document.getElementById('indic-n-dias-wrap');
+  const anioIn = document.getElementById('indic-anio');
+  const anioRow = document.getElementById('indic-anio-row');
   const tabs = Array.from(document.querySelectorAll('.indic-tab[data-var]'));
   const syncArea = document.getElementById('indic-sync-area');
   const resultArea = document.getElementById('indic-result-area');
   const fieldsWrap = document.getElementById('indic-fields-wrap');
   const startPrompt = document.getElementById('indic-start-prompt');
   const varLabel = {c0:'C₀', d:'d', n:'n', cn:'Cₙ'};
+  const S = NX.show, I = NX.I;
   let target = null;
   let started = false;
 
-  // períodos por año — misma tabla que usa la calculadora de tasas equivalentes
-  const PY = {'Anual':1,'Semestral':2,'Cuatrimestral':3,'Trimestral':4,'Bimestral':6,'Mensual':12};
+  // Ciclos medidos en meses: se relacionan sin imprecisión (el año son 12 meses).
+  const MESES = {'Anual':12,'Semestral':6,'Cuatrimestral':4,'Trimestral':3,'Bimestral':2,'Mensual':1};
+  const SING  = {'Anual':'año','Semestral':'semestre','Cuatrimestral':'cuatrimestre','Trimestral':'trimestre','Bimestral':'bimestre','Mensual':'mes'};
+  const PLUR  = {'Anual':'años','Semestral':'semestres','Cuatrimestral':'cuatrimestres','Trimestral':'trimestres','Bimestral':'bimestres','Mensual':'meses'};
+  const ADJ   = {'Anual':'anual','Semestral':'semestral','Cuatrimestral':'cuatrimestral','Trimestral':'trimestral','Bimestral':'bimestral','Mensual':'mensual'};
 
-  // estrategia elegida cuando no hay sincronía: null | 'plazo' | 'tasa'
-  let strategy = null;
+  // curso de acción elegido cuando no hay sincronía: null | 'plazo' | 'tasa'
+  let cursoAccion = null;
 
-  function readRaw(key){ return fields[key].value.trim(); }
-  function readNum(key){
-    const raw = readRaw(key);
-    if(raw === '') return null;
-    const v = parseEsNumber(raw);
-    return isNaN(v) ? null : v;
+  function readNum(key){ return NX.parse(fields[key].value); }
+
+  // Unidad = {k: clave del ciclo u 'Otro', dias: fracción (solo si es 'Otro')}
+  function unidad(sel, diasInput){
+    if(sel.value !== 'Otro') return {k: sel.value};
+    const d = NX.parse(diasInput.value);
+    return {k:'Otro', dias: (d && NX.sgn(d) > 0) ? d : null};
+  }
+  function anio(){ const a = NX.parse(anioIn.value); return (a && NX.sgn(a) > 0) ? a : null; }
+  function anioEsDefecto(){ const a = anio(); return a && NX.cmp(a, I(365)) === 0; }
+  function mismaUnidad(a, b){
+    if(a.k !== b.k) return false;
+    return a.k !== 'Otro' || (a.dias && b.dias && NX.cmp(a.dias, b.dias) === 0);
+  }
+  function usaDias(a, b){ return (a.k === 'Otro') !== (b.k === 'Otro'); }
+  // cuántas unidades "b" entran en una unidad "a" (fracción exacta)
+  function razon(a, b){
+    if(a.k !== 'Otro' && b.k !== 'Otro') return NX.F(BigInt(MESES[a.k]), BigInt(MESES[b.k]));
+    if(a.k === 'Otro' && b.k === 'Otro') return NX.div(a.dias, b.dias);
+    const Y = anio(); if(!Y) return null;
+    const enAnios = u => u.k === 'Otro' ? NX.div(u.dias, Y) : NX.F(BigInt(MESES[u.k]), 12n);
+    return NX.div(enAnios(a), enAnios(b));
+  }
+  function esUnDia(u){ return u.k === 'Otro' && u.dias && NX.cmp(u.dias, I(1)) === 0; }
+  function sing(u){ return u.k !== 'Otro' ? SING[u.k] : (esUnDia(u) ? 'día' : `período de ${S(u.dias,4)} días`); }
+  function plur(u){ return u.k !== 'Otro' ? PLUR[u.k] : (esUnDia(u) ? 'días' : `períodos de ${S(u.dias,4)} días`); }
+  function adj(u){ return u.k !== 'Otro' ? ADJ[u.k] : (esUnDia(u) ? 'diaria' : `para ${S(u.dias,4)} días`); }
+  function fr(f){ return f.d === 1n ? S(f,4) : `${S(NX.F(f.n,1n),4)}/${S(NX.F(f.d,1n),4)}`; }
+  // «2 meses», «1 mes», «1/2 de bimestre»
+  function equiv(r, u){
+    const c = NX.cmp(r, I(1));
+    if(c === 0) return `1 ${sing(u)}`;
+    if(c < 0) return `${fr(r)} de ${sing(u)}`;
+    return `${fr(r)} ${plur(u)}`;
+  }
+  function notaAnio(){
+    const Y = anio();
+    return `<p class="indic-sub" style="margin:8px 0 0;">En este análisis se considera que el año tiene <b>${S(Y,4)} días</b> (${anioEsDefecto() ? 'valor por defecto' : 'valor elegido por vos'}).</p>`;
   }
 
   function setActiveTab(key){
     tabs.forEach(t => t.classList.toggle('active', t.dataset.var === key));
     Object.keys(boxes).forEach(k => boxes[k].classList.toggle('is-target', k === key));
   }
-
   function revealFields(){
-    if(!started){
-      started = true;
-      fieldsWrap.style.display = '';
-      startPrompt.style.display = 'none';
-    }
+    if(!started){ started = true; fieldsWrap.style.display = ''; startPrompt.style.display = 'none'; }
   }
-
   function setTarget(newTarget){
     revealFields();
-    const old = target;
-    if(old !== null) fields[old].disabled = false;
+    if(target !== null) fields[target].disabled = false;
     target = newTarget;
-    strategy = null;
+    cursoAccion = null;
     fields[target].value = '';
     fields[target].disabled = true;
     fields[target].placeholder = '?';
     setActiveTab(target);
     recompute();
   }
-
-  tabs.forEach(btn => {
-    btn.addEventListener('click', () => setTarget(btn.dataset.var));
-  });
+  tabs.forEach(btn => btn.addEventListener('click', () => setTarget(btn.dataset.var)));
 
   ['c0','d','n','cn'].forEach(key => {
     fields[key].addEventListener('input', (e) => {
       if(key === target) return;
-      if(e.target.value.trim() === ''){
-        setTarget(key);
-      } else {
-        strategy = null;
-        recompute();
-      }
+      if(e.target.value.trim() === ''){ setTarget(key); }
+      else { cursoAccion = null; recompute(); }
     });
+    // Al salir del campo se reescribe el dato con formato es-AR, sin redondearlo
     fields[key].addEventListener('blur', () => {
       if(key === target) return;
       const v = readNum(key);
-      if(v !== null){
-        if(key === 'd') fields[key].value = fmt(v,1);
-        else if(key === 'n') fields[key].value = fmt(v,0);
-        else fields[key].value = fmt(v,0);
-      }
+      if(v !== null) fields[key].value = NX.full(v);
     });
   });
-  [unidadD, unidadN].forEach(sel => sel.addEventListener('change', () => { strategy = null; recompute(); }));
-
-  // Convierte el valor de una tasa nominal periódica de una unidad a otra (relación proporcional)
-  function convertirTasa(valorPct, unidadOrigen, unidadDestino){
-    return valorPct * (PY[unidadOrigen] / PY[unidadDestino]);
+  function syncDiasUI(){
+    diasDWrap.style.display = unidadD.value === 'Otro' ? '' : 'none';
+    diasNWrap.style.display = unidadN.value === 'Otro' ? '' : 'none';
+    anioRow.style.display = (unidadD.value === 'Otro' || unidadN.value === 'Otro') ? 'grid' : 'none';
   }
-  // Convierte un plazo (cantidad de períodos) de una unidad a otra
-  function convertirPlazo(valorPlazo, unidadOrigen, unidadDestino){
-    return valorPlazo * (PY[unidadDestino] / PY[unidadOrigen]);
-  }
+  [unidadD, unidadN].forEach(sel => sel.addEventListener('change', () => { syncDiasUI(); cursoAccion = null; recompute(); }));
+  [diasD, diasN, anioIn].forEach(el => el.addEventListener('input', () => { cursoAccion = null; recompute(); }));
 
-  function buildStepsFinal(cn, dPct, n, computedValue){
-    const d = dPct/100;
+  // Pasos con los mismos datos que se usan en el cálculo; d en tanto por uno
+  function buildSteps(v, value, mathOk){
+    const T = (x, dec) => S(x, dec, 'tex');
+    const f = '\\[ C_0 = C_n \\cdot (1 - d \\cdot n) \\]';
+    const dn = NX.mul(v.d, v.n);
     if(target === 'c0'){
       return [
-        {t:'Partimos de la fórmula del RDSB', c:'\\[ C_0 = C_n \\cdot (1 - d \\cdot n) \\]'},
-        {t:'Reemplazamos los datos ya sincronizados', c:`\\[ C_0 = ${fmt(cn,0)} \\cdot (1 - ${fmt(d,3).replace('.',',')} \\cdot ${fmt(n,0)}) \\]`},
-        {t:'Resolvemos', c:`\\[ C_0 = ${fmt(computedValue,2)} \\]`}
+        {t:'Partimos de la fórmula del RDSB', c:f},
+        {t:'Reemplazamos los datos ya sincronizados', c:`\\[ C_0 = ${T(v.cn,2)} \\cdot (1 - ${T(v.d,4)} \\cdot ${T(v.n,4)}) \\]`},
+        {t:'Calculamos d · n', c:`\\[ d \\cdot n = ${T(v.d,4)} \\cdot ${T(v.n,4)} = ${T(dn,4)} \\]`},
+        {t:'Resolvemos', c:`\\[ C_0 = ${T(v.cn,2)} \\cdot (1 - ${T(dn,4)}) = ${T(value,2)} \\]`}
       ];
     }
     if(target === 'cn'){
       return [
-        {t:'Partimos de la fórmula del RDSB', c:'\\[ C_0 = C_n \\cdot (1 - d \\cdot n) \\]'},
-        {t:'Despejamos Cₙ dividiendo ambos lados por (1 − d·n)', c:'\\[ C_n = \\dfrac{C_0}{1 - d \\cdot n} \\]'},
-        {t:'Reemplazamos los datos ya sincronizados', c:`\\[ C_n = \\dfrac{${fmt(readNum('c0'),0)}}{1 - ${fmt(d,3).replace('.',',')} \\cdot ${fmt(n,0)}} \\]`},
-        {t:'Resolvemos', c:`\\[ C_n = ${fmt(computedValue,2)} \\]`}
+        {t:'Partimos de la fórmula del RDSB', c:f},
+        {t:'Despejamos Cₙ dividiendo ambos lados por (1 − d · n)', c:'\\[ C_n = \\dfrac{C_0}{1 - d \\cdot n} \\]'},
+        {t:'Reemplazamos los datos ya sincronizados', c:`\\[ C_n = \\dfrac{${T(v.c0,2)}}{1 - ${T(v.d,4)} \\cdot ${T(v.n,4)}} = \\dfrac{${T(v.c0,2)}}{1 - ${T(dn,4)}} \\]`},
+        mathOk ? {t:'Resolvemos', c:`\\[ C_n = ${T(value,2)} \\]`}
+               : {t:'Resolvemos', c:`\\[ 1 - d \\cdot n = 0 \\quad\\Rightarrow\\quad \\text{división por cero} \\]`}
       ];
     }
     if(target === 'd'){
       return [
-        {t:'Partimos de la fórmula del RDSB', c:'\\[ C_0 = C_n \\cdot (1 - d \\cdot n) \\]'},
+        {t:'Partimos de la fórmula del RDSB', c:f},
         {t:'Despejamos d', c:'\\[ d = \\dfrac{1 - \\frac{C_0}{C_n}}{n} \\]'},
-        {t:'Reemplazamos los datos y resolvemos', c:`\\[ d = \\dfrac{1 - \\frac{${fmt(readNum('c0'),0)}}{${fmt(cn,0)}}}{${fmt(n,0)}} = ${fmt(computedValue*100,2)}\\% \\]`}
+        mathOk ? {t:'Reemplazamos los datos y resolvemos', c:`\\[ d = \\dfrac{1 - \\frac{${T(v.c0,2)}}{${T(v.cn,2)}}}{${T(v.n,4)}} = ${T(value,4)} \\quad (${T(NX.mul(value,I(100)),4)}\\%) \\]`}
+               : {t:'Reemplazamos los datos', c:`\\[ d = \\dfrac{1 - \\frac{${T(v.c0,2)}}{${T(v.cn,2)}}}{${T(v.n,4)}} \\quad\\Rightarrow\\quad \\text{división por cero} \\]`}
       ];
     }
     return [
-      {t:'Partimos de la fórmula del RDSB', c:'\\[ C_0 = C_n \\cdot (1 - d \\cdot n) \\]'},
+      {t:'Partimos de la fórmula del RDSB', c:f},
       {t:'Despejamos n', c:'\\[ n = \\dfrac{1 - \\frac{C_0}{C_n}}{d} \\]'},
-      {t:'Reemplazamos los datos y resolvemos', c:`\\[ n = \\dfrac{1 - \\frac{${fmt(readNum('c0'),0)}}{${fmt(cn,0)}}}{${fmt(d,3).replace('.',',')}} = ${fmt(computedValue,2)} \\]`}
+      mathOk ? {t:'Reemplazamos los datos y resolvemos', c:`\\[ n = \\dfrac{1 - \\frac{${T(v.c0,2)}}{${T(v.cn,2)}}}{${T(v.d,4)}} = ${T(value,4)} \\]`}
+             : {t:'Reemplazamos los datos', c:`\\[ n = \\dfrac{1 - \\frac{${T(v.c0,2)}}{${T(v.cn,2)}}}{${T(v.d,4)}} \\quad\\Rightarrow\\quad \\text{división por cero} \\]`}
     ];
   }
 
-  function renderFinal(cn, dPct, n){
-    const d = dPct/100;
-    let computedValue;
-    if(target === 'c0'){ computedValue = cn*(1-d*n); fields.c0.value = fmt(computedValue,2); }
-    else if(target === 'cn'){ computedValue = readNum('c0')/(1-d*n); fields.cn.value = fmt(computedValue,2); }
-    else if(target === 'd'){ computedValue = n!==0 ? (1 - readNum('c0')/cn)/n : NaN; fields.d.value = fmt(computedValue*100,2); }
-    else { computedValue = d!==0 ? (1 - readNum('c0')/cn)/d : NaN; fields.n.value = fmt(computedValue,2); }
+  // v = {cn, c0, d (tanto por uno), n} ya sincronizados; la incógnita llega en null
+  function renderFinal(v, unidadRes, prefix){
+    let value = null;
+    if(target === 'c0') value = NX.mul(v.cn, NX.sub(I(1), NX.mul(v.d, v.n)));
+    else if(target === 'cn') value = NX.div(v.c0, NX.sub(I(1), NX.mul(v.d, v.n)));
+    else if(target === 'd') value = NX.div(NX.sub(I(1), NX.div(v.c0, v.cn)), v.n);
+    else value = NX.div(NX.sub(I(1), NX.div(v.c0, v.cn)), v.d);
+    const mathOk = value !== null;
+    const full = Object.assign({}, v); full[target] = value;
 
-    if(!isFinite(computedValue)){
-      resultArea.innerHTML = `<p class="indic-prompt">No se pudo calcular ${varLabel[target]} con esos datos — revisá los valores cargados.</p>`;
-      return;
-    }
-    const displayVal = target === 'd' ? `${fmt(computedValue*100,2)}%` : fmt(computedValue,2);
-    const steps = buildStepsFinal(cn, dPct, n, computedValue);
+    let shown, fieldTxt;
+    if(!mathOk){ shown = 'no existe'; fieldTxt = '—'; }
+    else if(target === 'd'){ shown = `${S(NX.mul(value,I(100)),4)}% ${adj(unidadRes)}`; fieldTxt = S(NX.mul(value,I(100)),4,'text'); }
+    else if(target === 'n'){ shown = `${S(value,4)} ${plur(unidadRes)}`; fieldTxt = S(value,4,'text'); }
+    else { shown = S(value,2); fieldTxt = S(value,2,'text'); }
+    fields[target].value = fieldTxt;
+
+    const steps = buildSteps(v, value, mathOk);
     let stepsHtml = '<div class="steps">';
-    steps.forEach(s => {
-      stepsHtml += `<div class="step"><h4>${s.t}</h4><div class="formula-box" style="text-align:left;font-size:.95rem;margin:8px 0 0;">${s.c}</div></div>`;
-    });
+    steps.forEach(st => { stepsHtml += `<div class="step"><h4>${st.t}</h4><div class="formula-box" style="text-align:left;font-size:.95rem;margin:8px 0 0;">${st.c}</div></div>`; });
     stepsHtml += '</div>';
 
-    const nRounded = Math.round(target === 'n' ? computedValue : n);
-    const cnForChart = target === 'cn' ? computedValue : cn;
-    const dForChart = target === 'd' ? computedValue : d;
+    const ver = NX.verdict({label: varLabel[target], value: shown, mathOk, n: full.n, d: full.d, cn: full.cn, c0: full.c0});
+    const valido = mathOk && ver.indexOf('verdict ok') >= 0;
+
+    // gráfico de períodos: solo para parametrizaciones válidas con n entero (hasta 60)
     let chartHtml = '';
-    if(nRounded > 0 && nRounded <= 60 && isFinite(cnForChart) && isFinite(dForChart)){
-      chartHtml = '<div class="indic-chart">';
-      for(let t=0;t<=nRounded;t++){
-        const val = cnForChart*(1 - dForChart*(nRounded-t));
-        const h = Math.max(4,(val/cnForChart)*66);
-        chartHtml += `<div class="bar" style="height:${h}px" title="Período ${t}: ${fmt(val,2)}"></div>`;
+    if(valido){
+      const nNum = NX.toNum(full.n), cnN = NX.toNum(full.cn), dN = NX.toNum(full.d);
+      if(Number.isInteger(nNum) && nNum <= 60){
+        chartHtml = '<div class="indic-chart">';
+        for(let t=0;t<=nNum;t++){
+          const val = cnN*(1 - dN*(nNum-t));
+          chartHtml += `<div class="bar" style="height:${Math.max(4,(val/cnN)*66)}px" title="Período ${t}: ${S(NX.fromNum(val),2,'text')}"></div>`;
+        }
+        chartHtml += '</div>';
       }
-      chartHtml += '</div>';
     }
 
     resultArea.innerHTML = `
+      ${prefix || ''}
       <div class="indic-result">
         <div class="k">Resultado — ${varLabel[target]}</div>
-        <div class="v">${displayVal}</div>
+        <div class="v">${shown}</div>
         ${chartHtml}
       </div>
+      ${ver}
       <p class="indic-steps-title">Cómo se llega a este resultado</p>
       ${stepsHtml}
     `;
-    if(window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([resultArea]);
+    if(window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([resultArea, syncArea]);
   }
+
+  function msg(t){ syncArea.innerHTML = ''; resultArea.innerHTML = `<p class="indic-prompt">${t}</p>`; }
 
   function recompute(){
     if(!started) return;
     const cn = readNum('cn'), dPct = readNum('d'), n = readNum('n'), c0 = readNum('c0');
     const known = {c0, d: dPct, n, cn};
-    const requiredKeys = Object.keys(known).filter(k => k !== target);
-    const allKnown = requiredKeys.every(k => known[k] !== null);
+    const allKnown = Object.keys(known).filter(k => k !== target).every(k => known[k] !== null);
+    if(!allKnown){ msg(`Completá los otros 3 datos para que la app despeje ${varLabel[target]}.`); return; }
 
-    if(!allKnown){
-      syncArea.innerHTML = '';
-      resultArea.innerHTML = `<p class="indic-prompt">Completá los otros 3 datos para que la app despeje ${varLabel[target]}.</p>`;
-      return;
-    }
+    const uD = unidad(unidadD, diasD), uN = unidad(unidadN, diasN);
+    if((uD.k === 'Otro' && !uD.dias) || (uN.k === 'Otro' && !uN.dias)){ msg('Cargá la cantidad de días (un número positivo) de la opción «Otro (en días)».'); return; }
+    if(usaDias(uD, uN) && !anio()){ msg('Cargá los días del año (un número positivo).'); return; }
+    const d = dPct ? NX.div(dPct, I(100)) : null;
+    const extraAnio = usaDias(uD, uN) ? notaAnio() : '';
 
-    const uD = unidadD.value, uN = unidadN.value;
-
-    // Etapa 2, caso "incógnita = d": el valor de d se desconoce, pero su unidad (la elegida en
-    // "Plazo de la tasa dato") sigue siendo un dato — si no coincide con la unidad del plazo de
-    // la operación, hay que sincronizar el plazo antes de poder despejar d en esa unidad.
+    // Incógnita d: su unidad (la elegida en «Plazo de la tasa dato») sigue siendo un dato;
+    // si no coincide con la del plazo de la operación, se adecua el plazo a esa unidad.
     if(target === 'd'){
-      if(uD === uN){
-        syncArea.innerHTML = `<div class="indic-sync-box ok"><div class="indic-sync-title">✓ Hay sincronía</div>El plazo de la operación ya está expresado en la misma unidad que le pediste a la tasa (${uD}). Se puede despejar d directamente.</div>`;
-        renderFinal(cn, null, n);
+      if(mismaUnidad(uD, uN)){
+        syncArea.innerHTML = `<div class="indic-sync-box ok"><div class="indic-sync-title">✓ Hay sincronía</div>El plazo de la operación ya está expresado en la unidad que le pediste a la tasa (${plur(uD)}). Se puede despejar d directamente.</div>`;
+        renderFinal({cn, c0, d:null, n}, uD);
       } else {
-        const nConvertido = convertirPlazo(n, uN, uD);
-        syncArea.innerHTML = `<div class="indic-sync-box warn"><div class="indic-sync-title">⚠ No hay sincronía</div>Pediste la tasa en <b>${uD}</b>, pero el plazo de la operación está en <b>${uN}</b>. Para poder despejar d en la unidad pedida, convertimos el plazo: <b>n(${uD}) = ${fmt(nConvertido,2)}</b>.</div>`;
-        renderFinal(cn, null, nConvertido);
+        const r = razon(uN, uD), nC = NX.mul(n, r);
+        syncArea.innerHTML = `<div class="indic-sync-box warn"><div class="indic-sync-title">⚠ No hay sincronía</div>Pediste la tasa ${adj(uD)}, pero el plazo de la operación está en ${plur(uN)}. Para despejar d en la unidad pedida, adecuamos el plazo: un ${sing(uN)} equivale a ${equiv(r, uD)}, así que <b>n = ${S(n,4)} · ${fr(r)} = ${S(nC,4)} ${plur(uD)}</b>.${extraAnio}</div>`;
+        renderFinal({cn, c0, d:null, n:nC}, uD);
       }
       return;
     }
 
-    // Etapa 2, caso "incógnita = n": el valor de n se desconoce, pero su unidad (la elegida en
-    // "Unidad del plazo de la operación") sigue siendo un dato — si no coincide con la unidad de
-    // la tasa dato, hay que sincronizar la tasa antes de poder despejar n en esa unidad.
+    // Incógnita n: su unidad (la elegida en «Unidad del plazo de la operación») sigue siendo un dato;
+    // si no coincide con la de la tasa dato, se adecua la tasa a esa unidad.
     if(target === 'n'){
-      if(uD === uN){
-        syncArea.innerHTML = `<div class="indic-sync-box ok"><div class="indic-sync-title">✓ Hay sincronía</div>La tasa ya está expresada en la misma unidad en la que pedís el plazo (${uN}). Se puede despejar n directamente.</div>`;
-        renderFinal(cn, dPct, null);
+      if(mismaUnidad(uD, uN)){
+        syncArea.innerHTML = `<div class="indic-sync-box ok"><div class="indic-sync-title">✓ Hay sincronía</div>La tasa ya está expresada en la unidad en la que pedís el plazo (${plur(uN)}). Se puede despejar n directamente.</div>`;
+        renderFinal({cn, c0, d, n:null}, uN);
       } else {
-        const dConvertido = convertirTasa(dPct, uD, uN);
-        syncArea.innerHTML = `<div class="indic-sync-box warn"><div class="indic-sync-title">⚠ No hay sincronía</div>La tasa está en <b>${uD}</b>, pero pediste el plazo en <b>${uN}</b>. Para poder despejar n en la unidad pedida, convertimos la tasa: <b>d(${uN}) = ${fmt(dConvertido,2)}%</b>.</div>`;
-        renderFinal(cn, dConvertido, null);
+        const r = razon(uN, uD), dC = NX.mul(d, r);
+        syncArea.innerHTML = `<div class="indic-sync-box warn"><div class="indic-sync-title">⚠ No hay sincronía</div>La tasa es ${adj(uD)}, pero pediste el plazo en ${plur(uN)}. Para despejar n en la unidad pedida, adecuamos la tasa, que en el RDSB es proporcional al plazo: un ${sing(uN)} equivale a ${equiv(r, uD)}, así que <b>d ${adj(uN)} = ${S(dPct,4)}% · ${fr(r)} = ${S(NX.mul(dPct,r),4)}%</b>.${extraAnio}</div>`;
+        renderFinal({cn, c0, d:dC, n:null}, uN);
       }
       return;
     }
 
-    if(uD === uN){
-      syncArea.innerHTML = `<div class="indic-sync-box ok"><div class="indic-sync-title">✓ Hay sincronía</div>La tasa y el plazo de la operación están expresados en la misma unidad (${uD}). Se puede resolver directamente.</div>`;
-      renderFinal(cn, dPct, n);
+    if(mismaUnidad(uD, uN)){
+      syncArea.innerHTML = `<div class="indic-sync-box ok"><div class="indic-sync-title">✓ Hay sincronía</div>La tasa y el plazo de la operación están expresados en la misma unidad (${plur(uD)}). Se puede resolver directamente.</div>`;
+      renderFinal({cn, c0, d, n}, uD);
       return;
     }
 
-    // No hay sincronía: mostrar aviso + las 2 estrategias
+    // No hay sincronía: aviso + los dos cursos de acción alternativos
     syncArea.innerHTML = `
       <div class="indic-sync-box warn">
         <div class="indic-sync-title">⚠ No hay sincronía</div>
-        La tasa dato está en <b>${uD}</b> y el plazo de la operación está en <b>${uN}</b> — no coinciden. Elegí una estrategia para sincronizarlos:
+        La tasa dato está en <b>${plur(uD)}</b> y el plazo de la operación está en <b>${plur(uN)}</b>: no coinciden. Para sincronizarlos, elegí un curso de acción entre las siguientes alternativas. En el RDSB, las dos llevan al mismo resultado y con la misma complejidad.
         <div class="indic-strategy-btns">
-          <button class="indic-strategy-btn ${strategy==='plazo'?'chosen':''}" id="btn-strat-plazo" type="button">Estrategia 1 — Adecuar el plazo a la unidad de la tasa</button>
-          <button class="indic-strategy-btn ${strategy==='tasa'?'chosen':''}" id="btn-strat-tasa" type="button">Estrategia 2 — Generar la tasa equivalente al plazo de la operación</button>
+          <button class="indic-strategy-btn ${cursoAccion==='plazo'?'chosen':''}" id="btn-strat-plazo" type="button">Curso de acción 1 — Adecuar el plazo a la unidad de la tasa</button>
+          <button class="indic-strategy-btn ${cursoAccion==='tasa'?'chosen':''}" id="btn-strat-tasa" type="button">Curso de acción 2 — Adecuar la tasa a la unidad del plazo (equivalencia financiera de tasas)</button>
         </div>
         <div id="indic-strat-detail" style="margin-top:12px;"></div>
       </div>
     `;
-    document.getElementById('btn-strat-plazo').addEventListener('click', () => { strategy = 'plazo'; recompute(); });
-    document.getElementById('btn-strat-tasa').addEventListener('click', () => { strategy = 'tasa'; recompute(); });
-
-    if(!strategy){
-      resultArea.innerHTML = '';
-      return;
-    }
+    document.getElementById('btn-strat-plazo').addEventListener('click', () => { cursoAccion = 'plazo'; recompute(); });
+    document.getElementById('btn-strat-tasa').addEventListener('click', () => { cursoAccion = 'tasa'; recompute(); });
+    if(!cursoAccion){ resultArea.innerHTML = ''; return; }
 
     const detail = document.getElementById('indic-strat-detail');
-    if(strategy === 'plazo'){
-      const nConvertido = convertirPlazo(n, uN, uD);
-      detail.innerHTML = `Convertimos el plazo de la operación ${uN} a ${uD}: <b>n(${uD}) = ${fmt(nConvertido,2)}</b>. Ya sincronizados, resolvemos con d(${uD}) = ${fmt(dPct,2)}% y n(${uD}) = ${fmt(nConvertido,2)}.`;
-      if(window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([detail]);
-      renderFinal(cn, dPct, nConvertido);
+    if(cursoAccion === 'plazo'){
+      const r = razon(uN, uD), nC = NX.mul(n, r);
+      detail.innerHTML = `Adecuamos el plazo de la operación a la unidad de la tasa: un ${sing(uN)} equivale a ${equiv(r, uD)}, así que <b>n = ${S(n,4)} · ${fr(r)} = ${S(nC,4)} ${plur(uD)}</b>. Ya sincronizados, resolvemos con d = ${S(dPct,4)}% ${adj(uD)} y n = ${S(nC,4)} ${plur(uD)}.${extraAnio}`;
+      renderFinal({cn, c0, d, n:nC}, uD);
     } else {
-      const dConvertido = convertirTasa(dPct, uD, uN);
-      detail.innerHTML = `Calculamos la tasa nominal equivalente de ${uD} a ${uN}: <b>d(${uN}) = ${fmt(dConvertido,2)}%</b>. Ya sincronizados, resolvemos con d(${uN}) = ${fmt(dConvertido,2)}% y n(${uN}) = ${fmt(n,2)}.`;
-      if(window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([detail]);
-      renderFinal(cn, dConvertido, n);
+      const r = razon(uN, uD), dC = NX.mul(d, r);
+      detail.innerHTML = `Adecuamos la tasa a la unidad del plazo, que en el RDSB es proporcional al plazo: un ${sing(uN)} equivale a ${equiv(r, uD)}, así que <b>d ${adj(uN)} = ${S(dPct,4)}% · ${fr(r)} = ${S(NX.mul(dPct,r),4)}%</b>. Ya sincronizados, resolvemos con d = ${S(NX.mul(dPct,r),4)}% ${adj(uN)} y n = ${S(n,4)} ${plur(uN)}.${extraAnio}`;
+      renderFinal({cn, c0, d:dC, n}, uN);
     }
   }
 
-  // Estado inicial: nada elegido todavía, los campos permanecen ocultos hasta que el
-  // alumno elija una pestaña.
+  syncDiasUI();
+  // Estado inicial: nada elegido todavía; los campos permanecen ocultos hasta que se elija una pestaña.
 })();
 
 
@@ -4276,6 +4457,57 @@ function formulaText(mechanic, nature, isNominal){
   return "r = d_s / py_bt_t   donde d_s = [1 − (1+i)^(−n)] / n   (nominal = efectiva, régimen lineal)";
 }
 
+/* ---- Versión RDSB: el plazo de la operación no interviene. Su valor por defecto sigue el ciclo de la tasa
+   a obtener (si está en días, el de la tasa dato; si las dos están en días, días). ---- */
+const OP_DE_TASA = {"Anual":"Año","Semestral":"Semestre","Cuatrimestral":"Cuatrimestre","Trimestral":"Trimestre","Bimestral":"Bimestre","Mensual":"Mes"};
+function syncOpPlazo(){
+  const t = $('te1_t_plazo').value, d = $('te1_d_plazo').value;
+  if(t !== 'Otro'){ $('te1_op_unidad').value = OP_DE_TASA[t]; $('te1_op_n').value = 1; }
+  else if(d !== 'Otro'){ $('te1_op_unidad').value = OP_DE_TASA[d]; $('te1_op_n').value = 1; }
+  else { $('te1_op_unidad').value = 'Día'; $('te1_op_n').value = parseInt($('te1_t_plazo_dias').value,10) || 1; }
+  refreshConditionals();
+}
+['te1_t_plazo','te1_d_plazo'].forEach(id => $(id).addEventListener('change', syncOpPlazo));
+$('te1_t_plazo_dias').addEventListener('input', syncOpPlazo);
+
+/* ---- Pasos exactos de la equivalencia dentro del RDSB (la tasa es proporcional al plazo) ---- */
+const MESES_T = {"Anual":12,"Semestral":6,"Cuatrimestral":4,"Trimestral":3,"Bimestral":2,"Mensual":1};
+const ADJ_T = {"Anual":"anual","Semestral":"semestral","Cuatrimestral":"cuatrimestral","Trimestral":"trimestral","Bimestral":"bimestral","Mensual":"mensual"};
+function pasosRDSB(){
+  const S = NX.show, I = NX.I;
+  const r = NX.parse($('te1_d_valor').value);
+  if(!r) return null;
+  const du = $('te1_d_plazo').value, tu = $('te1_t_plazo').value;
+  const dd = du === 'Otro' ? I(parseInt($('te1_d_plazo_dias').value,10)) : null;
+  const td = tu === 'Otro' ? I(parseInt($('te1_t_plazo_dias').value,10)) : null;
+  const Yn = parseInt($('te1_anio_dias').value,10), Y = I(Yn);
+  const fr = f => f.d === 1n ? S(f,4) : `${f.n}/${f.d}`;
+  const adj = (u, dias) => u === 'Otro' ? `para ${S(dias,4)} días` : ADJ_T[u];
+  const pct = x => `${S(x,4)} %`;
+  const lines = [];
+  let res;
+  if(du !== 'Otro' && tu !== 'Otro'){
+    const f = NX.F(BigInt(MESES_T[tu]), BigInt(MESES_T[du]));
+    res = NX.mul(r, f);
+    lines.push(NX.cmp(f, I(1)) === 0 ? `Las dos tasas tienen el mismo plazo: ${pct(r)} ${adj(du)}.`
+      : `${pct(r)} ${adj(du)} · ${fr(f)} = ${pct(res)} ${adj(tu)} (relación exacta entre ciclos medidos en meses)`);
+  } else if(du !== 'Otro'){
+    const fa = NX.F(12n, BigInt(MESES_T[du])), an = NX.mul(r, fa);
+    if(du !== 'Anual') lines.push(`${pct(r)} ${adj(du)} · ${fr(fa)} = ${pct(an)} anual (relación exacta entre ciclos medidos en meses)`);
+    res = NX.mul(an, NX.div(td, Y));
+    lines.push(`${pct(an)} anual · ${S(td,4)}/${Yn} = ${pct(res)} ${adj(tu, td)}`);
+  } else if(tu !== 'Otro'){
+    const an = NX.mul(r, NX.div(Y, dd));
+    lines.push(`${pct(r)} ${adj(du, dd)} · ${Yn}/${S(dd,4)} = ${pct(an)} anual`);
+    if(tu !== 'Anual'){ const fm = NX.F(BigInt(MESES_T[tu]), 12n); res = NX.mul(an, fm); lines.push(`${pct(an)} anual · ${fr(fm)} = ${pct(res)} ${adj(tu)} (relación exacta entre ciclos medidos en meses)`); }
+    else res = an;
+  } else {
+    res = NX.mul(r, NX.div(td, dd));
+    lines.push(`${pct(r)} ${adj(du, dd)} · ${S(td,4)}/${S(dd,4)} = ${pct(res)} ${adj(tu, td)}`);
+  }
+  return {res, lines, usaDias: du === 'Otro' || tu === 'Otro', anio: Yn};
+}
+
 function calcular(){
   $('te1_errBox').textContent = "";
   try{
@@ -4338,11 +4570,14 @@ function calcular(){
     $('te1_r_ann').textContent = fmtPct(ann);
     $('te1_r_pybtt').textContent = fmtNum(py_bt_t,4);
 
-    $('te1_r_formula').textContent =
-`i (pivote) = ${fmtPct(i)}
-tasa anual en régimen deseado = ${fmtPct(ann)}
-${formulaText(t_mech, t_nat, t_isNom)}
-resultado = ${fmtPct(final)}`;
+    // ---- fórmula realmente aplicada (dentro del RDSB, regla de tres: la tasa es proporcional al plazo) ----
+    const ps = pasosRDSB();
+    if(ps){
+      const dec = parseInt($('te1_decimales').value, 10);
+      $('te1_r_final').innerHTML = NX.show(ps.res, dec) + ' %';
+      $('te1_r_formula').innerHTML = 'Dentro del RDSB, la tasa es proporcional al plazo (regla de tres simple):<br>' + ps.lines.join('<br>') +
+        (ps.usaDias ? `<br><br>En este análisis se considera que el año tiene ${ps.anio.toLocaleString('es-AR')} días (${ps.anio === 365 ? 'valor por defecto' : 'valor elegido por vos'}).` : '');
+    }
 
   }catch(err){
     $('te1_errBox').textContent = err.message;
@@ -4355,6 +4590,7 @@ $('te1_calc').addEventListener('click', calcular);
 $('te1_decimales').addEventListener('change', calcular);
 refreshRegimenConstraints();
 refreshConditionals();
+syncOpPlazo();
 calcular();
 
 })();
@@ -4644,39 +4880,75 @@ calcular();
 </script>
 
 <script>
-/* Motor de gráficos SVG reutilizable — sin librerías externas.
-   curves: array de {pts:[{q,p}], color, dash:bool, noPoints:bool}
-   q = eje horizontal (variable libre), p = eje vertical (variable dependiente) */
-function svgChart(curves, qMax, pMax, opts){
+/* Motor de gráficos SVG reutilizable — sin librerías externas. Sigue los colores del tema (variables CSS).
+   curves: array de {pts:[{q,p}], color (CSS), dash:bool, noPoints:bool}
+   q = eje horizontal (variable independiente libre), p = eje vertical (variable resultado).
+   opts: qMin, qMax, pMin, pMax, xPct/yPct (rótulos en porcentaje), xLabel, yLabel, highlight {q,p} */
+var svgChartSeq = 0;
+function chartTicks(min, max){
+  var span = max - min; if(!(span > 0)) span = Math.abs(max) || 1;
+  var raw = span/5, pow = Math.pow(10, Math.floor(Math.log10(raw))), f = raw/pow;
+  var step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow;
+  var lo = Math.floor(min/step + 1e-9)*step, hi = Math.ceil(max/step - 1e-9)*step;
+  if(hi <= lo) hi = lo + step;
+  var ticks = []; for(var v = lo; v <= hi + step*1e-6; v += step) ticks.push(Math.abs(v) < step*1e-9 ? 0 : v);
+  return {lo:lo, hi:hi, step:step, ticks:ticks};
+}
+function chartTickLabel(v, step, pct){
+  var k = pct ? 100 : 1, dec = 0;
+  // los decimales justos para que los rótulos sean exactos y no se repitan
+  while(dec < 6 && Math.abs(Math.round(step*k*Math.pow(10,dec)) - step*k*Math.pow(10,dec)) > 1e-6) dec++;
+  return (v*k).toLocaleString('es-AR', {minimumFractionDigits:dec, maximumFractionDigits:dec}) + (pct ? '%' : '');
+}
+function svgChart(curves, opts){
   opts = opts || {};
-  var qMin = (opts.qMin!==undefined) ? opts.qMin : 0;
-  var pMin = (opts.pMin!==undefined) ? opts.pMin : 0;
-  var W=440, H=240, L=50, R=14, T=12, B=30;
+  var tq = chartTicks(opts.qMin, opts.qMax), tp = chartTicks(opts.pMin, opts.pMax);
+  var qMin = tq.lo, qMax = tq.hi, pMin = tp.lo, pMax = tp.hi;
+  var W=440, H=240, L=58, R=14, T=12, B=30;
   function mx(q){ return L + ((q-qMin)/(qMax-qMin))*(W-L-R); }
   function my(p){ return H-B - ((p-pMin)/(pMax-pMin))*(H-T-B); }
+  var id = 'svgclip' + (++svgChartSeq);
   var s = '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
-  var steps=5;
-  for(var i=0;i<=steps;i++){
-    var qv = qMin + (qMax-qMin)*i/steps, pv = pMin + (pMax-pMin)*i/steps;
-    var xg = mx(qv), yg = my(pv);
-    s += '<line x1="'+xg+'" y1="'+T+'" x2="'+xg+'" y2="'+(H-B)+'" stroke="#E4E9E7" stroke-width="1"/>';
-    s += '<line x1="'+L+'" y1="'+yg+'" x2="'+(W-R)+'" y2="'+yg+'" stroke="#E4E9E7" stroke-width="1"/>';
-    s += '<text x="'+xg+'" y="'+(H-B+14)+'" font-size="8" fill="#5B6570" text-anchor="middle" font-family="monospace">'+fmt(qv,1)+'</text>';
-    s += '<text x="'+(L-7)+'" y="'+(yg+3)+'" font-size="8" fill="#5B6570" text-anchor="end" font-family="monospace">'+fmt(pv,1)+'</text>';
-  }
-  s += '<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" stroke="#B9C2BE" stroke-width="1.3"/>';
-  s += '<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#B9C2BE" stroke-width="1.3"/>';
-  s += '<text x="'+(W-R)+'" y="'+(H-B-6)+'" font-size="9.5" fill="#1B2430" text-anchor="end" font-family="sans-serif">'+(opts.xLabel||'x')+'</text>';
-  s += '<text x="'+(L+4)+'" y="'+(T+10)+'" font-size="9.5" fill="#1B2430" text-anchor="start" font-family="sans-serif">'+(opts.yLabel||'f(x)')+'</text>';
-  curves.forEach(function(c){
-    if(!c.pts.length) return;
-    var pts = c.pts.map(function(pt){ return mx(pt.q)+','+my(pt.p); }).join(' ');
-    var dash = c.dash ? 'stroke-dasharray="5,4"' : '';
-    s += '<polyline points="'+pts+'" fill="none" stroke="'+c.color+'" stroke-width="2.4" '+dash+'/>';
-    if(!c.noPoints){ c.pts.forEach(function(pt,idx){ if(idx % Math.max(1,Math.floor(c.pts.length/12))===0) s += '<circle cx="'+mx(pt.q)+'" cy="'+my(pt.p)+'" r="2.4" fill="'+c.color+'"/>'; }); }
+  s += '<defs><clipPath id="'+id+'"><rect x="'+L+'" y="'+T+'" width="'+(W-L-R)+'" height="'+(H-T-B)+'"/></clipPath></defs>';
+  tq.ticks.forEach(function(qv){
+    var xg = mx(qv);
+    s += '<line x1="'+xg+'" y1="'+T+'" x2="'+xg+'" y2="'+(H-B)+'" style="stroke:var(--chart-grid)" stroke-width="1"/>';
+    s += '<text x="'+xg+'" y="'+(H-B+14)+'" font-size="8" style="fill:var(--ink-soft)" text-anchor="middle" font-family="monospace">'+chartTickLabel(qv, tq.step, opts.xPct)+'</text>';
   });
+  tp.ticks.forEach(function(pv){
+    var yg = my(pv);
+    s += '<line x1="'+L+'" y1="'+yg+'" x2="'+(W-R)+'" y2="'+yg+'" style="stroke:var(--chart-grid)" stroke-width="1"/>';
+    s += '<text x="'+(L-7)+'" y="'+(yg+3)+'" font-size="8" style="fill:var(--ink-soft)" text-anchor="end" font-family="monospace">'+chartTickLabel(pv, tp.step, opts.yPct)+'</text>';
+  });
+  s += '<line x1="'+L+'" y1="'+T+'" x2="'+L+'" y2="'+(H-B)+'" style="stroke:var(--line-strong)" stroke-width="1.3"/>';
+  s += '<line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" style="stroke:var(--line-strong)" stroke-width="1.3"/>';
+  if(pMin < 0 && pMax > 0) s += '<line x1="'+L+'" y1="'+my(0)+'" x2="'+(W-R)+'" y2="'+my(0)+'" style="stroke:var(--line-strong)" stroke-width="1"/>';
+  s += '<text x="'+(W-R)+'" y="'+(H-B-6)+'" font-size="9.5" style="fill:var(--ink)" text-anchor="end" font-family="sans-serif">'+(opts.xLabel||'x')+'</text>';
+  s += '<text x="'+(L+4)+'" y="'+(T+10)+'" font-size="9.5" style="fill:var(--ink)" text-anchor="start" font-family="sans-serif">'+(opts.yLabel||'f(x)')+'</text>';
+  s += '<g clip-path="url(#'+id+')">';
+  var jump = (pMax-pMin);
+  curves.forEach(function(c){
+    // se corta la curva donde no hay valor (división por cero) o donde salta de un lado a otro de una asíntota
+    var segs = [], cur = [];
+    c.pts.forEach(function(pt, i){
+      var prev = c.pts[i-1];
+      if(!isFinite(pt.p) || (prev && isFinite(prev.p) && Math.abs(pt.p-prev.p) > jump && (pt.p>0) !== (prev.p>0))){
+        if(cur.length) segs.push(cur); cur = [];
+        if(!isFinite(pt.p)) return;
+      }
+      cur.push(pt);
+    });
+    if(cur.length) segs.push(cur);
+    var dash = c.dash ? 'stroke-dasharray="5,4"' : '';
+    segs.forEach(function(seg){
+      if(seg.length < 2) return;
+      var pts = seg.map(function(pt){ var yy = Math.max(-5*H, Math.min(6*H, my(pt.p))); return mx(pt.q)+','+yy; }).join(' ');
+      s += '<polyline points="'+pts+'" fill="none" style="stroke:'+c.color+'" stroke-width="2.4" '+dash+'/>';
+    });
+  });
+  s += '</g>';
   if(opts.highlight && isFinite(opts.highlight.p)){
-    s += '<circle cx="'+mx(opts.highlight.q)+'" cy="'+my(opts.highlight.p)+'" r="5.5" fill="#B8862B" stroke="#fff" stroke-width="1.5"/>';
+    s += '<circle cx="'+mx(opts.highlight.q)+'" cy="'+my(opts.highlight.p)+'" r="5.5" style="fill:var(--gold);stroke:var(--paper)" stroke-width="1.5"/>';
   }
   s += '</svg>';
   return s;
@@ -4685,16 +4957,16 @@ function svgChart(curves, qMax, pMax, opts){
 
 <script>
 (function(){
-  // ===== Metadatos de las 4 variables de RDSB =====
+  // ===== Metadatos de las 4 variables de RDSB (dec = decimales visibles según el criterio de presentación) =====
   var MDC_VARS = {
-    Cn: { label:'Cₙ', name:'Capital final o nominal (dato)', min:100,  max:8000, step:100, def:1000, pct:false },
-    C0: { label:'C₀', name:'Capital actual',              min:100,  max:5000, step:100, def:900,  pct:false },
-    d:  { label:'d',  name:'Tasa de descuento efectiva periódica', min:0.5, max:15, step:0.5, def:2, pct:true  },
-    n:  { label:'n',  name:'Plazo en períodos',           min:1,    max:24,   step:1,   def:5,    pct:false }
+    Cn: { label:'Cₙ', name:'Capital final o nominal (dato)',       def:1000, pct:false, dec:2 },
+    C0: { label:'C₀', name:'Capital actual',                       def:900,  pct:false, dec:2 },
+    d:  { label:'d',  name:'Tasa de descuento nominal periódica',  def:2,    pct:true,  dec:4 },
+    n:  { label:'n',  name:'Plazo en períodos',                    def:5,    pct:false, dec:4 }
   };
   var MDC_ORDER = ['Cn','C0','d','n'];
 
-  // ===== Plantillas de fórmula (una por variable dependiente posible), en nombres reales =====
+  // ===== Plantillas de fórmula (una por variable resultado posible), en nombres reales =====
   var MDC_TEMPLATES = {
     C0: 'Cn*(1-d*n)',
     Cn: 'C0/(1-d*n)',
@@ -4704,14 +4976,19 @@ function svgChart(curves, qMax, pMax, opts){
 
   var mdc = { dep: 'C0', x: 'Cn', y: 'n', z: 'd' };
 
-  // Valores actuales de x/y/z, cargados en la parametrización (unidad de cálculo — d como decimal)
+  // Caso base: valores cargados en el panel (unidad de cálculo — d como decimal)
   var mdcPanelValues = {};
-
-  // Gráfico 2: para cada fija (y/z), el "nuevo valor" que el alumno cargó ahí — null = todavía no tocó nada
+  // Gráfico 1: valor actual de la variable independiente libre (arranca en el caso base)
+  var mdcXNow = null;
+  // Gráfico 2: para cada fija (y/z), el "nuevo valor" aplicado — null = todavía no se aplicó nada
   var mdcShiftAfter = { y: null, z: null };
   var mdcShiftRole = 'y';
+  // Modo de generar los gráficos: 'barra' (barra deslizante) o 'propios' (parámetros propios, sin barra)
+  var mdcModo = 'barra';
 
   function mdc$(id){ return document.getElementById(id); }
+  function disp(key, val){ return NX.show(NX.fromNum(MDC_VARS[key].pct ? val*100 : val), MDC_VARS[key].dec) + (MDC_VARS[key].pct ? '%' : ''); }
+  function dispText(key, val){ return NX.show(NX.fromNum(MDC_VARS[key].pct ? val*100 : val), MDC_VARS[key].dec, 'text'); }
 
   // ===== Poblar los 4 selects de roles =====
   function mdcPopulateSelects(){
@@ -4730,51 +5007,42 @@ function svgChart(curves, qMax, pMax, opts){
 
   function mdcOnRoleChange(role, newVal){
     var oldVal = mdc[role];
-    var roles = ['dep','x','y','z'];
     var conflictRole = null;
-    roles.forEach(function(r){ if(r!==role && mdc[r]===newVal) conflictRole = r; });
-
+    ['dep','x','y','z'].forEach(function(r){ if(r!==role && mdc[r]===newVal) conflictRole = r; });
     mdc[role] = newVal;
     if(conflictRole){ mdc[conflictRole] = oldVal; }
-
     mdcPopulateSelects();
     mdcRebuildFormula();
-    ['x','y','z'].forEach(function(r){
-      if(r === role || r === conflictRole){
-        mdcResetPanelControl(r);
-      }
-    });
-    ['y','z'].forEach(function(r){
-      if(r === role || r === conflictRole){
-        mdcShiftAfter[r] = null;
-      }
-    });
+    ['x','y','z'].forEach(function(r){ if(r === role || r === conflictRole) mdcResetPanelControl(r); });
+    ['y','z'].forEach(function(r){ if(r === role || r === conflictRole) mdcShiftAfter[r] = null; });
+    mdcResetX();
     mdcRefreshShiftLabels();
     mdcRenderAll();
   }
 
-  // ===== Generar el texto de fórmula en x/y/z a partir del mapeo actual, y los rótulos de mapeo =====
+  // ===== Texto de la fórmula en x/y/z según el mapeo actual, y rótulos =====
   function mdcRebuildFormula(){
-    var template = MDC_TEMPLATES[mdc.dep];
-    var text = template;
-    ['x','y','z'].forEach(function(role){
-      var realKey = mdc[role];
-      var re = new RegExp('\\b' + realKey + '\\b', 'g');
-      text = text.replace(re, role);
-    });
+    var text = MDC_TEMPLATES[mdc.dep];
+    ['x','y','z'].forEach(function(role){ text = text.replace(new RegExp('\\b' + mdc[role] + '\\b', 'g'), role); });
     mdc$('mdc-formula').value = text;
     mdc$('mdc-formula-label').textContent = MDC_VARS[mdc.dep].label + ' = f(x;y,z)';
     mdc$('mdc-mov-tag').textContent = 'variable independiente libre: ' + MDC_VARS[mdc.x].label;
-
     mdc$('mdc-map-dep').innerHTML = MDC_VARS[mdc.dep].label + ' <b>= variable resultado</b> (se calcula sola)';
     mdc$('mdc-map-x').innerHTML = MDC_VARS[mdc.x].label + ' <b>= x</b> (variable independiente libre)';
     mdc$('mdc-map-y').innerHTML = MDC_VARS[mdc.y].label + ' <b>= y</b> (variable independiente fija 1)';
     mdc$('mdc-map-z').innerHTML = MDC_VARS[mdc.z].label + ' <b>= z</b> (variable independiente fija 2)';
-
     mdc$('mdc-x-label-text').textContent = MDC_VARS[mdc.x].label + ' = x (variable independiente libre)';
     mdc$('mdc-panel-x-label-text').textContent = 'Valor de x';
     mdc$('mdc-panel-y-label-text').textContent = 'Valor de y';
     mdc$('mdc-panel-z-label-text').textContent = 'Valor de z';
+  }
+
+  // Rango de la barra deslizante: arranca en el caso base y va desde cerca de cero hasta el doble
+  function sliderRange(slider, key, baseVal){
+    var b = MDC_VARS[key].pct ? baseVal*100 : baseVal;
+    if(b > 0){ slider.min = b/100; slider.max = 2*b; slider.step = b/100; }
+    else { var w = Math.abs(b) || 1; slider.min = b - w; slider.max = b + w; slider.step = w/100; }
+    slider.value = b;
   }
 
   function mdcRefreshShiftLabels(){
@@ -4783,81 +5051,71 @@ function svgChart(curves, qMax, pMax, opts){
     var role = mdcShiftRole, key = mdc[role], v = MDC_VARS[key];
     mdc$('mdc-shift-varname').textContent = v.label;
     mdc$('mdc-shift-label-text').textContent = v.label + ' = ' + role;
-    var startVal = mdcShiftAfter[role] !== null ? mdcShiftAfter[role] : mdcPanelVal(role);
+    var base = mdcPanelVal(role);
+    var startVal = mdcShiftAfter[role] !== null ? mdcShiftAfter[role] : base;
     var slider = mdc$('mdc-shift-slider');
-    slider.min = v.min; slider.max = v.max; slider.step = v.step;
+    sliderRange(slider, key, base);
     slider.value = v.pct ? startVal*100 : startVal;
-    mdc$('mdc-shift-val').textContent = fmt(v.pct ? startVal*100 : startVal, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').innerHTML = disp(key, startVal);
     mdc$('mdc-shift-manual').value = '';
     mdcRefreshShiftStatus();
   }
 
   function mdcRefreshShiftStatus(){
-    var role = mdcShiftRole, v = MDC_VARS[mdc[role]];
-    var beforeVal = mdcPanelVal(role); // siempre en vivo, desde la parametrización
+    var role = mdcShiftRole, key = mdc[role], v = MDC_VARS[key];
+    var beforeVal = mdcPanelVal(role);
     if(mdcShiftAfter[role] === null){
-      mdc$('mdc-shift-status').innerHTML = 'Punto de partida (parametrización): ' + v.label + ' = ' +
-        fmt(v.pct?beforeVal*100:beforeVal, v.pct?1:2) + (v.pct?'%':'') + '. Todavía no cargaste un nuevo valor.';
+      mdc$('mdc-shift-status').innerHTML = 'Punto de partida (caso base): ' + v.label + ' = ' + disp(key, beforeVal) + '. Todavía no cargaste un nuevo valor.';
     } else {
-      mdc$('mdc-shift-status').innerHTML = '<b>Desplazamiento</b>: antes (parametrización): ' + v.label + ' = ' +
-        fmt(v.pct?beforeVal*100:beforeVal, v.pct?1:2) + (v.pct?'%':'') + ' &rarr; ahora: ' + v.label + ' = ' +
-        fmt(v.pct?mdcShiftAfter[role]*100:mdcShiftAfter[role], v.pct?1:2) + (v.pct?'%':'') + '.';
+      mdc$('mdc-shift-status').innerHTML = '<b>Desplazamiento</b>: antes (caso base): ' + v.label + ' = ' + disp(key, beforeVal) +
+        ' &rarr; ahora: ' + v.label + ' = ' + disp(key, mdcShiftAfter[role]) + '.';
     }
   }
 
-  // ===== Panel: campos de carga (sin slider) para x, y, z =====
+  // ===== Panel: campos de carga del caso base para x, y, z =====
   function mdcResetPanelControl(role){
-    var key = mdc[role], v = MDC_VARS[key];
+    var v = MDC_VARS[mdc[role]];
     mdcPanelValues[role] = v.pct ? v.def/100 : v.def;
-    mdc$('mdc-panel-'+role+'-manual').value = fmt(v.def, v.pct?1:0);
-    if(role === 'x'){
-      var xSlider = mdc$('mdc-x-slider');
-      xSlider.min = v.min; xSlider.max = v.max; xSlider.step = v.step; xSlider.value = v.def;
-      mdc$('mdc-x-manual').value = fmt(v.def, v.pct?1:0);
-      mdc$('mdc-x-val').textContent = fmt(v.def, v.pct?1:0) + (v.pct?'%':'');
-    }
+    mdc$('mdc-panel-'+role+'-manual').value = String(v.def).replace('.', ',');
   }
-
-  // Lee y actualiza el estado de una variable desde su campo de carga en la parametrización
+  // Lee el caso base desde el campo de carga (con el dato tal como se escribió)
   function mdcPanelVal(role){
     var v = MDC_VARS[mdc[role]];
     var raw = parseEsNumber(mdc$('mdc-panel-'+role+'-manual').value);
     if(isFinite(raw)){ mdcPanelValues[role] = v.pct ? raw/100 : raw; }
     return mdcPanelValues[role];
   }
-
-  // x se edita en 2 lugares (panel y Gráfico 1) — cualquiera de los dos actualiza al otro
-  function mdcSetXEverywhere(rawDisplay, sourceId){
-    var v = MDC_VARS[mdc.x];
+  // El Gráfico 1 arranca en el caso base de x
+  function mdcResetX(){
+    var key = mdc.x, base = mdcPanelVal('x');
+    mdcXNow = base;
+    sliderRange(mdc$('mdc-x-slider'), key, base);
+    mdc$('mdc-x-manual').value = '';
+    mdc$('mdc-x-val').innerHTML = disp(key, base);
+  }
+  function mdcSetX(rawDisplay, sourceId){
+    var key = mdc.x, v = MDC_VARS[key];
     if(!isFinite(rawDisplay)) return;
-    mdcPanelValues.x = v.pct ? rawDisplay/100 : rawDisplay;
-    if(sourceId !== 'mdc-panel-x-manual') mdc$('mdc-panel-x-manual').value = fmt(rawDisplay, v.pct?1:2);
-    if(sourceId !== 'mdc-x-manual') mdc$('mdc-x-manual').value = fmt(rawDisplay, v.pct?1:2);
+    mdcXNow = v.pct ? rawDisplay/100 : rawDisplay;
     if(sourceId !== 'mdc-x-slider') mdc$('mdc-x-slider').value = rawDisplay;
-    mdc$('mdc-x-val').textContent = fmt(rawDisplay, v.pct?1:2) + (v.pct?'%':'');
+    if(sourceId === 'mdc-x-slider') mdc$('mdc-x-manual').value = '';
+    mdc$('mdc-x-val').innerHTML = disp(key, mdcXNow);
     mdcRenderMov();
   }
 
-  // ===== Compilar fórmula x,y,z (whitelist + traducción de funciones) =====
+  // ===== Compilar fórmula x,y,z (lista blanca + traducción de funciones) =====
   function mdcCompile(text){
-    var t = text.replace(/\bLN\(/gi, 'Math.log(')
-                .replace(/\bEXP\(/gi, 'Math.exp(')
-                .replace(/\bSQRT\(/gi, 'Math.sqrt(')
-                .replace(/\^/g, '**')
-                .replace(/\b[xX]\b/g, 'x')
-                .replace(/\b[yY]\b/g, 'y')
-                .replace(/\b[zZ]\b/g, 'z');
+    var t = text.replace(/\bLN\(/gi, 'Math.log(').replace(/\bEXP\(/gi, 'Math.exp(').replace(/\bSQRT\(/gi, 'Math.sqrt(')
+                .replace(/\^/g, '**').replace(/\b[xX]\b/g, 'x').replace(/\b[yY]\b/g, 'y').replace(/\b[zZ]\b/g, 'z');
     if(!/^[0-9xyzXYZ+\-*/^().,\sMathlogexpsqrt]*$/.test(t.replace(/Math\.(log|exp|sqrt)/g,''))){
       throw new Error('La fórmula contiene caracteres no permitidos.');
     }
     /* eslint-disable no-new-func */
     return new Function('x','y','z', 'return (' + t + ');');
   }
-
   function mdcGetCalc(){
-    var text = mdc$('mdc-formula').value;
     try{
-      var fn = mdcCompile(text);
+      var fn = mdcCompile(mdc$('mdc-formula').value);
       fn(1,1,1);
       mdc$('mdc-formula-error').textContent = '';
       return fn;
@@ -4867,90 +5125,94 @@ function svgChart(curves, qMax, pMax, opts){
     }
   }
 
-  // ===== Gráfico 1: Movimiento — x del estado espejado, y/z de la parametrización (en vivo) =====
+  // ===== Veredictos de una parametrización (x, y, z) con la ley del RDSB, en fracciones exactas =====
+  function mdcVerdict(xv, yv, zv){
+    var vals = {}; vals[mdc.x] = NX.fromNum(xv); vals[mdc.y] = NX.fromNum(yv); vals[mdc.z] = NX.fromNum(zv);
+    var I = NX.I, dep = mdc.dep, r = null;
+    if(dep === 'C0') r = NX.mul(vals.Cn, NX.sub(I(1), NX.mul(vals.d, vals.n)));
+    else if(dep === 'Cn') r = NX.div(vals.C0, NX.sub(I(1), NX.mul(vals.d, vals.n)));
+    else if(dep === 'd') r = NX.div(NX.sub(I(1), NX.div(vals.C0, vals.Cn)), vals.n);
+    else r = NX.div(NX.sub(I(1), NX.div(vals.C0, vals.Cn)), vals.d);
+    vals[dep] = r;
+    var shown = r === null ? 'no existe' : NX.show(MDC_VARS[dep].pct ? NX.mul(r, I(100)) : r, MDC_VARS[dep].dec) + (MDC_VARS[dep].pct ? '%' : '');
+    return NX.verdict({label: MDC_VARS[dep].label, value: shown, mathOk: r !== null, n: vals.n, d: vals.d, cn: vals.Cn, c0: vals.C0});
+  }
+  function typeset(el){ if(window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([el]); }
+
+  // Dominio del eje horizontal: incluye el 0, el caso base, el doble del caso base y el valor actual
+  function domain(vals){
+    var lo = Math.min.apply(null, [0].concat(vals)), hi = Math.max.apply(null, vals.concat([0]));
+    if(hi === lo) hi = lo + 1;
+    return {lo: lo, hi: hi};
+  }
+  // Rango del eje vertical: la curva completa, salvo cerca de una división por cero, donde se corta;
+  // siempre incluye el 0 y los puntos que importan (que nunca quedan fuera del gráfico)
+  function vRange(ptsList, keep){
+    var ref = 0; keep.forEach(function(p){ if(isFinite(p)) ref = Math.max(ref, Math.abs(p)); });
+    var lim = 4*(ref || 1), mn = 0, mx = 0;
+    ptsList.forEach(function(pts){ pts.forEach(function(pt){ if(isFinite(pt.p) && Math.abs(pt.p) <= lim){ mn = Math.min(mn, pt.p); mx = Math.max(mx, pt.p); } }); });
+    keep.forEach(function(p){ if(isFinite(p)){ mn = Math.min(mn, p); mx = Math.max(mx, p); } });
+    if(mx === mn) mx = mn + 1;
+    return {mn: mn, mx: mx};
+  }
+  function sample(calc, lo, hi, yv, zv){
+    var pts = [];
+    for(var k=0;k<=240;k++){ var q = lo + (hi-lo)*k/240; pts.push({q:q, p:calc(q, yv, zv)}); }
+    return pts;
+  }
+
+  // ===== Gráfico 1: Movimiento =====
   function mdcRenderMov(){
     var calc = mdcGetCalc();
     if(!calc) return;
-    var xKey = mdc.x, xv = MDC_VARS[xKey];
-    var xNow = mdcPanelValues.x;
-    var yNow = mdcPanelVal('y');
-    var zNow = mdcPanelVal('z');
-
-    var pts = [];
-    var lo = 0, hi = xv.pct ? xv.max/100 : xv.max; // el dominio siempre incluye 0, para que el eje vertical quede correctamente ubicado
-    for(var k=0;k<=40;k++){
-      var xv2 = lo + (hi-lo)*k/40;
-      var yv2 = calc(xv2, yNow, zNow);
-      if(isFinite(yv2)) pts.push({q:xv2, p:yv2});
-    }
-    var curPt = calc(xNow, yNow, zNow);
-
-    var allP = pts.map(function(pt){return pt.p;});
-    var rawMin = allP.length ? Math.min.apply(null, allP.concat([curPt])) : 0;
-    var pMin = rawMin;
-    var pMax = allP.length ? Math.max.apply(null, allP.concat([curPt])) : 1;
-    if(pMin>0) pMin = 0;
+    var xKey = mdc.x, base = mdcPanelVal('x');
+    var xNow = mdcXNow, yNow = mdcPanelVal('y'), zNow = mdcPanelVal('z');
+    var dom = domain([base, 2*base, xNow]);
+    var pts = sample(calc, dom.lo, dom.hi, yNow, zNow);
+    var curPt = calc(xNow, yNow, zNow), basePt = calc(base, yNow, zNow);
+    var vr = vRange([pts], [curPt, basePt]);
 
     var movWarn = mdc$('mdc-mov-warning');
-    movWarn.textContent = (!isFinite(curPt) || rawMin < 0)
-      ? '⚠ Este resultado no tiene sentido financiero: revisá los valores cargados (puede ser un error de tipeo, por ejemplo una tasa igual o mayor al 100%).'
-      : '';
+    movWarn.innerHTML = mdcVerdict(xNow, yNow, zNow);
+    typeset(movWarn);
 
-    var svg = svgChart([{pts:pts, color:'#C7CFCC', dash:false, noPoints:true}], hi, pMax, {
-      qMin:lo, pMin:pMin,
+    mdc$('mdc-chart-mov').innerHTML = svgChart([{pts:pts, color:'var(--chart-curve)', dash:false, noPoints:true}], {
+      qMin:dom.lo, qMax:dom.hi, pMin:vr.mn, pMax:vr.mx, xPct: MDC_VARS[xKey].pct, yPct: MDC_VARS[mdc.dep].pct,
       xLabel: MDC_VARS[xKey].label, yLabel: MDC_VARS[mdc.dep].label,
       highlight: isFinite(curPt) ? {q:xNow, p:curPt} : null
     });
-    mdc$('mdc-chart-mov').innerHTML = svg;
 
     mdc$('mdc-mov-readout').innerHTML =
-      '<span>' + MDC_VARS[xKey].label + ' = <b>' + fmt(xv.pct?xNow*100:xNow, xv.pct?1:2) + (xv.pct?'%':'') + '</b></span>' +
-      '<span>' + MDC_VARS[mdc.y].label + ' (variable independiente fija) = <b>' + fmt(MDC_VARS[mdc.y].pct?yNow*100:yNow, MDC_VARS[mdc.y].pct?1:2) + (MDC_VARS[mdc.y].pct?'%':'') + '</b></span>' +
-      '<span>' + MDC_VARS[mdc.z].label + ' (variable independiente fija) = <b>' + fmt(MDC_VARS[mdc.z].pct?zNow*100:zNow, MDC_VARS[mdc.z].pct?1:2) + (MDC_VARS[mdc.z].pct?'%':'') + '</b></span>' +
-      '<span>' + MDC_VARS[mdc.dep].label + ' (variable resultado) = <b>' + fmt(curPt,2) + '</b></span>';
+      '<span>' + MDC_VARS[xKey].label + ' = <b>' + disp(xKey, xNow) + '</b></span>' +
+      '<span>' + MDC_VARS[mdc.y].label + ' (variable independiente fija) = <b>' + disp(mdc.y, yNow) + '</b></span>' +
+      '<span>' + MDC_VARS[mdc.z].label + ' (variable independiente fija) = <b>' + disp(mdc.z, zNow) + '</b></span>' +
+      '<span>' + MDC_VARS[mdc.dep].label + ' (variable resultado) = <b>' + (isFinite(curPt) ? disp(mdc.dep, curPt) : 'no existe') + '</b></span>';
   }
 
-  // ===== Gráfico 2: Desplazamiento — "antes" siempre en vivo desde la parametrización =====
+  // ===== Gráfico 2: Desplazamiento — "antes" siempre en vivo desde el caso base =====
   function mdcRenderShift(previewVal){
     var calc = mdcGetCalc();
     if(!calc) return;
-    var xKey = mdc.x, xv = MDC_VARS[xKey];
-    var role = mdcShiftRole;
-    var otherRole = role==='y' ? 'z' : 'y';
-    var otherVal = mdcPanelVal(otherRole); // la otra fija, también en vivo desde la parametrización
-    var beforeVal = mdcPanelVal(role); // el "antes" es, siempre, lo que hay cargado en la parametrización
+    var xKey = mdc.x, role = mdcShiftRole, otherRole = role==='y' ? 'z' : 'y';
+    var otherVal = mdcPanelVal(otherRole), beforeVal = mdcPanelVal(role), base = mdcPanelVal('x');
     var afterVal = (previewVal !== undefined && isFinite(previewVal)) ? previewVal :
                    (mdcShiftAfter[role] !== null ? mdcShiftAfter[role] : beforeVal);
+    var dom = domain([base, 2*base]);
+    function args(fixedVal){ return role==='y' ? [fixedVal, otherVal] : [otherVal, fixedVal]; }
+    var aB = args(beforeVal), aA = args(afterVal);
+    var ptsBefore = sample(calc, dom.lo, dom.hi, aB[0], aB[1]);
+    var ptsAfter = sample(calc, dom.lo, dom.hi, aA[0], aA[1]);
+    var vr = vRange([ptsBefore, ptsAfter], [calc(base, aB[0], aB[1]), calc(base, aA[0], aA[1])]);
 
-    var lo = 0, hi = xv.pct ? xv.max/100 : xv.max; // el dominio siempre incluye 0, para que el eje vertical quede correctamente ubicado
-    function curveFor(fixedVal){
-      var pts = [];
-      for(var k=0;k<=40;k++){
-        var xv2 = lo + (hi-lo)*k/40;
-        var yArg = role==='y' ? fixedVal : otherVal;
-        var zArg = role==='z' ? fixedVal : otherVal;
-        var pv = calc(xv2, yArg, zArg);
-        if(isFinite(pv)) pts.push({q:xv2, p:pv});
-      }
-      return pts;
-    }
-    var ptsBefore = curveFor(beforeVal);
-    var ptsAfter = curveFor(afterVal);
-    var allP = ptsBefore.concat(ptsAfter).map(function(pt){return pt.p;});
-    var pMin = allP.length ? Math.min.apply(null, allP) : 0, pMax = allP.length ? Math.max.apply(null, allP) : 1;
-    if(pMin>0) pMin = 0;
-
-    var afterInvalid = ptsAfter.length === 0 || Math.min.apply(null, ptsAfter.map(function(pt){return pt.p;})) < 0;
     var shiftWarn = mdc$('mdc-shift-warning');
-    shiftWarn.textContent = afterInvalid
-      ? '⚠ El nuevo valor no da un resultado con sentido financiero: revisá el dato cargado (puede ser un error de tipeo, por ejemplo una tasa igual o mayor al 100%).'
-      : '';
+    shiftWarn.innerHTML = '<p style="margin:10px 0 0;font-size:.88rem;color:var(--ink-soft);">Veredictos para el caso base con el nuevo valor (' + MDC_VARS[mdc[role]].label + ' = ' + disp(mdc[role], afterVal) + '):</p>' + mdcVerdict(base, aA[0], aA[1]);
+    typeset(shiftWarn);
 
-    var svg = svgChart([
-      {pts:ptsBefore, color:'#C7CFCC', dash:true},
-      {pts:ptsAfter, color:'#B8862B', dash:false}
-    ], hi, pMax, { qMin:lo, pMin:pMin, xLabel: MDC_VARS[xKey].label, yLabel: MDC_VARS[mdc.dep].label });
-    mdc$('mdc-chart-shift').innerHTML = svg;
+    mdc$('mdc-chart-shift').innerHTML = svgChart([
+      {pts:ptsBefore, color:'var(--chart-curve)', dash:true},
+      {pts:ptsAfter, color:'var(--gold)', dash:false}
+    ], { qMin:dom.lo, qMax:dom.hi, pMin:vr.mn, pMax:vr.mx, xPct: MDC_VARS[xKey].pct, yPct: MDC_VARS[mdc.dep].pct,
+         xLabel: MDC_VARS[xKey].label, yLabel: MDC_VARS[mdc.dep].label });
   }
 
   function mdcSelectShiftRole(role){
@@ -4960,62 +5222,69 @@ function svgChart(curves, qMax, pMax, opts){
     mdcRefreshShiftLabels();
     mdcRenderShift();
   }
-
   function mdcOnShiftSliderInput(){
-    var role = mdcShiftRole, v = MDC_VARS[mdc[role]];
-    var raw = parseFloat(mdc$('mdc-shift-slider').value);
-    var val = v.pct ? raw/100 : raw;
-    mdc$('mdc-shift-val').textContent = fmt(raw, v.pct?1:2) + (v.pct?'%':'');
+    var key = mdc[mdcShiftRole], v = MDC_VARS[key];
+    var raw = parseFloat(mdc$('mdc-shift-slider').value), val = v.pct ? raw/100 : raw;
+    mdc$('mdc-shift-val').innerHTML = disp(key, val);
     mdc$('mdc-shift-manual').value = '';
     mdcRenderShift(val);
   }
-
   function mdcOnShiftManualInput(){
-    var role = mdcShiftRole, v = MDC_VARS[mdc[role]];
+    var key = mdc[mdcShiftRole], v = MDC_VARS[key];
     var raw = parseEsNumber(mdc$('mdc-shift-manual').value);
     if(!isFinite(raw)){ mdcRenderShift(); return; }
     var val = v.pct ? raw/100 : raw;
     mdc$('mdc-shift-slider').value = raw;
-    mdc$('mdc-shift-val').textContent = fmt(raw, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').innerHTML = disp(key, val);
     mdcRenderShift(val);
   }
-
   function mdcApplyShift(){
-    var role = mdcShiftRole;
-    var v = MDC_VARS[mdc[role]];
+    var role = mdcShiftRole, key = mdc[role], v = MDC_VARS[key];
     var manualRaw = parseEsNumber(mdc$('mdc-shift-manual').value);
-    var raw = isFinite(manualRaw) ? manualRaw : parseFloat(mdc$('mdc-shift-slider').value);
-    if(!isFinite(raw)){
-      mdc$('mdc-shift-status').textContent = 'Ingresá un valor numérico válido antes de aplicar.';
-      return;
-    }
+    var raw = isFinite(manualRaw) ? manualRaw : (mdcModo === 'barra' ? parseFloat(mdc$('mdc-shift-slider').value) : NaN);
+    if(!isFinite(raw)){ mdc$('mdc-shift-status').textContent = 'Ingresá un valor numérico válido antes de aplicar.'; return; }
     mdcShiftAfter[role] = v.pct ? raw/100 : raw;
     mdc$('mdc-shift-manual').value = '';
     mdc$('mdc-shift-slider').value = raw;
-    mdc$('mdc-shift-val').textContent = fmt(raw, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').innerHTML = disp(key, mdcShiftAfter[role]);
     mdcRefreshShiftStatus();
     mdcRenderShift();
   }
 
-  function mdcRenderAll(){
-    mdcRenderMov();
-    mdcRenderShift();
+  // ===== Modo: con la barra deslizante o con mis propios parámetros =====
+  function mdcSetModo(modo){
+    mdcModo = modo;
+    document.querySelectorAll('[data-mdc-modo]').forEach(function(b){ b.classList.toggle('active', b.dataset.mdcModo === modo); });
+    var barra = modo === 'barra';
+    mdc$('mdc-x-slider').style.display = barra ? '' : 'none';
+    mdc$('mdc-shift-slider').style.display = barra ? '' : 'none';
+    mdc$('mdc-shift-drag-hint').style.display = barra ? '' : 'none';
+    mdc$('mdc-x-manual').placeholder = barra ? 'o ingresá un valor manual (admite decimales)' : 'ingresá un valor (admite decimales)';
+    mdc$('mdc-modo-nota').textContent = barra
+      ? 'La barra arranca en el caso base y recorre desde cerca de cero hasta el doble de ese valor. También podés escribir un valor.'
+      : 'Sin barra: escribí cualquier valor. Los ejes se adaptan para que el punto nunca quede fuera del gráfico.';
+    mdcResetX();
+    mdcRefreshShiftLabels();
+    mdcRenderAll();
   }
+
+  function mdcRenderAll(){ mdcRenderMov(); mdcRenderShift(); }
 
   // ===== Listeners =====
   ['dep','x','y','z'].forEach(function(role){
     mdc$('mdc-role-'+role).addEventListener('change', function(e){ mdcOnRoleChange(role, e.target.value); });
   });
   mdc$('mdc-formula').addEventListener('input', mdcRenderAll);
+  document.querySelectorAll('[data-mdc-modo]').forEach(function(b){ b.addEventListener('click', function(){ mdcSetModo(b.dataset.mdcModo); }); });
 
-  // Gráfico 1 — x espejado con el panel (solo campo manual en el panel; slider + manual en el gráfico)
-  mdc$('mdc-x-slider').addEventListener('input', function(){ mdcSetXEverywhere(parseFloat(mdc$('mdc-x-slider').value), 'mdc-x-slider'); });
-  mdc$('mdc-x-manual').addEventListener('input', function(){ mdcSetXEverywhere(parseEsNumber(mdc$('mdc-x-manual').value), 'mdc-x-manual'); });
-  mdc$('mdc-panel-x-manual').addEventListener('input', function(){ mdcSetXEverywhere(parseEsNumber(mdc$('mdc-panel-x-manual').value), 'mdc-panel-x-manual'); });
+  // Gráfico 1 — la variable independiente libre arranca en el caso base y se recorre ahí
+  mdc$('mdc-x-slider').addEventListener('input', function(){ mdcSetX(parseFloat(mdc$('mdc-x-slider').value), 'mdc-x-slider'); });
+  mdc$('mdc-x-manual').addEventListener('input', function(){ mdcSetX(parseEsNumber(mdc$('mdc-x-manual').value), 'mdc-x-manual'); });
 
-  // Panel — y/z: al cambiar, refresca Gráfico 1 (fijas) y Gráfico 2 (su "antes" en vivo + status)
-  mdc$('mdc-panel-y-manual').addEventListener('input', function(){ mdcRenderMov(); mdcRefreshShiftStatus(); mdcRenderShift(); });
-  mdc$('mdc-panel-z-manual').addEventListener('input', function(){ mdcRenderMov(); mdcRefreshShiftStatus(); mdcRenderShift(); });
+  // Panel (caso base): al cambiar, se reinicia el recorrido y se refrescan los dos gráficos
+  mdc$('mdc-panel-x-manual').addEventListener('input', function(){ mdcResetX(); mdcRenderAll(); });
+  mdc$('mdc-panel-y-manual').addEventListener('input', function(){ mdcRefreshShiftLabels(); mdcRenderAll(); });
+  mdc$('mdc-panel-z-manual').addEventListener('input', function(){ mdcRefreshShiftLabels(); mdcRenderAll(); });
 
   // Gráfico 2
   mdc$('mdc-shift-select-y').addEventListener('click', function(){ mdcSelectShiftRole('y'); });
@@ -5030,8 +5299,7 @@ function svgChart(curves, qMax, pMax, opts){
   mdcResetPanelControl('x');
   mdcResetPanelControl('y');
   mdcResetPanelControl('z');
-  mdcRefreshShiftLabels();
-  mdcRenderAll();
+  mdcSetModo('barra');
 
 })();
 </script>
