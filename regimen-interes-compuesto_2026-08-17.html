@@ -2460,7 +2460,7 @@ Clara: Así llegué al retiro final del año calculándolo solo con el primer de
         </div>
 
         <div class="callout">
-          <b>Cómo pensar la equivalencia de tasas efectivas en RIC:</b> a diferencia de las tasas nominales (donde la relación era una simple proporción lineal, regla de 3 simple), la relación cuantitativa entre tasas de interés <b>efectivas</b> dentro del Régimen de Interés Compuesto es una relación de <b>potenciación</b>.<br><br>
+          <b>Cómo pensar la equivalencia de tasas efectivas en RIC:</b> a diferencia de las tasas nominales (donde la relación era una simple proporción lineal, regla de 3 simple), la relación cuantitativa entre tasas de interés <b>efectivas</b> dentro del Régimen de Interés Compuesto no es de proporcionalidad. Para referirnos a ella, la vamos a llamar de <b>potenciación</b>.<br><br>
           El razonamiento intuitivo: si una tasa de interés efectiva <b>bimestral</b> tiene un quantum del 4%, su equivalente en formato tasa de interés efectiva <b>cuatrimestral</b> no es simplemente el doble (eso sería el razonamiento lineal de una tasa nominal) — hay que capitalizar dos veces: (1,04)² − 1 = 8,16% cuatrimestral. La diferencia entre 8% (si fuera lineal) y 8,16% (el valor real) es, precisamente, el efecto de la capitalización que ya venimos estudiando en esta unidad.<br><br>
           Antes de usar la calculadora de abajo, sería aconsejable razonar el resultado esperado con esta lógica de potenciación, y después verificarlo con la herramienta.
         </div>
@@ -3264,8 +3264,8 @@ Clara: Así llegué al retiro final del año calculándolo solo con el primer de
           <li><span class="sym">PEUC:</span> <span class="def"><b>Plazo exacto de una capitalización</b> — el plazo, con su unidad de tiempo, que debe transcurrir para que se produzca una capitalización de los intereses devengados.</span></li>
           <li><span class="sym">\(j_{(m)}\):</span> <span class="def"><b>Tasa de interés nominal</b> — la tasa dato, rotulada con el subíndice m para dejar explícita su relación con la frecuencia de capitalización pactada.</span></li>
           <li><span class="sym">\(i_{(m)}\):</span> <span class="def"><b>Tasa proporcional</b> — la única tasa de interés efectiva que comparte el mismo plazo que el plazo necesario para una capitalización (el mismo m que la nominal). Se obtiene por proporcionalidad lineal a partir de \(j_{(m)}\).</span></li>
-          <li><span class="sym">\(i_{(p)}\):</span> <span class="def"><b>Tasa de interés efectiva para un plazo p</b> — cualquier otra tasa efectiva de la familia, para un plazo de capitalización distinto al de la tasa proporcional (salvo que p = m). No se obtiene por proporcionalidad, sino por equivalencia financiera — el algoritmo para esto se desarrolla más abajo, en esta misma sección.</span></li>
-          <li><span class="sym">\(i_{(1)}\):</span> <span class="def"><b>Tasa de interés efectiva periódica</b> — el caso particular de \(i_{(p)}\) cuando p = 1: su plazo es un período, el mismo que el de la tasa nominal. También se obtiene por equivalencia, no por proporcionalidad, salvo que 1 = m.</span></li>
+          <li><span class="sym">\(i_{(p)}\):</span> <span class="def"><b>Tasa de interés efectiva para un plazo p</b> — cualquier otra tasa efectiva de la familia, para un plazo de capitalización distinto al de la tasa proporcional (salvo que p = m). Su equivalencia no se genera con una relación de proporcionalidad. A esta otra forma la vamos a llamar de potenciación, para poder referirnos a ella — el algoritmo para esto se desarrolla más abajo, en esta misma sección.</span></li>
+          <li><span class="sym">\(i_{(1)}\):</span> <span class="def"><b>Tasa de interés efectiva periódica</b> — el caso particular de \(i_{(p)}\) cuando p = 1: su plazo es un período, el mismo que el de la tasa nominal. Su equivalencia también se genera por potenciación, salvo que 1 = m: en ese caso, la tasa efectiva periódica es además la tasa proporcional, y por eso se puede obtener con la relación de proporcionalidad.</span></li>
         </ul>
 
         <div class="callout">
@@ -4201,7 +4201,7 @@ const NX = (function(){
         renderFinal({cn, c0, i, n:null}, uN, {i, razon:r});
       } else {
         const iC = tasaEnN();
-        syncArea.innerHTML = `<div class="indic-sync-box warn"><div class="indic-sync-title">⚠ No hay sincronía</div>La tasa efectiva es ${adj(uI)}, pero pediste el plazo en ${plur(uN)}. Para despejar n en la unidad pedida, adecuamos la tasa. En el RIC, la relación entre tasas efectivas es de potenciación: un ${sing(uN)} equivale a ${equiv(r, uI)}, así que ${cuentaTasa(iC)}.${extraAnio}</div>`;
+        syncArea.innerHTML = `<div class="indic-sync-box warn"><div class="indic-sync-title">⚠ No hay sincronía</div>La tasa efectiva es ${adj(uI)}, pero pediste el plazo en ${plur(uN)}. Para despejar n en la unidad pedida, adecuamos la tasa. En el RIC, la relación entre tasas efectivas no es de proporcionalidad: la llamamos de potenciación. Un ${sing(uN)} equivale a ${equiv(r, uI)}, así que ${cuentaTasa(iC)}.${extraAnio}</div>`;
         renderFinal({cn, c0, i:iC, n:null}, uN, {i, razon:r});
       }
       return;
@@ -4236,7 +4236,7 @@ const NX = (function(){
       renderFinal({cn, c0, i, n:o.n}, uI, o);
     } else {
       const iC = tasaEnN();
-      detail.innerHTML = `Adecuamos la tasa a la unidad del plazo. En el RIC, la relación entre tasas efectivas es de potenciación: un ${sing(uN)} equivale a ${equiv(r, uI)}, así que ${cuentaTasa(iC)}. Ya sincronizados, resolvemos con esa tasa ${adj(uN)} y n = ${cant(n, uN)}.${extraAnio}`;
+      detail.innerHTML = `Adecuamos la tasa a la unidad del plazo. En el RIC, la relación entre tasas efectivas no es de proporcionalidad: la llamamos de potenciación. Un ${sing(uN)} equivale a ${equiv(r, uI)}, así que ${cuentaTasa(iC)}. Ya sincronizados, resolvemos con esa tasa ${adj(uN)} y n = ${cant(n, uN)}.${extraAnio}`;
       renderFinal({cn, c0, i:iC, n}, uN, o);
     }
   }
