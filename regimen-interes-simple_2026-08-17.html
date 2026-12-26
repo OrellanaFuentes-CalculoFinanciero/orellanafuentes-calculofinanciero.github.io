@@ -2523,7 +2523,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
         <p><b>Ejercicio B: tasa de interés del 10% anual.</b> La tasa es anual, así que el plazo tiene que estar expresado en años: 2 meses equivalen a \( \tfrac{2}{12} \) de año.</p>
         <div class="formula-box">
           \[ \begin{gathered} C_{n_{\text{en años}}} = C_0 \cdot (1 + i_{\text{anual}} \cdot n_{\text{en años}}) \\[10pt]
-          C_{2/12_{\text{ en años}}} = \$100.000 \cdot \left(1 + 0{,}10 \cdot \tfrac{2}{12}\right) = \$101.666{,}67 \end{gathered} \]
+          C_{2/12_{\text{ en años}}} = \$100.000 \cdot \left(1 + 0{,}10 \cdot \tfrac{2}{12}\right) = \$101.666{,}66\ldots \end{gathered} \]
         </div>
         <div class="callout error-frec">
           <b>El error más frecuente.</b> Si se reemplazan los datos tal como vienen en el enunciado, sin sincronizarlos, queda:
@@ -4100,6 +4100,14 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
 </footer>
 
 <script>
+/* Presentación: el número exacto si entra en los decimales pedidos; si continúa, truncado (sin redondear) con «…». */
+function TR(x, dec, min){
+  if(typeof x !== 'number' || !isFinite(x)) return String(x);
+  const v = Number(x.toPrecision(12)) || 0;
+  const p = Math.abs(v).toLocaleString('en-US', {useGrouping:false, maximumFractionDigits:20}).split('.'), f = p[1] || '';
+  if(f.length <= dec) return v.toLocaleString('es-AR', {minimumFractionDigits:min || 0, maximumFractionDigits:dec});
+  return (v < 0 ? '-' : '') + Number(p[0]).toLocaleString('es-AR') + (dec ? ',' + f.slice(0, dec) : '') + '…';
+}
   // Accordion
   document.querySelectorAll('[data-toggle]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -4122,7 +4130,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
   const periodStrip = document.getElementById('periodStrip');
 
   function fmt(x, dec){
-    return x.toLocaleString('es-AR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+    return TR(x, dec, dec);
   }
 
   // Parses a Spanish-formatted number string. Comma is always the decimal
@@ -4150,9 +4158,9 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
     return parseFloat(s);
   }
 
-  // Compact currency label for inside bars (no decimals, es-AR grouping)
+  // Rótulo compacto para las barras (sin decimales; truncado con «…» si el número continúa)
   function fmtCompact(x){
-    return Math.round(x).toLocaleString('es-AR');
+    return TR(x, 0);
   }
 
   // Builds a simple bar chart with a period axis inside a container
@@ -4474,7 +4482,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
  i: () => manual.i !== null ? manual.i : parseFloat(iInput.value),
  n: () => manual.n !== null ? manual.n : parseInt(nInput.value)
  };
- const libre = x => x.toLocaleString('es-AR', {maximumFractionDigits: 6});
+ const libre = x => TR(x, 6);
 
  // Sliders drive their own numeric field
  c0Input.addEventListener('input', ()=>{ manual.c0 = null; c0Num.value = fmt(parseFloat(c0Input.value),0); recalc(); });
@@ -4613,9 +4621,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
       if(key === target) return;
       const v = readNum(key);
       if(v !== null){
-        if(key === 'i') fields[key].value = fmt(v,1);
-        else if(key === 'n') fields[key].value = fmt(v,0);
-        else fields[key].value = fmt(v,0);
+        fields[key].value = libre(v);
       }
     });
   });
@@ -4631,8 +4637,8 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
   }
 
   /* Los datos se muestran exactos en el reemplazo (sin redondear): lo que se ve es lo que se calcula. */
- function libre(x){ return (+x.toFixed(8)).toLocaleString('es-AR', {maximumFractionDigits: 8}); }
- function libre2(x){ return (+x.toFixed(8)).toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 8}); }
+ function libre(x){ return TR(x, 8); }
+ function libre2(x){ return TR(x, 8, 2); }
 
  function buildStepsFinal(c0, iPct, n, computedValue){
     const i = iPct/100;
@@ -4681,7 +4687,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
     const steps = buildStepsFinal(c0, iPct, n, computedValue);
     let stepsHtml = '<div class="steps">';
     steps.forEach(s => {
-      stepsHtml += `<div class="step"><h4>${s.t}</h4><div class="formula-box" style="text-align:left;font-size:.95rem;margin:8px 0 0;">${s.c}</div></div>`;
+      stepsHtml += `<div class="step"><h4>${s.t}</h4><div class="formula-box" style="text-align:left;font-size:.95rem;margin:8px 0 0;">${s.c.replace(/…/g,'\\ldots')}</div></div>`;
     });
     stepsHtml += '</div>';
 
@@ -4933,11 +4939,11 @@ $('te1_d_valor').addEventListener('input', e=>{
 
 function fmtPct(x){
   const d = parseInt($('te1_decimales').value, 10);
-  const pct = (x*100).toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const pct = TR(x*100, d, d);
   return pct + ' %';
 }
 function fmtNum(x, d=6){
-  return x.toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  return TR(x, d, d);
 }
 
 function computePivot(mechanic, nature, r, py_bt, py_bc, isNominal, n_years){
@@ -5220,11 +5226,11 @@ $('te2_d_valor').addEventListener('input', e=>{
 
 function fmtPct(x){
   const d = parseInt($('te2_decimales').value, 10);
-  const pct = (x*100).toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  const pct = TR(x*100, d, d);
   return pct + ' %';
 }
 function fmtNum(x, d=6){
-  return x.toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d});
+  return TR(x, d, d);
 }
 
 function computePivot(mechanic, nature, r, py_bt, py_bc, isNominal, n_years){
@@ -5525,7 +5531,7 @@ function svgChart(curves, qMax, pMax, opts){
     var slider = mdc$('mdc-shift-slider');
     slider.min = v.min; slider.max = v.max; slider.step = v.step;
     slider.value = v.pct ? startVal*100 : startVal;
-    mdc$('mdc-shift-val').textContent = fmt(v.pct ? startVal*100 : startVal, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').textContent = TR(v.pct ? startVal*100 : startVal, 8) + (v.pct?'%':'');
     mdc$('mdc-shift-manual').value = '';
     mdcRefreshShiftStatus();
   }
@@ -5535,11 +5541,11 @@ function svgChart(curves, qMax, pMax, opts){
     var beforeVal = mdcPanelVal(role); // siempre en vivo, desde la parametrización
     if(mdcShiftAfter[role] === null){
       mdc$('mdc-shift-status').innerHTML = 'Punto de partida (parametrización): ' + v.label + ' = ' +
-        fmt(v.pct?beforeVal*100:beforeVal, v.pct?1:2) + (v.pct?'%':'') + '. Todavía no cargaste un nuevo valor.';
+        TR(v.pct?beforeVal*100:beforeVal, 8) + (v.pct?'%':'') + '. Todavía no cargaste un nuevo valor.';
     } else {
       mdc$('mdc-shift-status').innerHTML = '<b>Desplazamiento</b>: antes (parametrización): ' + v.label + ' = ' +
-        fmt(v.pct?beforeVal*100:beforeVal, v.pct?1:2) + (v.pct?'%':'') + ' &rarr; ahora: ' + v.label + ' = ' +
-        fmt(v.pct?mdcShiftAfter[role]*100:mdcShiftAfter[role], v.pct?1:2) + (v.pct?'%':'') + '.';
+        TR(v.pct?beforeVal*100:beforeVal, 8) + (v.pct?'%':'') + ' &rarr; ahora: ' + v.label + ' = ' +
+        TR(v.pct?mdcShiftAfter[role]*100:mdcShiftAfter[role], 8) + (v.pct?'%':'') + '.';
     }
   }
 
@@ -5569,10 +5575,10 @@ function svgChart(curves, qMax, pMax, opts){
     var v = MDC_VARS[mdc.x];
     if(!isFinite(rawDisplay)) return;
     mdcPanelValues.x = v.pct ? rawDisplay/100 : rawDisplay;
-    if(sourceId !== 'mdc-panel-x-manual') mdc$('mdc-panel-x-manual').value = fmt(rawDisplay, v.pct?1:2);
-    if(sourceId !== 'mdc-x-manual') mdc$('mdc-x-manual').value = fmt(rawDisplay, v.pct?1:2);
+    if(sourceId !== 'mdc-panel-x-manual') mdc$('mdc-panel-x-manual').value = TR(rawDisplay, 8);
+    if(sourceId !== 'mdc-x-manual') mdc$('mdc-x-manual').value = TR(rawDisplay, 8);
     if(sourceId !== 'mdc-x-slider') mdc$('mdc-x-slider').value = rawDisplay;
-    mdc$('mdc-x-val').textContent = fmt(rawDisplay, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-x-val').textContent = TR(rawDisplay, 8) + (v.pct?'%':'');
     mdcRenderMov();
   }
 
@@ -5642,9 +5648,9 @@ function svgChart(curves, qMax, pMax, opts){
     mdc$('mdc-chart-mov').innerHTML = svg;
 
     mdc$('mdc-mov-readout').innerHTML =
-      '<span>' + MDC_VARS[xKey].label + ' = <b>' + fmt(xv.pct?xNow*100:xNow, xv.pct?1:2) + (xv.pct?'%':'') + '</b></span>' +
-      '<span>' + MDC_VARS[mdc.y].label + ' (variable independiente fija) = <b>' + fmt(MDC_VARS[mdc.y].pct?yNow*100:yNow, MDC_VARS[mdc.y].pct?1:2) + (MDC_VARS[mdc.y].pct?'%':'') + '</b></span>' +
-      '<span>' + MDC_VARS[mdc.z].label + ' (variable independiente fija) = <b>' + fmt(MDC_VARS[mdc.z].pct?zNow*100:zNow, MDC_VARS[mdc.z].pct?1:2) + (MDC_VARS[mdc.z].pct?'%':'') + '</b></span>' +
+      '<span>' + MDC_VARS[xKey].label + ' = <b>' + TR(xv.pct?xNow*100:xNow, 8) + (xv.pct?'%':'') + '</b></span>' +
+      '<span>' + MDC_VARS[mdc.y].label + ' (variable independiente fija) = <b>' + TR(MDC_VARS[mdc.y].pct?yNow*100:yNow, 8) + (MDC_VARS[mdc.y].pct?'%':'') + '</b></span>' +
+      '<span>' + MDC_VARS[mdc.z].label + ' (variable independiente fija) = <b>' + TR(MDC_VARS[mdc.z].pct?zNow*100:zNow, 8) + (MDC_VARS[mdc.z].pct?'%':'') + '</b></span>' +
       '<span>' + MDC_VARS[mdc.dep].label + ' (variable resultado) = <b>' + fmt(curPt,2) + '</b></span>';
   }
 
@@ -5703,7 +5709,7 @@ function svgChart(curves, qMax, pMax, opts){
     var role = mdcShiftRole, v = MDC_VARS[mdc[role]];
     var raw = parseFloat(mdc$('mdc-shift-slider').value);
     var val = v.pct ? raw/100 : raw;
-    mdc$('mdc-shift-val').textContent = fmt(raw, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').textContent = TR(raw, 8) + (v.pct?'%':'');
     mdc$('mdc-shift-manual').value = '';
     mdcRenderShift(val);
   }
@@ -5714,7 +5720,7 @@ function svgChart(curves, qMax, pMax, opts){
     if(!isFinite(raw)){ mdcRenderShift(); return; }
     var val = v.pct ? raw/100 : raw;
     mdc$('mdc-shift-slider').value = raw;
-    mdc$('mdc-shift-val').textContent = fmt(raw, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').textContent = TR(raw, 8) + (v.pct?'%':'');
     mdcRenderShift(val);
   }
 
@@ -5730,7 +5736,7 @@ function svgChart(curves, qMax, pMax, opts){
     mdcShiftAfter[role] = v.pct ? raw/100 : raw;
     mdc$('mdc-shift-manual').value = '';
     mdc$('mdc-shift-slider').value = raw;
-    mdc$('mdc-shift-val').textContent = fmt(raw, v.pct?1:2) + (v.pct?'%':'');
+    mdc$('mdc-shift-val').textContent = TR(raw, 8) + (v.pct?'%':'');
     mdcRefreshShiftStatus();
     mdcRenderShift();
   }
@@ -5832,16 +5838,16 @@ function svgChart(curves, qMax, pMax, opts){
     if(e.per){ let x = e.pre + e.per; while(x.length < 3) x += e.per; d3 = x.slice(0,3); }
     return {h: I + ',' + d3 + '…', t: I + '{,}' + d3 + '\\ldots'};
   }
-  // pesos: se redondea al centavo solo para mostrar; las cuentas usan el valor exacto
+  // pesos: truncado en el 2.º decimal con puntos suspensivos si el número continúa; las cuentas usan el valor exacto
   function money(q){
-    const cents = (2n*q.n*100n + q.d) / (2n*q.d);
+    const cents = (q.n*100n) / q.d;
     const exact = (q.n*100n) % q.d === 0n;
     const I = cents / 100n, f = cents % 100n;
     const dec = (f === 0n && exact) ? '' : ',' + f.toString().padStart(2,'0');
     const h = '$' + thou(I.toString()) + dec;
-    return {h, t: '\\$' + thou(I.toString()) + dec.replace(',', '{,}'), exact};
+    return {h: h + (exact ? '' : '…'), t: '\\$' + thou(I.toString()) + dec.replace(',', '{,}') + (exact ? '' : '\\ldots'), exact};
   }
-  const eqs = m => m.exact ? '=' : '\\approx';
+  const eqs = () => '=';
   function nTex(q){ return q.d === 1n ? num(q).t : '\\tfrac{' + q.n + '}{' + q.d + '}'; }
   function nHtml(q){ return q.d === 1n ? num(q).h : q.n + '/' + q.d; }
 
@@ -5936,9 +5942,9 @@ function svgChart(curves, qMax, pMax, opts){
     }
     const todosIguales = montos.every(m => eq(m, montos[0]));
     const mf = money(montos[0]);
-    h += '<div class="pr-final" style="margin-top:14px;"><p class="pr-res">Monto: ' + mf.h + (mf.exact ? '' : ' (redondeado al centavo)') + '</p>'
+    h += '<div class="pr-final" style="margin-top:14px;"><p class="pr-res">Monto: ' + mf.h + '</p>'
       + '<p>' + (todosIguales ? 'Todos los caminos llegan al mismo monto: ninguno es el único válido. Elegí el que mejor entendés; el directo es el que más usan los expertos porque tiene menos pasos.' : 'Atención: los caminos no coinciden; revisá los datos cargados.') + '</p>'
-      + '<p class="cc-nota">Las cuentas se hacen con los valores exactos; solo se redondea al mostrar el resultado.</p></div>';
+      + '<p class="cc-nota">Las cuentas se hacen con los valores exactos; los puntos suspensivos indican que el número continúa.</p></div>';
     out.innerHTML = h;
     if(window.MathJax && MathJax.typesetPromise){ try{ MathJax.typesetClear([out]); }catch(e){} MathJax.typesetPromise([out]); }
   }
@@ -5990,7 +5996,7 @@ function svgChart(curves, qMax, pMax, opts){
   // ---------- utilidades ----------
   function parseEs(s){
     if(s == null) return NaN;
-    s = String(s).replace(/\$/g,'').replace(/\s/g,'');
+    s = String(s).replace(/[\$…]/g,'').replace(/\s/g,'');
     if(s === '') return NaN;
     if(s.indexOf('/') >= 0){
       const [a,b] = s.split('/');
@@ -6003,10 +6009,10 @@ function svgChart(curves, qMax, pMax, opts){
     return isFinite(v) ? v : NaN;
   }
   const close = (a,b,tol) => isFinite(a) && Math.abs(a-b) <= (tol === undefined ? 1e-9 + Math.abs(b)*1e-6 : tol);
-  const fmt = (x,d) => x.toLocaleString('es-AR',{minimumFractionDigits:d||0, maximumFractionDigits:d===undefined?4:d});
-  const pesos = x => '$' + fmt(x, Math.abs(x-Math.round(x)) < 0.005 ? 0 : 2);
+  const fmt = (x,d) => TR(x, d===undefined?4:d, d||0);
+  const pesos = x => '$' + fmt(x, Math.abs(x-Math.round(x)) < 1e-9 ? 0 : 2);
   const pct = x => fmt(x*100) + '%';
-  const tex = x => fmt(x).replace(/,/g,'{,}');
+  const tex = x => fmt(x).replace(/,/g,'{,}').replace('…','\\ldots');
   function fracTxt(num, den){            // texto amigable para un cociente de enteros
     const v = num/den;
     if(Math.abs(v*1000 - Math.round(v*1000)) < 1e-9) return fmt(v);
@@ -6163,13 +6169,13 @@ function svgChart(curves, qMax, pMax, opts){
         else if(!close(d.iw, expI, 1e-6)){
           if(close(d.iw, expI*100, 1e-4))
             err('Sincronía:', 'la tasa que vas a usar está escrita en porcentaje; en la fórmula va en tanto por uno.',
-                [{t:'Usar ' + fmt(expI), f:() => { $('prIw').value = fmt(expI); }}]);
+                [{t:'Usar ' + fmt(expI), f:() => { $('prIw').value = fmt(expI,10).replace(/,?0+$/,''); }}]);
           else if(d.sm === 'tasa' && !same)
             err('Sincronía:', 'en el régimen de interés simple, una tasa del ' + pct(E.r) + ' ' + ADJ[E.ut] + ' equivale a ' + pct(E.r) + ' · ' + E.up + '/' + E.ut + ' = ' + pct(expI) + ' ' + ADJ[E.up] + '.',
-                [{t:'Usar ' + fmt(expI) + ' en tanto por uno', f:() => { $('prIw').value = fmt(expI); }}]);
+                [{t:'Usar ' + fmt(expI) + ' en tanto por uno', f:() => { $('prIw').value = fmt(expI,10).replace(/,?0+$/,''); }}]);
           else
             err('Sincronía:', 'la tasa que vas a usar tiene que ser la del enunciado, ' + pct(E.r) + ' ' + ADJ[E.ut] + ', en tanto por uno.',
-                [{t:'Usar ' + fmt(expI), f:() => { $('prIw').value = fmt(expI); }}]);
+                [{t:'Usar ' + fmt(expI), f:() => { $('prIw').value = fmt(expI,10).replace(/,?0+$/,''); }}]);
         }
         else if(!isFinite(d.nw)) pend('Sincronía:', 'completá el plazo que vas a usar.');
         else if(!close(d.nw, expN, 0.005)){
@@ -6255,13 +6261,13 @@ function svgChart(curves, qMax, pMax, opts){
   let ej = 0, ok1 = false, ok2 = false;
 
   function parseEs(s){
-    s = String(s||'').replace(/[\$%\s]/g,'');
+    s = String(s||'').replace(/[\$%\s…]/g,'');
     if(s === '') return NaN;
     if(s.indexOf(',') >= 0) s = s.replace(/\./g,'').replace(',', '.');
     else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,'');
     const v = Number(s); return isFinite(v) ? v : NaN;
   }
-  const fmt = (x,d) => x.toLocaleString('es-AR',{maximumFractionDigits: d===undefined?2:d});
+  const fmt = (x,d) => TR(x, d===undefined?2:d);
   const txt = (k,v) => (VARS[k].pre || '') + fmt(v) + (VARS[k].suf === '%' ? '%' : (VARS[k].suf ? ' ' + VARS[k].suf : ''));
   const monto = (c,n,t) => c * (1 + t/100 * n);
 
@@ -6478,13 +6484,13 @@ function svgChart(curves, qMax, pMax, opts){
   let ej = 0, ok1 = false, ok2 = false;
 
   function parseEs(s){
-    s = String(s||'').replace(/[\$%\s]/g,'');
+    s = String(s||'').replace(/[\$%\s…]/g,'');
     if(s === '') return NaN;
     if(s.indexOf(',') >= 0) s = s.replace(/\./g,'').replace(',', '.');
     else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,'');
     const v = Number(s); return isFinite(v) ? v : NaN;
   }
-  const fmt = (x,d) => x.toLocaleString('es-AR',{maximumFractionDigits: d===undefined?2:d});
+  const fmt = (x,d) => TR(x, d===undefined?2:d);
   const txt = (k,v) => (VARS[k].pre || '') + fmt(v) + (VARS[k].suf === '%' ? '%' : (VARS[k].suf ? ' ' + VARS[k].suf : ''));
   const interes = (c,n,t) => c * (t/100) * n;
 

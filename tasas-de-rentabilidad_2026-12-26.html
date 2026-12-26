@@ -1951,16 +1951,16 @@ html, body, input, select, button, mjx-container{
 <p>La tasa de rentabilidad para toda la operación se obtiene directamente de los dos movimientos físicos de dinero. La tasa de rentabilidad mensual no: entre la entrega y el cobro no hay ningún otro movimiento de dinero que podamos observar. Hay que generarla, y para eso hace falta elegir una relación que vincule la retribución de un plazo con la de otro.</p>
 <h3>Una primera respuesta: dividir</h3>
 <p>Quizás ya la calculaste: si la tasa de rentabilidad es del 10% para 5 meses, la tasa de rentabilidad mensual es 10% ÷ 5 = 2%. Es una respuesta válida. Es la relación proporcional, la misma que vincula las tasas de distintos plazos en el régimen de interés simple: supone que la retribución de cada mes es la misma, el 2% de los $1.000 entregados.</p>
-<p>También se puede hacer lo que ya conocés del régimen de interés compuesto: buscar una tasa de rentabilidad mensual que se aplique cada mes sobre un capital que incluye la retribución de los meses anteriores. Esa tasa de rentabilidad mensual es 1,92…%. Comparemos los dos recorridos, con importes redondeados a dos decimales:</p>
+<p>También se puede hacer lo que ya conocés del régimen de interés compuesto: buscar una tasa de rentabilidad mensual que se aplique cada mes sobre un capital que incluye la retribución de los meses anteriores. Esa tasa de rentabilidad mensual es 1,92…%. Comparemos los dos recorridos:</p>
 <div style="overflow-x:auto">
 <table class="data">
 <thead><tr><th style="text-align:left">Momento</th><th>Con la relación del régimen de interés simple: R<sub>mensual</sub> = 2%</th><th>Con la relación del régimen de interés compuesto: R<sub>mensual</sub> = 1,92…%</th></tr></thead>
 <tbody>
 <tr><td style="text-align:left">Hoy</td><td><b>$1.000</b></td><td><b>$1.000</b></td></tr>
-<tr><td style="text-align:left">1 mes</td><td>$1.020</td><td>$1.019,24</td></tr>
-<tr><td style="text-align:left">2 meses</td><td>$1.040</td><td>$1.038,86</td></tr>
-<tr><td style="text-align:left">3 meses</td><td>$1.060</td><td>$1.058,85</td></tr>
-<tr><td style="text-align:left">4 meses</td><td>$1.080</td><td>$1.079,23</td></tr>
+<tr><td style="text-align:left">1 mes</td><td>$1.020</td><td>$1.019,24…</td></tr>
+<tr><td style="text-align:left">2 meses</td><td>$1.040</td><td>$1.038,86…</td></tr>
+<tr><td style="text-align:left">3 meses</td><td>$1.060</td><td>$1.058,85…</td></tr>
+<tr><td style="text-align:left">4 meses</td><td>$1.080</td><td>$1.079,23…</td></tr>
 <tr><td style="text-align:left">5 meses</td><td><b>$1.100</b></td><td><b>$1.100</b></td></tr>
 </tbody>
 </table>
@@ -2020,20 +2020,20 @@ html, body, input, select, button, mjx-container{
 <button class="tutor-toggle" data-toggle type="button">La tasa de rentabilidad promedio y el «es como si» (mostrar u ocultar) <span class="chev">+</span></button>
 <div class="tutor-detail"><div class="calc-detail-inner"><div class="mg" id="mg">
 <div class="para-pensar"><span class="k">Para pensar</span>
-<fieldset><legend>Una operación de 3 meses propone entregar $1.000 y ofrece una tasa de rentabilidad mensual del 10% para el primer mes, del 12% para el segundo y del 17% para el tercero. ¿Cuál es la tasa de rentabilidad mensual promedio para esos 3 meses, expresada con dos decimales?</legend>
-<label class="mg-op"><input type="radio" name="mg_r" value="geo"> 12,96%</label>
-<label class="mg-op"><input type="radio" name="mg_r" value="ari"> 13,00%</label>
+<fieldset><legend>Una operación de 3 meses propone entregar $1.000 y ofrece una tasa de rentabilidad mensual del 10% para el primer mes, del 12% para el segundo y del 17% para el tercero. ¿Cuál es la tasa de rentabilidad mensual promedio para esos 3 meses?</legend>
+<label class="mg-op"><input type="radio" name="mg_r" value="geo"> 12,96…%</label>
+<label class="mg-op"><input type="radio" name="mg_r" value="ari"> 13%</label>
 </fieldset>
 <div class="mg-bot"><button type="button" id="mg_comprobar" disabled>Comprobar mi respuesta</button><button type="button" id="mg_ver" aria-expanded="false" aria-controls="mg_desarrollo">Ver el desarrollo</button></div>
 <div aria-live="polite">
 <div class="mg-dev bien" id="mg_geo" hidden><b>¡Felicitaciones!</b> Se nota que manejás muy bien la media geométrica. Esa tasa, aplicada en cada uno de los 3 meses, lleva de $1.000 a $1.441,44, el mismo importe que se obtiene con la tasa de cada mes.</div>
-<div class="mg-dev" id="mg_ari" hidden><b>No es la opción correcta, pero es una respuesta muy habitual.</b> Cuando leemos la palabra «promedio», lo primero que se nos viene a la mente es la media aritmética: sumar las tres tasas y dividir por tres. En este caso, el promedio que corresponde es otro: la media geométrica de los factores que contienen a las tasas. Podés comprobarlo: con 13% en cada mes se obtienen $1.442,90, y con la tasa de cada mes, $1.441,44. Abajo tenés el desarrollo paso a paso. También podés volver a intentarlo.</div>
+<div class="mg-dev" id="mg_ari" hidden><b>No es la opción correcta, pero es una respuesta muy habitual.</b> Cuando leemos la palabra «promedio», lo primero que se nos viene a la mente es la media aritmética: sumar las tres tasas y dividir por tres. En este caso, el promedio que corresponde es otro: la media geométrica de los factores que contienen a las tasas. Podés comprobarlo: con 13% en cada mes se obtienen $1.442,89…, y con la tasa de cada mes, $1.441,44. Abajo tenés el desarrollo paso a paso. También podés volver a intentarlo.</div>
 </div>
 </div>
 <div id="mg_desarrollo" hidden>
-<h4>¿Por qué la tasa promedio es 12,96% y no 13,00%?</h4>
+<h4>¿Por qué la tasa promedio es 12,96…% y no 13%?</h4>
 <p>Un promedio es un valor único que representa a los valores de una variable tomados en conjunto. No equivale a cada uno por separado, sino a todos ellos: si la variable hubiera tomado siempre ese valor, el conjunto habría llevado al mismo resultado.</p>
-<p>La tasa de rentabilidad mensual promedio tiene que cumplir esa condición: aplicada en cada uno de los 3 meses, debe llevar al mismo importe final que las tres tasas, $1.441,44. El 13,00%, que es la media aritmética, no lo logra: lleva a $1.442,90.</p>
+<p>La tasa de rentabilidad mensual promedio tiene que cumplir esa condición: aplicada en cada uno de los 3 meses, debe llevar al mismo importe final que las tres tasas, $1.441,44. El 13%, que es la media aritmética, no lo logra: lleva a $1.442,89…</p>
 <p><b>¿Qué hay que promediar?</b> Para llegar al importe final no se suman las tasas: se multiplican los factores de capitalización que las contienen.</p>
 <div class="mg-f">\[ 1.000 \cdot (1+0{,}10) \cdot (1+0{,}12) \cdot (1+0{,}17) = 1.441{,}44 \]</div>
 <p>Por eso la tasa promedio no se obtiene directamente. Primero se promedian los factores y después, del factor promedio, se despeja la tasa. Si R<sub>t</sub> es la tasa de rentabilidad del mes t, la variable que vamos a promediar es:</p>
@@ -2044,7 +2044,7 @@ html, body, input, select, button, mjx-container{
 <div class="mg-f">\[ G = \left(\prod_{t=1}^{n} X_t\right)^{\frac{1}{n}} = \left(X_1 \cdot X_2 \cdot \ldots \cdot X_n\right)^{\frac{1}{n}} \]</div>
 <div class="callout">
 <p><b>Nota · Esta fórmula es un caso particular.</b> En ella todos los factores tienen el mismo peso, porque el exponente de cada uno es 1. En el caso general, cada factor tiene como exponente su propio peso, y el índice de la raíz es la suma de los pesos. Por ejemplo, si una tasa de rentabilidad mensual del 10% rige durante 2 meses y otra del 12% durante los 4 siguientes, los pesos son 2 y 4, y entonces:</p>
-<div class="mg-f">\[ G = \sqrt[6]{1{,}10^{2} \cdot 1{,}12^{4}} \approx 1{,}1133 \]</div>
+<div class="mg-f">\[ G = \sqrt[6]{1{,}10^{2} \cdot 1{,}12^{4}} = 1{,}1132\ldots \]</div>
 <p>La expresión general tiene esa misma estructura. Si hay m factores distintos, X<sub>1</sub>, X<sub>2</sub>, …, X<sub>m</sub>, y sus pesos son p<sub>1</sub>, p<sub>2</sub>, …, p<sub>m</sub>:</p>
 <div class="mg-f">\[ G = \sqrt[n]{X_1^{p_1} \cdot X_2^{p_2} \cdot \ldots \cdot X_m^{p_m}} = \left(X_1^{p_1} \cdot X_2^{p_2} \cdot \ldots \cdot X_m^{p_m}\right)^{\frac{1}{n}} \]</div>
 <div class="mg-f">\[ \text{con } n = p_1 + p_2 + \ldots + p_m \]</div>
@@ -2052,15 +2052,15 @@ html, body, input, select, button, mjx-container{
 <p style="margin-bottom:0">Cuando todos los pesos son iguales a 1, n coincide con la cantidad de factores y se obtiene la fórmula habitual. Por comodidad, seguimos con ella.</p>
 </div>
 <p><b>La respuesta.</b> En nuestra operación hay tres factores, uno por mes, y n = 3:</p>
-<div class="mg-f">\[ G = \sqrt[3]{1{,}10 \cdot 1{,}12 \cdot 1{,}17} = \left(1{,}10 \cdot 1{,}12 \cdot 1{,}17\right)^{\frac{1}{3}} \approx 1{,}1296 \]</div>
+<div class="mg-f">\[ G = \sqrt[3]{1{,}10 \cdot 1{,}12 \cdot 1{,}17} = \left(1{,}10 \cdot 1{,}12 \cdot 1{,}17\right)^{\frac{1}{3}} = 1{,}1296\ldots \]</div>
 <p>G es el factor promedio y contiene a la tasa promedio: G = 1 + R<sub>mensual promedio</sub>. Entonces:</p>
-<div class="llegada">\[ R_{\text{mensual promedio}} = G - 1 \approx 12{,}96\% \]</div>
+<div class="llegada">\[ R_{\text{mensual promedio}} = G - 1 = 12{,}96\ldots\% \]</div>
 <h4>Pongamos a prueba el método</h4>
 <p><b>Una operación con tasas de rentabilidad mensuales del 10%, 0% y 21%.</b> Se entregan $1.000 por 3 meses. La tasa de rentabilidad mensual es del 10% en el primer mes, del 0% en el segundo y del 21% en el tercero. En el segundo mes el capital no crece, y por eso su factor es 1.</p>
 <p>¿Cuánto se recibe al final?</p>
 <div class="mg-f">\[ C_3 = 1.000 \cdot 1{,}10 \cdot 1{,}00 \cdot 1{,}21 = 1.331 \]</div>
 <p>¿Cuál es la tasa de rentabilidad trimestral?</p>
-<div class="mg-f">\[ R_{\text{trimestral}} = \dfrac{C_3}{C_0} - 1 = \dfrac{1.331}{1.000} - 1 = 0{,}331 = 33{,}10\% \]</div>
+<div class="mg-f">\[ R_{\text{trimestral}} = \dfrac{C_3}{C_0} - 1 = \dfrac{1.331}{1.000} - 1 = 0{,}331 = 33{,}1\% \]</div>
 <p>¿Y la tasa de rentabilidad mensual promedio?</p>
 <div class="mg-f">\[ G = \sqrt[3]{1{,}10 \cdot 1{,}00 \cdot 1{,}21} = \sqrt[3]{1{,}331} = \sqrt[3]{1+0{,}331} = \left(1+0{,}331\right)^{\frac{1}{3}} = 1{,}10 \]</div>
 <div class="mg-f">\[ R_{\text{mensual promedio}} = G - 1 = 0{,}10 = 10\% \]</div>
@@ -2080,7 +2080,7 @@ html, body, input, select, button, mjx-container{
 <p>Esa tasa de rentabilidad mensual uniforme del 10% para los 3 meses tiene dos nombres, según la disciplina desde la que se la mire:</p>
 <ul>
 <li>En la jerga de la estadística, es la tasa de rentabilidad mensual <b>promedio</b>, porque surge de la media geométrica de los factores.</li>
-<li>En la jerga del cálculo financiero, es la tasa de rentabilidad mensual <b>equivalente</b>, porque lleva al mismo resultado que la tasa de rentabilidad trimestral del 33,10%.</li>
+<li>En la jerga del cálculo financiero, es la tasa de rentabilidad mensual <b>equivalente</b>, porque lleva al mismo resultado que la tasa de rentabilidad trimestral del 33,1%.</li>
 </ul>
 <h4>¿Para qué sirve? La relevancia operativa del «es como si»</h4>
 <p>Imaginá una operación de 60 meses en la que la tasa de rentabilidad mensual puede cambiar todos los meses. ¿Qué es más fácil de recordar para calcular el monto al final: hasta 60 tasas de rentabilidad mensuales distintas, o una única tasa de rentabilidad mensual promedio para los 60 meses?</p>
@@ -2089,10 +2089,10 @@ html, body, input, select, button, mjx-container{
 <p>Es como si durante los 60 meses hubiera regido siempre esa misma tasa. Este recurso no se limita a los promedios: también está en los ejercicios que resolvés habitualmente.</p>
 <h4>Dónde vas a encontrar el «es como si»: las guías de ejercicios</h4>
 <p>Un contrato se pacta en el régimen de descuento compuesto, con una tasa de descuento efectiva mensual del 3%, sobre un documento de $1.000 que vence dentro de 12 meses. Hoy se reciben:</p>
-<div class="mg-f">\[ 1.000 \cdot (1-0{,}03)^{12} \approx 693{,}84 \]</div>
+<div class="mg-f">\[ 1.000 \cdot (1-0{,}03)^{12} = 693{,}84\ldots \]</div>
 <p>Un requerimiento posterior pregunta cuál <b>habría sido</b> la tasa de interés efectiva anual. ¿De dónde sale, si el contrato es de descuento?</p>
-<p>En lo formal, el contrato no tiene una tasa de interés. En lo operativo, te piden la que habría llevado de $693,84 a $1.000 en el mismo plazo:</p>
-<div class="mg-f">\[ i_{\text{anual}} = \dfrac{1.000}{693{,}84} - 1 = 44{,}12\ldots\% \]</div>
+<p>En lo formal, el contrato no tiene una tasa de interés. En lo operativo, te piden la que habría llevado de $693,84… a $1.000 en el mismo plazo:</p>
+<div class="mg-f">\[ i_{\text{anual}} = \dfrac{1.000}{693{,}84\ldots} - 1 = 44{,}12\ldots\% \]</div>
 <p>Es como si la operación se hubiera pactado en el régimen de interés compuesto con esa tasa. El contrato no cambió; cambió la forma de expresar la misma operación.</p>
 <div class="callout"><b>Antes de resolver un requerimiento, preguntate:</b> ¿me piden algo que está pactado en el contrato, o una tasa que nadie pactó y que lleva al mismo resultado? En el primer caso trabajás en lo formal; en el segundo, en lo operativo.</div>
 <p style="margin-bottom:0"><b>Qué se observa:</b> aunque haya tasas de rentabilidad diferentes para diferentes tramos, la media geométrica resume los factores de capitalización en uno solo, y a partir de él se determina la tasa de rentabilidad promedio para el plazo de referencia elegido. Es la misma que en cálculo financiero llamamos tasa de rentabilidad equivalente. Ya la usabas sin nombrarla: la equivalencia entre tasas efectivas del régimen de interés compuesto es la media geométrica con otro ropaje.</p>
