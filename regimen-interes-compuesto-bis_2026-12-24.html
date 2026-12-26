@@ -1761,6 +1761,11 @@ html, body, input, select, button, mjx-container{
   .verdict-title{font-weight:700; margin-bottom:4px;}
   .verdict .scen-table{margin:10px 0 0; font-size:.85rem;}
   .verdict .scen-table tr.scen-hit td{background:var(--gold-soft); font-weight:700;}
+  /* El signo del botón: + si el bloque está cerrado, × si está abierto */
+  .tutor-block:not(.open) > .tutor-toggle .chev{ transform:none !important; }
+.llegada{border:2px solid var(--gold); background:var(--pastel-gold); border-radius:var(--radius); padding:16px 20px; margin:20px 0 24px; text-align:center; overflow-x:auto;}
+.llegada .k{display:block; font-weight:700; color:var(--ink); margin-bottom:4px;}
+.llegada p{margin:6px 0 0;}
 </style>
 <script>
 (function(){
@@ -1847,7 +1852,8 @@ html, body, input, select, button, mjx-container{
           </tbody>
         </table>
         </div>
-        <p>En la tabla, a medida que m aumenta, el plazo de cada capitalización se acorta: de un año a un semestre, a un mes, a un día. Por eso la frecuencia de capitalización diaria es la mayor de las cuatro, aunque un día sea el plazo más corto.</p>
+        <p><b>¿Qué frecuencia es mayor, la anual o la diaria?</b> La <b>frecuencia</b> es la cantidad de veces que ocurre un hecho por unidad de tiempo. La usamos a diario: si una línea de colectivos pasa cada 10 minutos y otra cada 30, decimos que la primera tiene mayor frecuencia, porque en una hora la primera pasa 6 veces y la segunda, 2. Cuanto menos tiempo transcurre entre un colectivo y el siguiente, más veces pasa en una hora.</p>
+        <p>Con la capitalización ocurre lo mismo. En la tabla, el plazo de una capitalización se acorta de un año a un semestre, a un mes, a un día, y la cantidad de capitalizaciones en el año, m, aumenta de 1 a 2, a 12, a 365. Por eso la frecuencia de capitalización diaria es la mayor de las cuatro, aunque un día sea el plazo más corto.</p>
         <p>Se podría seguir: cada hora, cada minuto, cada segundo. El extremo es la <b>capitalización instantánea</b>, en la que los intereses se incorporan a la base en el mismo momento en que se devengan. A esta forma del RIC se la llama <b>caso continuo</b>.</p>
         <p>Antes de responder, conviene separar dos situaciones que se parecen en las palabras y son distintas en los hechos.</p>
         <div style="overflow-x:auto">
@@ -2006,7 +2012,7 @@ html, body, input, select, button, mjx-container{
         <p>La tasa instantánea es, entonces, el logaritmo natural del factor de capitalización periódico. Con i&nbsp;=&nbsp;24% anual, la tasa instantánea es 21,5111…% anual: el valor límite al que se acercaban las tasas nominales de la segunda tabla.</p>
         <p>La tasa instantánea sigue siendo una <b>tasa nominal</b>, y por eso conserva la letra j. No es una tasa efectiva.</p>
         <h3>El camino de vuelta: de la tasa instantánea a la efectiva periódica</h3>
-        <p>Llegamos a la tasa instantánea a partir de la tasa efectiva periódica. También se puede recorrer el camino inverso: partir de la tasa instantánea y llegar a la efectiva periódica. Para eso hay que despejar 1 + i, que está dentro del logaritmo. Lo hacemos por dos caminos.</p>
+        <p>Llegamos a la tasa instantánea a partir de la tasa efectiva periódica. También se puede recorrer el camino inverso. <b>Conocemos la tasa instantánea,</b> j<sub>(∞)</sub>, <b>y buscamos la tasa efectiva periódica,</b> i. Para eso hay que despejar 1 + i, que está dentro del logaritmo. Lo hacemos por dos caminos.</p>
         <h3>Primer camino: qué es un logaritmo</h3>
         <p>Partimos de la relación que ya dedujimos, en su notación en etapa de formación, donde la base del logaritmo está a la vista:</p>
         <div class="formula-box">\[ j_{(\infty)} = \log_{e}(1+i) \]</div>
@@ -2071,23 +2077,15 @@ html, body, input, select, button, mjx-container{
         </table>
         </div>
         <p>Por los dos caminos se llega a la misma relación. El primero muestra por qué se cumple; el segundo es el más breve cuando ya se conoce la función inversa.</p>
+        <p>Ya tenemos el factor de capitalización continuo igualado al factor de la tasa efectiva periódica, \(e^{j_{(\infty)}} = 1+i\). Solo queda despejar i:</p>
+        <div class="llegada"><span class="k">Llegamos: de la tasa instantánea a la tasa efectiva periódica</span>
+        \[ \Large i = e^{j_{(\infty)}}-1 \]
+        <p>En nuestro ejemplo, con una tasa instantánea del 21,5111…% anual:</p>
+        \[ i = e^{0{,}215111\ldots}-1 = 1{,}24-1 = 0{,}24 \]
+        <p>Es decir, una tasa efectiva periódica del 24% anual.</p></div>
         <h3>El factor de capitalización continuo</h3>
         <div class="formula-box">\[ e^{j_{(\infty)}} = 1+i \]</div>
         <p>El primer miembro es el <b>factor de capitalización continuo</b>. Hace lo mismo que el factor 1 + i: lleva un capital hasta el final del período. La diferencia es la tasa con la que se lo construye: uno se arma con la tasa instantánea y el otro, con la efectiva periódica.</p>
-        <p>De esta relación despejamos la tasa efectiva periódica, y con eso se completa el camino de vuelta:</p>
-        <div style="overflow-x:auto">
-        <table class="data">
-          <thead><tr><th style="text-align:left">Paso</th><th style="text-align:left">Qué hacemos</th><th style="text-align:left">Queda</th></tr></thead>
-          <tbody>
-            <tr><td style="text-align:left;font-size:1rem">Partida</td><td style="text-align:left;font-size:1rem">La relación entre los dos factores</td><td style="text-align:left;font-size:1rem">\(e^{\,j_{(\infty)}} = 1+i\)</td></tr>
-            <tr><td style="text-align:left;font-size:1rem">1</td><td style="text-align:left;font-size:1rem">Restamos 1 en los dos miembros</td><td style="text-align:left;font-size:1rem">\(e^{\,j_{(\infty)}}\fF{{}-1} = i\)</td></tr>
-            <tr><td style="text-align:left;font-size:1rem">2</td><td style="text-align:left;font-size:1rem">Escribimos la igualdad con la tasa efectiva periódica a la izquierda</td><td style="text-align:left;font-size:1rem">\(i = e^{\,j_{(\infty)}}-1\)</td></tr>
-          </tbody>
-        </table>
-        </div>
-        <p>Con los números de nuestro ejemplo:</p>
-        <div class="formula-box">\[ i = e^{\,0{,}215111\ldots}-1 = 1{,}24-1 = 0{,}24 \]</div>
-        <p>Es decir, una tasa efectiva periódica del 24% anual.</p>
         <h3>Una relación de ida y vuelta</h3>
         <p>A cada tasa efectiva periódica le corresponde una única tasa instantánea, y a cada tasa instantánea, una única tasa efectiva periódica. Es una relación unívoca en los dos sentidos, como la que ya conocés entre la tasa nominal y su tasa proporcional. Allá, el camino se recorre dividiendo o multiplicando por m; acá, con el logaritmo natural o con su función inversa, la exponencial de base e:</p>
         <div class="formula-box">\[ j_{(\infty)} = \ln(1+i) \qquad\rightleftarrows\qquad i = e^{j_{(\infty)}}-1 \]</div>
@@ -2150,7 +2148,7 @@ html, body, input, select, button, mjx-container{
   <div class="section-block" data-section data-diferido="s-respuesta">
     <button class="section-toggle" data-toggle>
       <span class="num">05</span>
-      <h2 data-final="Con el plazo de la operación fijo e igual al de la tasa nominal, el monto tiene un límite aunque la cantidad de capitalizaciones crezca sin límite" data-prov="Entonces, ¿es infinito?">Entonces, ¿es infinito?</h2>
+      <h2 data-final="Con el plazo de la operación fijo e igual al de la tasa nominal, el monto tiene un límite aunque la cantidad de capitalizaciones crezca sin límite" data-prov="Entonces, ¿el monto es infinito?">Entonces, ¿el monto es infinito?</h2>
       <span class="prov-tag">título provisorio</span>
       <span class="chev">+</span>
     </button>
@@ -2163,8 +2161,8 @@ html, body, input, select, button, mjx-container{
         <h3>La respuesta</h3>
         <p>La tasa pactada es del 24% nominal anual y la capitalización es instantánea, así que \(j_{(\infty)}\) = 24%:</p>
         <div class="formula-box">\[ C_1 = C_0\cdot e^{j_{(\infty)}} = 1.000\cdot e^{0{,}24} = 1.271{,}24\ldots \]</div>
-        <p><b>No es infinito.</b> El monto tiende a $1.271,24…, y la tasa efectiva periódica que corresponde es 27,12…% anual.</p>
-        <h3>¿Por qué no es infinito?</h3>
+        <p><b>El monto no es infinito.</b> El monto tiende a $1.271,24…, y la tasa efectiva periódica que corresponde es 27,12…% anual.</p>
+        <h3>¿Por qué el monto no es infinito?</h3>
         <p>Miremos la tasa proporcional, \(j_{(m)}/m\), que es la que se aplica en cada capitalización. Si la frecuencia aumenta, hay más capitalizaciones, pero cada una se hace con una tasa menor. Cuando m tiende a infinito, la cantidad de capitalizaciones crece sin límite y la tasa proporcional tiende a cero. Los dos efectos se compensan, y el monto se acerca a un valor finito.</p>
         <p>Lo confirmamos aumentando la frecuencia paso a paso. Mostramos el monto con cuatro decimales y la tasa proporcional con seis, para que se vean las diferencias:</p>
         <div style="overflow-x:auto">
