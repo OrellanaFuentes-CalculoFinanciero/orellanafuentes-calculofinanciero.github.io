@@ -1871,6 +1871,7 @@ window.MathJax = {
   }catch(e){}
 })();
 </script>
+<style>@media(min-width:641px){.app-embed-wide{margin-left:calc(50% - 50vw + min(136px, 50vw - 304px))}}</style>
 </head>
 <body>
 
@@ -2085,7 +2086,7 @@ window.MathJax = {
         <div class="app-embed app-embed-wide" style="margin-top:18px;">
           <div class="app-embed-head">
             <b>Calculadora de tasas equivalentes — versión completa</b>
-            <span class="app-embed-tag">los 5 regímenes formales</span>
+            <span class="app-embed-tag">los cuatro regímenes operativos</span>
           </div>
           <div class="te2">
 
@@ -2108,7 +2109,7 @@ window.MathJax = {
 
       <div class="field">
         <label><span class="num">1</span>Tipo de régimen de la tasa dato</label>
-        <select id="te2_d_regimen" disabled>
+        <select id="te2_d_regimen">
           <option>Régimen de Interés Simple</option>
           <option selected>Régimen de Interés Compuesto</option>
           <option>Régimen de Descuento Simple Bancario</option>
@@ -2118,18 +2119,17 @@ window.MathJax = {
 
       <div class="field">
         <label><span class="num">2</span>Tipo de la tasa dato</label>
-        <select id="te2_d_tipo" disabled>
+        <select id="te2_d_tipo">
           <option>Tasa de Interés</option>
           <option>Tasa de Descuento</option>
           <option>Tasa de Rentabilidad</option>
-          <option selected>Costo Financiero Total</option>
         </select>
-        <div class="hint">Esta calculadora está restringida a Régimen de Interés Compuesto / Costo Financiero Total, el soporte matemático de esta unidad.</div>
+        <div class="hint">"Rentabilidad" se interpreta como el rendimiento efectivo (igual tratamiento matemático que una tasa de interés).</div>
       </div>
 
       <div class="field">
         <label><span class="num">3</span>Carácter de la tasa dato</label>
-        <select id="te2_d_caracter" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_d_caracter">
           <option>Nominal</option>
           <option>Efectiva</option>
         </select>
@@ -2138,21 +2138,21 @@ window.MathJax = {
       <div class="field">
         <label>Valor de la tasa dato (%)</label>
         <div class="pct-wrap">
-          <input type="text" id="te2_d_valor" value="24" inputmode="decimal" autocomplete="off" style="color:#1B2430 !important;background:#FFFFFF !important;">
+          <input type="text" id="te2_d_valor" value="24" inputmode="decimal" autocomplete="off">
           <span class="pct-suffix">%</span>
         </div>
       </div>
 
       <div class="field">
         <label><span class="num">4</span>Plazo de la tasa dato</label>
-        <select id="te2_d_plazo" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_d_plazo">
           <option>Anual</option>
           <option>Semestral</option>
           <option>Cuatrimestral</option>
           <option>Trimestral</option>
           <option>Bimestral</option>
           <option>Mensual</option>
-          <option>Otro</option>
+          <option value="Otro">Otro (en días)</option>
         </select>
       </div>
 
@@ -2164,14 +2164,14 @@ window.MathJax = {
 
       <div class="field" id="te2_d_capitalizacion_wrap">
         <label><span class="num">6</span>Plazo de capitalización/actualización de la tasa nominal</label>
-        <select id="te2_d_capitalizacion" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_d_capitalizacion">
           <option>Anual</option>
           <option>Semestral</option>
           <option>Cuatrimestral</option>
           <option>Trimestral</option>
-          <option selected>Mensual</option>
           <option>Bimestral</option>
-          <option>Otro</option>
+          <option selected>Mensual</option>
+          <option value="Otro">Otro (en días)</option>
         </select>
       </div>
 
@@ -2195,20 +2195,25 @@ window.MathJax = {
     <div class="grid">
       <div class="field">
         <label>Plazo n</label>
-        <input type="number" id="te2_op_n" value="90" step="0.0001" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <input type="number" id="te2_op_n" value="90" step="0.0001">
       </div>
       <div class="field">
         <label>Unidad del plazo</label>
-        <select id="te2_op_unidad" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_op_unidad">
           <option>Año</option>
           <option>Semestre</option>
           <option>Cuatrimestre</option>
           <option>Trimestre</option>
           <option>Bimestre</option>
           <option>Mes</option>
-          <option selected>Día</option>
+          <option selected value="Día">Otro (en días)</option>
         </select>
-        <div class="hint">"Día" usa base comercial de 360 días/año.</div>
+        <div class="hint">De mes a año, los plazos se relacionan como ciclos. Si el plazo viene en días, elegí "Otro (en días)" y cargá la cantidad de días en "Plazo n".</div>
+      </div>
+      <div class="field" id="te2_anio_dias_wrap">
+        <label>Días del año</label>
+        <input type="number" id="te2_anio_dias" value="365" min="1" step="1">
+        <div class="hint">Solo interviene cuando algún plazo está en días. 365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </div>
   </div>
@@ -2225,27 +2230,26 @@ window.MathJax = {
 
       <div class="field">
         <label>Régimen de la tasa a obtener</label>
-        <select id="te2_t_regimen" disabled>
+        <select id="te2_t_regimen">
           <option>Régimen de Interés Simple</option>
-          <option selected>Régimen de Interés Compuesto</option>
+          <option>Régimen de Interés Compuesto</option>
           <option>Régimen de Descuento Simple Bancario</option>
-          <option>Régimen de Descuento Compuesto</option>
+          <option selected>Régimen de Descuento Compuesto</option>
         </select>
       </div>
 
       <div class="field">
         <label>Tipo de la tasa a obtener</label>
-        <select id="te2_t_tipo" disabled>
+        <select id="te2_t_tipo">
           <option>Tasa de Interés</option>
-          <option>Tasa de Descuento</option>
+          <option selected>Tasa de Descuento</option>
           <option>Tasa de Rentabilidad</option>
-          <option selected>Costo Financiero Total</option>
         </select>
       </div>
 
       <div class="field">
         <label>Carácter de la tasa a obtener</label>
-        <select id="te2_t_caracter" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_t_caracter">
           <option selected>Efectiva</option>
           <option>Nominal</option>
         </select>
@@ -2253,14 +2257,14 @@ window.MathJax = {
 
       <div class="field">
         <label>Plazo de la tasa a obtener</label>
-        <select id="te2_t_plazo" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_t_plazo">
           <option selected>Anual</option>
           <option>Semestral</option>
           <option>Cuatrimestral</option>
           <option>Trimestral</option>
           <option>Bimestral</option>
           <option>Mensual</option>
-          <option>Otro</option>
+          <option value="Otro">Otro (en días)</option>
         </select>
       </div>
 
@@ -2272,14 +2276,14 @@ window.MathJax = {
 
       <div class="field" id="te2_t_capitalizacion_wrap">
         <label>Plazo de capitalización/actualización deseada</label>
-        <select id="te2_t_capitalizacion" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_t_capitalizacion">
           <option>Anual</option>
           <option>Semestral</option>
           <option>Cuatrimestral</option>
           <option>Trimestral</option>
           <option>Bimestral</option>
           <option selected>Mensual</option>
-          <option>Otro</option>
+          <option value="Otro">Otro (en días)</option>
         </select>
       </div>
 
@@ -2307,7 +2311,7 @@ window.MathJax = {
     <div class="grid" style="margin-bottom:22px;">
       <div class="field">
         <label>Decimales a mostrar</label>
-        <select id="te2_decimales" style="color:#1B2430 !important;background:#FFFFFF !important;">
+        <select id="te2_decimales">
           <option value="0">0</option>
           <option value="1">1</option>
           <option value="2">2</option>
@@ -2338,6 +2342,7 @@ window.MathJax = {
 </div>
 
 <footer>MOTOR: régimen pivote = interés compuesto efectivo anual (i). Toda tasa dato se normaliza a i según su régimen, tipo, carácter y plazos; desde i se deriva la tasa pedida en la hoja "3. Tasa a obtener", reexpresada en su plazo/capitalización, para el mismo plazo de operación n.</footer>
+
 
           </div>
 
@@ -2412,8 +2417,13 @@ window.MathJax = {
             <option value="4">Trimestral</option>
             <option value="6">Bimestral</option>
             <option value="12" selected>Mensual</option>
-            <option value="365">Diario</option>
+            <option value="d">Otro (en días)</option>
           </select>
+        </div>
+        <div id="cft_dias_w" style="display:none;gap:14px;margin-bottom:14px;flex-wrap:wrap">
+          <div class="field" style="flex:1 1 180px"><label for="cft_dias">Días que dura el período del flujo</label><input type="number" id="cft_dias" value="1" min="1" step="1"></div>
+          <div class="field" style="flex:1 1 180px"><label for="cft_anio">Días del año</label><input type="number" id="cft_anio" value="365" min="1" step="1"></div>
+          <p class="desc" style="margin:0;flex:1 1 100%">El año tiene 365 días por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</p>
         </div>
 
         <div class="table-scroll">
@@ -2570,13 +2580,15 @@ const $ = id => document.getElementById(id);
 
 
 const PY_RATE = {"Anual":1,"Semestral":2,"Cuatrimestral":3,"Trimestral":4,"Bimestral":6,"Mensual":12};
-const PY_OP   = {"Año":1,"Semestre":2,"Cuatrimestre":3,"Trimestre":4,"Bimestre":6,"Mes":12,"Día":360};
+const PY_OP   = {"Año":1,"Semestre":2,"Cuatrimestre":3,"Trimestre":4,"Bimestre":6,"Mes":12};
 
+// Días del año: 365 por defecto, editable por el usuario. Solo interviene cuando algún plazo está en días.
+function diasAnio(){ const v = parseInt($('te2_anio_dias').value,10); return (v>=1) ? v : NaN; }
 function pyRate(unit, dias){
-  if(unit === "Otro") return 360/parseFloat(dias||360);
+  if(unit === "Otro") return diasAnio()/parseFloat(dias);
   return PY_RATE[unit];
 }
-function pyOp(unit){ return PY_OP[unit]; }
+function pyOp(unit){ return unit === "Día" ? diasAnio() : PY_OP[unit]; }
 
 function mechanicOf(regimenStr){ return regimenStr.includes("Compuesto") ? "compound" : "simple"; }
 function natureOf(tipoStr){ return tipoStr === "Tasa de Descuento" ? "discount" : "interest"; }
@@ -2584,7 +2596,7 @@ function natureOf(tipoStr){ return tipoStr === "Tasa de Descuento" ? "discount" 
 // ---- régimen simple => Nominal forzado; tipo Rentabilidad => Efectiva forzado (prioridad si ambas aplican) ----
 function updateCaracterConstraint(regimenId, tipoId, caracterId){
   const isSimple = $(regimenId).value.includes("Simple");
-  const isRentabilidad = $(tipoId).value === "Tasa de Rentabilidad" || $(tipoId).value === "Costo Financiero Total";
+  const isRentabilidad = $(tipoId).value === "Tasa de Rentabilidad";
   const sel = $(caracterId);
   const efectivaOpt = Array.from(sel.options).find(o => o.text === "Efectiva");
   const nominalOpt   = Array.from(sel.options).find(o => o.text === "Nominal");
@@ -2617,19 +2629,23 @@ function updateTipoConstraint(regimenId, tipoId){
   const sel = $(tipoId);
   const isInteres = regimen.includes("Interés");
   const isDescuento = regimen.includes("Descuento");
+  const isInteresCompuesto = regimen === "Régimen de Interés Compuesto";
   const optDescuento = Array.from(sel.options).find(o => o.text === "Tasa de Descuento");
   const optInteres   = Array.from(sel.options).find(o => o.text === "Tasa de Interés");
   const optRenta     = Array.from(sel.options).find(o => o.text === "Tasa de Rentabilidad");
 
   optDescuento.disabled = isInteres;
   optInteres.disabled   = isDescuento;
-  optRenta.disabled     = isDescuento;
+  optRenta.disabled     = !isInteresCompuesto; // "Tasa de Rentabilidad" solo aplica al Régimen de Interés Compuesto
 
   if(isInteres && sel.value === "Tasa de Descuento"){
     sel.value = "Tasa de Interés";
   }
   if(isDescuento && sel.value !== "Tasa de Descuento"){
     sel.value = "Tasa de Descuento";
+  }
+  if(sel.value === "Tasa de Rentabilidad" && !isInteresCompuesto){
+    sel.value = isDescuento ? "Tasa de Descuento" : "Tasa de Interés";
   }
 }
 $('te2_d_regimen').addEventListener('change', ()=>{ refreshRegimenConstraints(); refreshConditionals(); });
@@ -2654,13 +2670,16 @@ function refreshConditionals(){
   $('te2_t_plazo_dias_wrap').classList.toggle('disabled', !tOtroPlazo);
   const tOtroCap = $('te2_t_capitalizacion').value === "Otro";
   $('te2_t_capitalizacion_dias_wrap').classList.toggle('disabled', !(tNominal && tOtroCap));
+
+  const usaDias = dOtroPlazo || (dNominal && dOtroCap) || tOtroPlazo || (tNominal && tOtroCap) || $('te2_op_unidad').value === "Día";
+  $('te2_anio_dias_wrap').classList.toggle('disabled', !usaDias);
 }
-['te2_d_caracter','te2_d_plazo','te2_d_capitalizacion','te2_t_caracter','te2_t_plazo','te2_t_capitalizacion'].forEach(id=>{
+['te2_d_caracter','te2_d_plazo','te2_d_capitalizacion','te2_t_caracter','te2_t_plazo','te2_t_capitalizacion','te2_op_unidad'].forEach(id=>{
   $(id).addEventListener('change', refreshConditionals);
 });
 
 // integer-only enforcement for día fields
-['te2_d_plazo_dias','te2_d_capitalizacion_dias','te2_t_plazo_dias','te2_t_capitalizacion_dias'].forEach(id=>{
+['te2_d_plazo_dias','te2_d_capitalizacion_dias','te2_t_plazo_dias','te2_t_capitalizacion_dias','te2_anio_dias'].forEach(id=>{
   $(id).addEventListener('input', e=>{
     let v = e.target.value.replace(/[^0-9]/g,'');
     if(v === "" ) { e.target.value = v; return; }
@@ -2688,8 +2707,7 @@ $('te2_d_valor').addEventListener('input', e=>{
 
 function fmtPct(x){
   const d = parseInt($('te2_decimales').value, 10);
-  const pct = TR(x*100, d, d);
-  return pct + ' %';
+  return TR(x*100, d, d) + ' %';
 }
 function fmtNum(x, d=6){
   return TR(x, d, d);
@@ -2700,8 +2718,7 @@ function computePivot(mechanic, nature, r, py_bt, py_bc, isNominal, n_years){
     return isNominal ? Math.pow(1+r*py_bt/py_bc, py_bc)-1 : Math.pow(1+r, py_bt)-1;
   }
   if(mechanic==='compound' && nature==='discount'){
-    const d = isNominal ? 1-Math.pow(1-r*py_bt/py_bc, py_bc) : 1-Math.pow(1-r, py_bt);
-    return d/(1-d);
+    return isNominal ? Math.pow(1-r*py_bt/py_bc, -py_bc)-1 : Math.pow(1-r, -py_bt)-1;
   }
   if(mechanic==='simple' && nature==='interest'){
     const is_annual = r*py_bt;
@@ -2717,6 +2734,23 @@ function annualInTarget(mechanic, nature, i, n_years){
   if(mechanic==='compound' && nature==='discount') return i/(1+i);
   if(mechanic==='simple' && nature==='interest') return (Math.pow(1+i,n_years)-1)/n_years;
   return (1-Math.pow(1+i,-n_years))/n_years; // simple & discount
+}
+
+/* Tasa pedida por el camino más corto cuando dato y pedido son del mismo régimen y naturaleza (sin pasar por el pivote).
+   Régimen simple: la tasa es proporcional al plazo (regla de tres).
+   Compuesto: efectiva = dato tal cual si coincide el plazo, o una sola potencia con la razón de plazos;
+   nominal = proporción hasta la efectiva del período de capitalización. Devuelve null si cambia régimen o naturaleza (ahí se usa el pivote). */
+function igualPY(a,b){ return Math.abs(a-b) <= 1e-12*Math.max(1,Math.abs(a),Math.abs(b)); }
+function tasaDirecta(d_mech, d_nat, r, py_bt, py_bc, d_isNom, t_mech, t_nat, py_bt_t, py_bc_t, t_isNom){
+  if(d_mech!==t_mech || d_nat!==t_nat) return null;
+  if(d_mech==='simple') return r*py_bt/py_bt_t;
+  const efectivaPorPeriodo = function(py){
+    let base, py0;
+    if(d_isNom){ base = r*py_bt/py_bc; py0 = py_bc; } else { base = r; py0 = py_bt; }
+    if(igualPY(py0,py)) return base;
+    return d_nat==='interest' ? Math.pow(1+base, py0/py)-1 : 1-Math.pow(1-base, py0/py);
+  };
+  return t_isNom ? efectivaPorPeriodo(py_bc_t)*py_bc_t/py_bt_t : efectivaPorPeriodo(py_bt_t);
 }
 
 function reexpress(mechanic, nature, ann, py_bt_t, py_bc_t, isNominal){
@@ -2742,6 +2776,10 @@ function formulaText(mechanic, nature, isNominal){
 function calcular(){
   $('te2_errBox').textContent = "";
   try{
+    // ---- días del año (solo si algún plazo está en días) ----
+    const usaDiasCalc = $('te2_d_plazo').value==='Otro' || ($('te2_d_caracter').value==='Nominal' && $('te2_d_capitalizacion').value==='Otro' && !$('te2_d_regimen').value.includes('Simple')) || $('te2_t_plazo').value==='Otro' || ($('te2_t_caracter').value==='Nominal' && $('te2_t_capitalizacion').value==='Otro' && !$('te2_t_regimen').value.includes('Simple')) || $('te2_op_unidad').value==='Día';
+    if(usaDiasCalc && isNaN(diasAnio())) throw new Error("Ingresá una cantidad válida de días del año (entero positivo).");
+
     // ---- dato ----
     const d_mech = mechanicOf($('te2_d_regimen').value);
     const d_nat  = natureOf($('te2_d_tipo').value);
@@ -2760,6 +2798,9 @@ function calcular(){
     const n = parseFloat($('te2_op_n').value);
     const n_years = n / pyOp($('te2_op_unidad').value);
 
+    if(d_nat==='discount' && (d_mech==='simple' ? r*py_bt*n_years : (d_isNom ? r*py_bt/py_bc : r)) >= 1)
+      throw new Error("Con estos datos la operación no es posible: en un régimen de descuento, el capital inicial tiene que ser mayor que cero. Revisá la tasa y los plazos.");
+
     // ---- pivote ----
     const i = computePivot(d_mech, d_nat, r, py_bt, py_bc, d_isNom, n_years);
 
@@ -2776,7 +2817,11 @@ function calcular(){
       throw new Error("Ingresá un plazo en días válido (entero positivo) para la capitalización deseada.");
 
     const ann = annualInTarget(t_mech, t_nat, i, n_years);
-    const final = reexpress(t_mech, t_nat, ann, py_bt_t, py_bc_t || 1, t_isNom);
+    const directa = tasaDirecta(d_mech, d_nat, r, py_bt, py_bc, d_isNom, t_mech, t_nat, py_bt_t, py_bc_t, t_isNom);
+    const final = (directa !== null) ? directa : reexpress(t_mech, t_nat, ann, py_bt_t, py_bc_t || 1, t_isNom);
+
+    if(!(n > 0)) throw new Error("Ingresá un plazo de la operación mayor que cero.");
+    if(!isFinite(i) || !isFinite(ann) || !isFinite(final)) throw new Error("Con estos datos no se obtiene un resultado válido. Revisá la tasa y los plazos.");
 
     // ---- etiqueta combinada de la tasa pedida ----
     const tipoLbl = $('te2_t_tipo').value.toUpperCase();
@@ -2926,8 +2971,13 @@ document.getElementById('addRow').addEventListener('click', () => {
   addRow(lastT + 1, 0, true);
 });
 
+// períodos por año: ciclos de año a mes, o días del año / días del período si la unidad es «Otro (en días)»
+function porAnio(){
+  const v = document.getElementById('tableUnit').value;
+  return v === 'd' ? parseFloat(document.getElementById('cft_anio').value) / parseFloat(document.getElementById('cft_dias').value) : parseFloat(v);
+}
 function readFlows(){
-  const unit = parseFloat(document.getElementById('tableUnit').value); // periodos por año
+  const unit = porAnio(); // períodos por año
   const rows = [...flowBody.querySelectorAll('tr')].filter(r => r.querySelector('.row-enable').checked);
   return rows.map(r => {
     const t = parseFloat(r.querySelector('.tcell').dataset.value);
@@ -2941,12 +2991,13 @@ function van(flows, iAnnual){
 }
 
 function approxTIR(flows){
-  // bisección entre -0.9 y 10 (10 = 1000%)
+  // bisección a partir de -0.9 y 10 (1000%); el extremo superior se extiende hasta encontrar el cambio de signo
   let lo = -0.9, hi = 10;
+  while (hi < 1e200 && van(flows, lo) * van(flows, hi) > 0) hi *= 10;
   let vLo = van(flows, lo), vHi = van(flows, hi);
   if (isNaN(vLo) || isNaN(vHi) || vLo * vHi > 0) return null;
-  for (let i = 0; i < 100; i++){
-    const mid = (lo + hi) / 2;
+  for (let i = 0; i < 2000 && hi - lo > 1e-15 * Math.max(1, hi); i++){
+    const mid = lo > 1 ? Math.sqrt(lo * hi) : (lo + hi) / 2;
     const vMid = van(flows, mid);
     if (vMid === 0) return mid;
     if (vLo * vMid < 0){ hi = mid; vHi = vMid; } else { lo = mid; vLo = vMid; }
@@ -2962,7 +3013,7 @@ function fmtPct(x){
   return TR(x*100, 2) + ' %';
 }
 
-const PERIOD_LABEL = { 1: 'anual', 2: 'semestral', 3: 'cuatrimestral', 4: 'trimestral', 6: 'bimestral', 12: 'mensual', 365: 'diaria' };
+const PERIOD_LABEL = { 1: 'anual', 2: 'semestral', 3: 'cuatrimestral', 4: 'trimestral', 6: 'bimestral', 12: 'mensual' };
 
 function drawTimeline(flows, scaleOverride){
   const svg = document.getElementById('timelineSvg');
@@ -3395,7 +3446,9 @@ function drawMonotoneComparison(svgId, flows, xTir, toAnnual, xMax, tirLabelWord
 }
 
 function calc(){
-  const flows = readFlows();
+  const enDias = document.getElementById('tableUnit').value === 'd';
+  document.getElementById('cft_dias_w').style.display = enDias ? 'flex' : 'none';
+  const flows = !enDias || (porAnio() > 0 && isFinite(porAnio())) ? readFlows() : [];
   if (!flows.length){
     document.getElementById('cftVal').textContent = '—';
     document.getElementById('verdict').textContent = 'Cargá los flujos de la operación.';
@@ -3415,8 +3468,9 @@ function calc(){
     verdictEl.textContent = 'Tasa que iguala a cero el valor actual de los flujos de la operación.';
   }
 
-  const periodsPerYear = parseFloat(document.getElementById('tableUnit').value);
-  const label = PERIOD_LABEL[periodsPerYear] || 'del período';
+  const periodsPerYear = porAnio();
+  const diasPer = parseFloat(document.getElementById('cft_dias').value);
+  const label = document.getElementById('tableUnit').value !== 'd' ? PERIOD_LABEL[periodsPerYear] : diasPer === 1 ? 'diaria' : 'para ' + TR(diasPer, 0) + ' días';
   const tirPeriodic = tir !== null ? Math.pow(1 + tir, 1/periodsPerYear) - 1 : null;
 
   const detailLine1 = document.getElementById('detailLine1');
@@ -3469,6 +3523,7 @@ function calc(){
 
 document.getElementById('calcBtn').addEventListener('click', calc);
 document.getElementById('tableUnit').addEventListener('change', calc);
+['cft_dias','cft_anio'].forEach(id => document.getElementById(id).addEventListener('input', calc));
 document.getElementById('decimalsAnual').addEventListener('input', calc);
 document.getElementById('decimalsCompareAnual').addEventListener('input', calc);
 document.getElementById('decimalsComparePeriodo').addEventListener('input', calc);

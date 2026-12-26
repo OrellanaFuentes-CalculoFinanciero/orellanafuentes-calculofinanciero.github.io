@@ -800,7 +800,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -819,7 +819,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-fixed-anio-wrap" style="display:none">
+        <label for="in-fixed-anio">Días del año</label>
+        <input id="in-fixed-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -863,7 +867,7 @@
             <option>Trimestral</option>
             <option>Bimestral</option>
             <option>Mensual</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixed-tasa-plazo-dias-wrap">
@@ -880,7 +884,7 @@
             <option>Trimestral</option>
             <option selected>Mensual</option>
             <option>Bimestral</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixed-tasa-capitalizacion-dias-wrap">
@@ -982,7 +986,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -1001,7 +1005,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-fixedtax-anio-wrap" style="display:none">
+        <label for="in-fixedtax-anio">Días del año</label>
+        <input id="in-fixedtax-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -1045,7 +1053,7 @@
             <option>Trimestral</option>
             <option>Bimestral</option>
             <option>Mensual</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedtax-tasa-plazo-dias-wrap">
@@ -1062,7 +1070,7 @@
             <option>Trimestral</option>
             <option selected>Mensual</option>
             <option>Bimestral</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedtax-tasa-capitalizacion-dias-wrap">
@@ -1181,7 +1189,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -1200,7 +1208,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-fixedtaxfee-anio-wrap" style="display:none">
+        <label for="in-fixedtaxfee-anio">Días del año</label>
+        <input id="in-fixedtaxfee-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -1244,7 +1256,7 @@
             <option>Trimestral</option>
             <option>Bimestral</option>
             <option>Mensual</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedtaxfee-tasa-plazo-dias-wrap">
@@ -1261,7 +1273,7 @@
             <option>Trimestral</option>
             <option selected>Mensual</option>
             <option>Bimestral</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedtaxfee-tasa-capitalizacion-dias-wrap">
@@ -1408,7 +1420,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -1427,7 +1439,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-fixedopt-anio-wrap" style="display:none">
+        <label for="in-fixedopt-anio">Días del año</label>
+        <input id="in-fixedopt-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -1471,7 +1487,7 @@
             <option>Trimestral</option>
             <option>Bimestral</option>
             <option>Mensual</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedopt-tasa-plazo-dias-wrap">
@@ -1488,7 +1504,7 @@
             <option>Trimestral</option>
             <option selected>Mensual</option>
             <option>Bimestral</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedopt-tasa-capitalizacion-dias-wrap">
@@ -1677,7 +1693,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -1696,7 +1712,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-fixedbimonetaria-anio-wrap" style="display:none">
+        <label for="in-fixedbimonetaria-anio">Días del año</label>
+        <input id="in-fixedbimonetaria-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -1740,7 +1760,7 @@
             <option>Trimestral</option>
             <option>Bimestral</option>
             <option>Mensual</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedbimonetaria-tasa-plazo-dias-wrap">
@@ -1757,7 +1777,7 @@
             <option>Trimestral</option>
             <option selected>Mensual</option>
             <option>Bimestral</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedbimonetaria-tasa-capitalizacion-dias-wrap">
@@ -1997,7 +2017,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -2016,7 +2036,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-fixedhipotecario-anio-wrap" style="display:none">
+        <label for="in-fixedhipotecario-anio">Días del año</label>
+        <input id="in-fixedhipotecario-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -2060,7 +2084,7 @@
             <option>Trimestral</option>
             <option>Bimestral</option>
             <option>Mensual</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedhipotecario-tasa-plazo-dias-wrap">
@@ -2077,7 +2101,7 @@
             <option>Trimestral</option>
             <option selected>Mensual</option>
             <option>Bimestral</option>
-            <option>Otro</option>
+            <option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="in-fixedhipotecario-tasa-capitalizacion-dias-wrap">
@@ -2370,7 +2394,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -2389,7 +2413,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-variable-anio-wrap" style="display:none">
+        <label for="in-variable-anio">Días del año</label>
+        <input id="in-variable-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -2485,7 +2513,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -2504,7 +2532,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-variabletax-anio-wrap" style="display:none">
+        <label for="in-variabletax-anio">Días del año</label>
+        <input id="in-variabletax-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -2618,7 +2650,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -2637,7 +2669,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-variabletaxfee-anio-wrap" style="display:none">
+        <label for="in-variabletaxfee-anio">Días del año</label>
+        <input id="in-variabletaxfee-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -2779,7 +2815,7 @@
           <option value="4">Trimestral</option>
           <option value="6">Bimestral</option>
           <option value="12" selected>Mensual</option>
-          <option value="360">Diaria</option>
+          <option value="365">Diaria</option>
         </select>
         <div class="hint">Cuotas por año</div>
       </div>
@@ -2798,7 +2834,11 @@
           <option>En meses</option>
           <option>En días</option>
         </select>
-        <div class="hint">En días usa base de 360 días/año.</div>
+        </div>
+      <div class="field" id="in-variableopt-anio-wrap" style="display:none">
+        <label for="in-variableopt-anio">Días del año</label>
+        <input id="in-variableopt-anio" type="number" min="1" step="1" value="365">
+        <div class="hint">365 por defecto; cambialo (por ejemplo, a 366 o a la base que fije el contrato) bajo tu responsabilidad.</div>
       </div>
     </section>
 
@@ -3007,10 +3047,17 @@ const getN = (freqId, plazoId) => {
   const p = parseFloat(val(plazoId)) || 0;
   return Math.max(1, Math.round(p * f));
 };
-const PLAZO_UNIT_PY = {"En años":1,"En semestres":2,"En cuatrimestres":3,"En trimestres":4,"En bimestres":6,"En meses":12,"En días":360};
+const PLAZO_UNIT_PY = {"En años":1,"En semestres":2,"En cuatrimestres":3,"En trimestres":4,"En bimestres":6,"En meses":12};
+/* Días del año: 365 por defecto, editable. Solo interviene cuando algún plazo está en días. */
+const REGIMEN_DE_TASA = {trad:'variable', taxvar:'variabletax', taxfeevar:'variabletaxfee', optvar:'variableopt'};
+function anioDe(id){
+  const v = id.match(/^in-variable-tasa-(\w+)-\d+/);
+  const reg = v ? REGIMEN_DE_TASA[v[1]] : id.match(/^in-(\w+?)-/)[1];
+  return parseInt(val(`in-${reg}-anio`), 10) || 365;
+}
 function plazoEnAnios(valorId, unidadId){
   const v = parseFloat(val(valorId)) || 0;
-  const py = PLAZO_UNIT_PY[val(unidadId)] || 1;
+  const py = val(unidadId) === 'En días' ? anioDe(unidadId) : (PLAZO_UNIT_PY[val(unidadId)] || 1);
   return v / py;
 }
 
@@ -3107,8 +3154,8 @@ function computeCFT(capital, cashflows){
 
 /* ============ motor: tasa conocida / dato (equivalencia de tasas) ============ */
 const PY_RATE = {"Anual":1,"Semestral":2,"Cuatrimestral":3,"Trimestral":4,"Bimestral":6,"Mensual":12};
-function pyRateFixed(unit, dias){
-  if(unit === "Otro") return 360/parseFloat(dias||360);
+function pyRateFixed(unit, dias, anio){
+  if(unit === "Otro") return anio/parseFloat(dias);
   return PY_RATE[unit];
 }
 function mechanicOfRate(regimenStr){ return regimenStr.includes("Compuesto") ? "compound" : "simple"; }
@@ -3120,8 +3167,7 @@ function computeRatePivot(mechanic, nature, r, py_bt, py_bc, isNominal, n_years)
     return isNominal ? Math.pow(1+r*py_bt/py_bc, py_bc)-1 : Math.pow(1+r, py_bt)-1;
   }
   if(mechanic==='compound' && nature==='discount'){
-    const d = isNominal ? 1-Math.pow(1-r*py_bt/py_bc, py_bc) : 1-Math.pow(1-r, py_bt);
-    return d/(1-d);
+    return isNominal ? Math.pow(1-r*py_bt/py_bc, -py_bc)-1 : Math.pow(1-r, -py_bt)-1;
   }
   if(mechanic==='simple' && nature==='interest'){
     const is_annual = r*py_bt;
@@ -3148,7 +3194,7 @@ function computeLoanPeriodicRate(prefix, frecuencia, nYears){
     const d = parseInt(val(`${prefix}-plazo-dias`), 10);
     if(!d || d < 1) throw new Error('Ingresá un plazo en días válido (entero positivo) para la tasa dato.');
   }
-  const py_bt = pyRateFixed(plazoSel, val(`${prefix}-plazo-dias`));
+  const py_bt = pyRateFixed(plazoSel, val(`${prefix}-plazo-dias`), anioDe(prefix + '-'));
 
   let py_bc = null;
   if(isNominal){
@@ -3157,12 +3203,15 @@ function computeLoanPeriodicRate(prefix, frecuencia, nYears){
       const d = parseInt(val(`${prefix}-capitalizacion-dias`), 10);
       if(!d || d < 1) throw new Error('Ingresá un plazo en días válido (entero positivo) para la capitalización.');
     }
-    py_bc = pyRateFixed(capSel, val(`${prefix}-capitalizacion-dias`));
+    py_bc = pyRateFixed(capSel, val(`${prefix}-capitalizacion-dias`), anioDe(prefix + '-'));
   }
 
   if(mechanic === 'simple' && (!nYears || nYears <= 0)){
     throw new Error('El plazo del préstamo debe ser mayor a 0 para convertir una tasa en régimen simple.');
   }
+
+  if(nature === 'discount' && (mechanic === 'simple' ? r*py_bt*nYears : (isNominal ? r*py_bt/py_bc : r)) >= 1)
+    throw new Error('Con estos datos la operación no es posible: en un régimen de descuento, el capital inicial tiene que ser mayor que cero. Revisá la tasa y los plazos.');
 
   const iAnnual = computeRatePivot(mechanic, nature, r, py_bt, py_bc, isNominal, nYears);
   const iPeriod = Math.pow(1 + iAnnual, 1/frecuencia) - 1;
@@ -3286,7 +3335,7 @@ function buildTasaBlockHTML(idx, isFirst){
           <label><span class="num">4</span>Plazo de la tasa dato</label>
           <select id="${p}-plazo">
             <option selected>Anual</option><option>Semestral</option><option>Cuatrimestral</option>
-            <option>Trimestral</option><option>Bimestral</option><option>Mensual</option><option>Otro</option>
+            <option>Trimestral</option><option>Bimestral</option><option>Mensual</option><option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="${p}-plazo-dias-wrap">
@@ -3298,7 +3347,7 @@ function buildTasaBlockHTML(idx, isFirst){
           <label><span class="num">6</span><span id="${p}-capitalizacion-label">Capitalización de la tasa nominal</span></label>
           <select id="${p}-capitalizacion">
             <option>Anual</option><option>Semestral</option><option>Cuatrimestral</option>
-            <option>Trimestral</option><option selected>Mensual</option><option>Bimestral</option><option>Otro</option>
+            <option>Trimestral</option><option selected>Mensual</option><option>Bimestral</option><option value="Otro">Otro (en días)</option>
           </select>
         </div>
         <div class="field indent" id="${p}-capitalizacion-dias-wrap">
@@ -4054,10 +4103,11 @@ function getFrecLabelForRegime(regime){
 /* Para el encabezado "Período" del cuadro de marcha: forma sustantiva de la unidad de tiempo
    (Anual→año, Semestral→semestre, Cuatrimestral→cuatrimestre, Trimestral→trimestre,
    Bimestral→bimestre, Mensual→mes, Diaria→día) en lugar del adjetivo de frecuencia. */
-const PERIOD_NOUN_BY_FREQ = {'1':'año', '2':'semestre', '3':'cuatrimestre', '4':'trimestre', '6':'bimestre', '12':'mes', '360':'día'};
+const PERIOD_NOUN_BY_FREQ = {'1':'año', '2':'semestre', '3':'cuatrimestre', '4':'trimestre', '6':'bimestre', '12':'mes'};
 function getPeriodNounForRegime(regime){
   const el = document.getElementById(`in-${regime}-frecuencia`);
   if(!el) return 'período';
+  if(el.selectedIndex >= 0 && el.options[el.selectedIndex].text === 'Diaria') return 'día';
   return PERIOD_NOUN_BY_FREQ[el.value] || 'período';
 }
 function setChartTitle(canvasId, title){
@@ -6406,6 +6456,32 @@ window.addEventListener('load', () => {
 });
 window.addEventListener('resize', () => { moveTabIndicator('fixed'); moveTabIndicator('fixedtax'); moveTabIndicator('fixedtaxfee'); moveTabIndicator('fixedopt'); moveTabIndicator('fixedbimonetaria'); moveTabIndicator('fixedhipotecario'); moveTabIndicator('variable'); moveTabIndicator('variabletax'); moveTabIndicator('variabletaxfee'); moveTabIndicator('variableopt'); });
 
+
+/* ============ días del año: visibilidad del campo y frecuencia diaria ============ */
+(function(){
+  const deTasa = {variable:'trad', variabletax:'taxvar', variabletaxfee:'taxfeevar', variableopt:'optvar'};
+  function ver(){
+    document.querySelectorAll('[id$="-anio-wrap"]').forEach(w => {
+      const g = w.id.slice(3, -10), fr = document.getElementById(`in-${g}-frecuencia`);
+      const p = deTasa[g] ? `in-variable-tasa-${deTasa[g]}-` : `in-${g}-tasa`;
+      const tasas = [...document.querySelectorAll(`[id^="${p}"][id$="-dias-wrap"]`)].some(e => !e.classList.contains('disabled'));
+      const usa = fr.options[fr.selectedIndex].text === 'Diaria' || val(`in-${g}-plazo-unidad`) === 'En días' || tasas;
+      w.style.display = usa ? '' : 'none';
+    });
+  }
+  document.addEventListener('input', ev => {
+    const m = ev.target.id && ev.target.id.match(/^in-(\w+)-anio$/);
+    if(m){
+      sanitizeIntegerInput(ev.target);
+      const fr = document.getElementById(`in-${m[1]}-frecuencia`);
+      [...fr.options].find(o => o.text === 'Diaria').value = parseInt(ev.target.value, 10) || 365;
+      ['input','change'].forEach(e => fr.dispatchEvent(new Event(e)));
+    }
+    ver();
+  });
+  ['change','click'].forEach(e => document.addEventListener(e, () => setTimeout(ver, 0)));
+  ver();
+})();
 </script>
 </body>
 </html>

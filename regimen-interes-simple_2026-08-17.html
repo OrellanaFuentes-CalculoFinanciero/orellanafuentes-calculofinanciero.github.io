@@ -5238,8 +5238,7 @@ function computePivot(mechanic, nature, r, py_bt, py_bc, isNominal, n_years){
     return isNominal ? Math.pow(1+r*py_bt/py_bc, py_bc)-1 : Math.pow(1+r, py_bt)-1;
   }
   if(mechanic==='compound' && nature==='discount'){
-    const d = isNominal ? 1-Math.pow(1-r*py_bt/py_bc, py_bc) : 1-Math.pow(1-r, py_bt);
-    return d/(1-d);
+    return isNominal ? Math.pow(1-r*py_bt/py_bc, -py_bc)-1 : Math.pow(1-r, -py_bt)-1;
   }
   if(mechanic==='simple' && nature==='interest'){
     const is_annual = r*py_bt;
@@ -5315,6 +5314,10 @@ function calcular(){
     const n = parseFloat($('te2_op_n').value);
     const n_years = n / pyOp($('te2_op_unidad').value);
 
+    if(!(n > 0)) throw new Error("Ingresá un plazo de la operación mayor que cero.");
+    if(d_nat==='discount' && (d_mech==='simple' ? r*py_bt*n_years : (d_isNom ? r*py_bt/py_bc : r)) >= 1)
+      throw new Error("Con estos datos la operación no es posible: en un régimen de descuento, el capital inicial tiene que ser mayor que cero. Revisá la tasa y los plazos.");
+
     // ---- pivote ----
     const i = computePivot(d_mech, d_nat, r, py_bt, py_bc, d_isNom, n_years);
 
@@ -5346,6 +5349,8 @@ function calcular(){
     const ann = annualInTarget(t_mech, t_nat, i, n_years);
     const directa = tasaDirecta(d_mech, d_nat, r, py_bt, py_bc, d_isNom, t_mech, t_nat, py_bt_t, py_bc_t, t_isNom);
  const final = (directa !== null) ? directa : reexpress(t_mech, t_nat, ann, py_bt_t, py_bc_t || 1, t_isNom);
+
+    if(!isFinite(i) || !isFinite(ann) || !isFinite(final)) throw new Error("Con estos datos no se obtiene un resultado válido. Revisá la tasa y los plazos.");
 
     // ---- etiqueta combinada de la tasa pedida ----
     const tipoLbl = $('te2_t_tipo').value.toLowerCase();
