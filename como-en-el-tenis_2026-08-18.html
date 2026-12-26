@@ -3619,6 +3619,16 @@ table.cuadro-arte td.arte{background:var(--pastel-gold); font-weight:700;}
 })();
 </script>
 <script>
+/* Presentación: el número exacto si entra en los decimales pedidos; si continúa, truncado (sin redondear) con «…». */
+function TR(x, dec, min){
+  if(typeof x !== 'number' || !isFinite(x)) return String(x);
+  const v = Number(x.toPrecision(12)) || 0;
+  const p = Math.abs(v).toLocaleString('en-US', {useGrouping:false, maximumFractionDigits:20}).split('.'), f = p[1] || '';
+  if(f.length <= dec) return v.toLocaleString('es-AR', {minimumFractionDigits:min || 0, maximumFractionDigits:dec});
+  return (v < 0 ? '-' : '') + Number(p[0]).toLocaleString('es-AR') + (dec ? ',' + f.slice(0, dec) : '') + '…';
+}
+</script>
+<script>
   // Accordion de secciones y patrón tutor (handler único genérico)
   document.querySelectorAll('[data-toggle]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -3638,9 +3648,9 @@ table.cuadro-arte td.arte{background:var(--pastel-gold); font-weight:700;}
     }
     function fmt(n, dec){
       if(!isFinite(n)) return '-';
-      return n.toLocaleString('es-AR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
+      return TR(n, dec, dec);
     }
-    function fmtq(n){ return isFinite(n) ? n.toLocaleString('es-AR', {minimumFractionDigits:0, maximumFractionDigits:4}) : '-'; }
+    function fmtq(n){ return isFinite(n) ? TR(n, 4) : '-'; }
     function nom(u, q){ return UN[u][Math.abs(q - 1) < 1e-12 ? 0 : 1]; }
     function setup(p, autonoma){
       const el = id => document.getElementById(p + '-' + id);

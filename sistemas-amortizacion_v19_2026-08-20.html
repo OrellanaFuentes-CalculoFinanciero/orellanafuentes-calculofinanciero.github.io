@@ -2987,8 +2987,18 @@
    Sistemas de amortización — motor de cálculo y renderizado
    ============================================================ */
 
-const nf = new Intl.NumberFormat('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2});
-const nfInt = new Intl.NumberFormat('es-AR', {maximumFractionDigits:0});
+/* Presentación: el número exacto si entra en los decimales pedidos; si continúa, truncado (sin redondear) con «…». */
+function TR(x, dec, min){
+  if(typeof x !== 'number' || !isFinite(x)) return String(x);
+  const v = Number(x.toPrecision(12)) || 0;
+  const p = Math.abs(v).toLocaleString('en-US', {useGrouping:false, maximumFractionDigits:20}).split('.'), f = p[1] || '';
+  if(f.length <= dec) return v.toLocaleString('es-AR', {minimumFractionDigits:min || 0, maximumFractionDigits:dec});
+  return (v < 0 ? '-' : '') + Number(p[0]).toLocaleString('es-AR') + (dec ? ',' + f.slice(0, dec) : '') + '…';
+}
+/* limpia el residuo binario de las cuentas encadenadas (menor que una millonésima) antes de truncar */
+const limpio = x => (typeof x === 'number' && isFinite(x)) ? Number(x.toFixed(6)) : x;
+const nf = {format: x => TR(limpio(x), 2, 2)};
+const nfInt = {format: x => TR(limpio(x), 0)};
 const money = x => '$' + nf.format(x);
 const pct = x => nf.format(x) + '%';
 const val = id => document.getElementById(id).value;
@@ -3587,7 +3597,7 @@ function renderManualTable(ns, rows, hasTna, onEdit){
     const isLast = idx === rows.length - 1;
     const amortCell = isLast
       ? `<td>${money(r.amort)}</td>`
-      : `<td><input class="amort-input" type="number" step="1" data-idx="${idx}" value="${r.amort.toFixed(2)}"></td>`;
+      : `<td><input class="amort-input" type="number" step="1" data-idx="${idx}" value="${limpio(r.amort)}"></td>`;
     html += hasTna
       ? `<tr><td>${r.t}</td><td>${pct(r.tna)}</td><td>${money(r.saldoInicial)}</td>${amortCell}<td>${money(r.interes)}</td><td>${money(r.cuota)}</td><td>${money(r.saldoFinal)}</td></tr>`
       : `<tr><td>${r.t}</td><td>${money(r.saldoInicial)}</td>${amortCell}<td>${money(r.interes)}</td><td>${money(r.cuota)}</td><td>${money(r.saldoFinal)}</td></tr>`;
@@ -3928,7 +3938,7 @@ function downloadModalChartExcel(){
     const row = [labels[i]];
     for(const ds of datasets){
       const v = ds.data[i];
-      row.push(typeof v === 'number' ? Number(v.toFixed(2)) : (v === undefined || v === null ? '' : v));
+      row.push(typeof v === 'number' ? limpio(v) : (v === undefined || v === null ? '' : v));
     }
     rows.push(row);
   }
