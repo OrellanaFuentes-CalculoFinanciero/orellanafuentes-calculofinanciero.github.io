@@ -1643,16 +1643,6 @@ window.MathJax = {
 .para-pensar{background:var(--pastel-blue); border-left:3px solid var(--teal); padding:14px 18px; margin:6px 0 18px; border-radius:0 var(--radius) var(--radius) 0;}
 .para-pensar .k{display:block; font-family:var(--mono); font-size:12.5px; color:var(--teal); font-weight:600; margin-bottom:4px;}
 .para-pensar p:last-child{margin-bottom:0;}
-.section-toggle .prov-tag{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); border:1px dashed var(--line-strong); border-radius:20px; padding:2px 10px; margin-left:4px; white-space:nowrap;}
-.section-block.revelado .prov-tag{display:none;}
-.cierre-titulo{margin:28px 0 6px; padding:16px 20px; border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper-alt);}
-.cierre-titulo p{margin:0 0 10px !important; font-weight:600;}
-.cierre-titulo textarea{width:100%; min-height:44px; font-family:var(--sans); font-size:1rem; padding:8px 10px; border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper); color:var(--ink); resize:vertical; box-sizing:border-box;}
-.cierre-titulo button{margin-top:10px; font-family:var(--mono); font-size:13px; color:#fff; background:var(--teal); border:none; border-radius:20px; padding:8px 18px; cursor:pointer;}
-.cierre-titulo button:hover{filter:brightness(1.1);}
-.cierre-titulo .propuesta{display:none; margin-top:12px; font-family:var(--serif); font-size:1.08rem; color:var(--ink);}
-.cierre-titulo .propuesta small{display:block; font-family:var(--sans); font-size:.85rem; color:var(--ink-soft); margin-top:4px;}
-.section-block.revelado .cierre-titulo .propuesta{display:block;}
 .llevamos{border:1px solid var(--teal); background:var(--pastel-teal); border-radius:var(--radius); padding:14px 18px; margin:24px 0 18px;}
 .llevamos .k{display:block; font-family:var(--mono); font-size:12.5px; color:var(--teal); font-weight:600; margin-bottom:4px;}
 .llevamos p:last-child{margin-bottom:0;}
@@ -1696,7 +1686,6 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 .profundiza-cuerpo p{font-size:.9rem; margin:0 0 8px;}
 .profundiza-cuerpo ol.supuestos{font-size:.9rem; margin:8px 0 4px;}
 .sub-h{font-family:var(--serif); font-size:1.25rem; margin:30px 0 10px;}
-@media (max-width:480px){.section-toggle .prov-tag{padding:2px 7px; margin-left:0;}}
 
 /* ===== Ajustes de ancho y lectura (de CF-RIS) ===== */
 .wrap{max-width:1180px;}
@@ -1828,11 +1817,10 @@ html, body, input, select, button, mjx-container{
 
 <main class="wrap">
 
-  <div class="section-block" data-section data-diferido="s-pregunta">
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">01</span>
-      <h2 data-final="El plazo de la operación queda fijo y la cantidad de capitalizaciones crece sin límite: la pregunta del caso continuo" data-prov="¿El monto pasaría a ser infinito?">¿El monto pasaría a ser infinito?</h2>
-      <span class="prov-tag">título provisorio</span>
+      <h2>¿El monto pasaría a ser infinito?</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
@@ -1867,12 +1855,6 @@ html, body, input, select, button, mjx-container{
         </div>
         <p>Por eso empezamos por el caso más sencillo: el plazo de la operación es igual al de la tasa nominal, es decir, <b>un período</b> (n = 1). Como el plazo de la operación, el capital inicial y la tasa nominal no cambian, cualquier diferencia en el monto se debe a la cantidad de capitalizaciones. Las operaciones cuyo plazo es distinto del plazo de la tasa nominal se ven al final, en la sección 06.</p>
         <p>Arriesgá tu respuesta antes de seguir. La vas a poder contrastar en la sección 05.</p>
-        <div class="cierre-titulo">
-          <p>¿Qué título le pondrías a esta lectura? Después, compará con la propuesta del equipo docente.</p>
-          <textarea placeholder="Tu título (opcional)"></textarea>
-          <button type="button" data-revelar>Ver la propuesta</button>
-          <div class="propuesta">El plazo de la operación queda fijo y la cantidad de capitalizaciones crece sin límite: la pregunta del caso continuo<small>Propuesta del equipo docente</small></div>
-        </div>
       </div>
     </div>
   </div>
@@ -2004,7 +1986,7 @@ html, body, input, select, button, mjx-container{
             \[ j_{(\infty)} = \log_{e}(1+i) \]
           </div>
           <div class="notation-col">
-            <span class="notation-tag">Uso y costumbre de expertos</span>
+            <span class="notation-tag">Usos y costumbres de expertos</span>
             \[ j_{(\infty)} = \ln(1+i) \]
           </div>
         </div>
@@ -2145,11 +2127,10 @@ html, body, input, select, button, mjx-container{
     </div>
   </div>
 
-  <div class="section-block" data-section data-diferido="s-respuesta">
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">05</span>
-      <h2 data-final="Con el plazo de la operación fijo e igual al de la tasa nominal, el monto tiene un límite aunque la cantidad de capitalizaciones crezca sin límite" data-prov="Entonces, ¿el monto es infinito?">Entonces, ¿el monto es infinito?</h2>
-      <span class="prov-tag">título provisorio</span>
+      <h2>Entonces, ¿el monto es infinito?</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
@@ -2193,12 +2174,6 @@ html, body, input, select, button, mjx-container{
           </div>
           <p class="marco">El límite se obtiene con el <b>factor de capitalización continuo</b>.</p>
         </div>
-        <div class="cierre-titulo">
-          <p>¿Qué título le pondrías a esta lectura? Después, compará con la propuesta del equipo docente.</p>
-          <textarea placeholder="Tu título (opcional)"></textarea>
-          <button type="button" data-revelar>Ver la propuesta</button>
-          <div class="propuesta">Con el plazo de la operación fijo e igual al de la tasa nominal, el monto tiene un límite aunque la cantidad de capitalizaciones crezca sin límite<small>Propuesta del equipo docente</small></div>
-        </div>
       </div>
     </div>
   </div>
@@ -2224,7 +2199,7 @@ html, body, input, select, button, mjx-container{
         <p>Así queda la función monto del caso continuo:</p>
         <div class="notation-compare">
           <div class="notation-col">
-            <span class="notation-tag">Uso y costumbre de expertos</span>
+            <span class="notation-tag">Usos y costumbres de expertos</span>
             \[ C_n = C_0\cdot e^{j_{(\infty)}\cdot n} \]
           </div>
           <div class="notation-col">
@@ -2285,30 +2260,6 @@ html, body, input, select, button, mjx-container{
   let savedTheme = 'default';
   try{ savedTheme = localStorage.getItem('ris_theme') || 'default'; }catch(e){}
   applyTheme(savedTheme);
-</script>
-<script>
-  // Títulos provisorios: se alterna entre el título provisorio y la propuesta del equipo docente
-  (function(){
-    function estado(block, revelado){
-      const h2 = block.querySelector('.section-toggle h2');
-      h2.textContent = revelado ? h2.dataset.final : h2.dataset.prov;
-      block.classList.toggle('revelado', revelado);
-      const btn = block.querySelector('[data-revelar]');
-      if(btn) btn.textContent = revelado ? 'Ocultar la propuesta' : 'Ver la propuesta';
-    }
-    document.querySelectorAll('[data-diferido]').forEach(block => {
-      const key = 'ricbis_titulo_' + block.dataset.diferido;
-      let visto = false;
-      try{ visto = localStorage.getItem(key) === '1'; }catch(e){}
-      estado(block, visto);
-      const btn = block.querySelector('[data-revelar]');
-      if(btn) btn.addEventListener('click', () => {
-        const nuevo = !block.classList.contains('revelado');
-        estado(block, nuevo);
-        try{ localStorage.setItem(key, nuevo ? '1' : '0'); }catch(e){}
-      });
-    });
-  })();
 </script>
 <div id="cuaderno-visor" role="dialog" aria-modal="true" aria-label="Página del cuaderno de Clara ampliada"><button id="cuaderno-cerrar" type="button" aria-label="Cerrar">✕</button><div id="cuaderno-visor-texto" hidden></div></div>
 <script>
