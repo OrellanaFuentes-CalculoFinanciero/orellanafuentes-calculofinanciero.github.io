@@ -1739,6 +1739,8 @@ html, body, input, select, button, mjx-container{
   .verdict-title{font-weight:700; margin-bottom:4px;}
   .verdict .scen-table{margin:10px 0 0; font-size:.85rem;}
   .verdict .scen-table tr.scen-hit td{background:var(--gold-soft); font-weight:700;}
+  /* El signo del botón: + si el bloque está cerrado, × si está abierto */
+  .tutor-block:not(.open) > .tutor-toggle .chev{ transform:none !important; }
 </style>
 <script>
 (function(){
@@ -2712,7 +2714,7 @@ html, body, input, select, button, mjx-container{
               <div class="dev-math">\[ d \;=\; \dfrac{2 \cdot 20}{1} \;\cdot\; \dfrac{\tach{bimestres} \cdot \text{\$ de descuento por cada \$100 de capital actual}}{\tach{bimestre}} \]</div>
             </div>
             <div class="dev-step">
-              <div class="dev-label">Paso 4 · Resultado<small>el descuento que corresponde a 2 bimestres, es decir, a 1 cuatrimestre</small></div>
+              <div class="dev-label">Paso 4 · Resultado<small>el descuento que corresponde a 2 bimestres, que equivalen a 1 cuatrimestre</small></div>
               <div class="dev-math">\[ d \;=\; \$40\ \text{de descuento por cada}\ \$100\ \text{de capital actual, por cuatrimestre} \]</div>
             </div>
           </div>

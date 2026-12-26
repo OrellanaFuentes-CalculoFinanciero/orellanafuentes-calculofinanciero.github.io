@@ -1738,6 +1738,8 @@ html, body, input, select, button, mjx-container{
   .verdict-title{font-weight:700; margin-bottom:4px;}
   .verdict .scen-table{margin:10px 0 0; font-size:.85rem;}
   .verdict .scen-table tr.scen-hit td{background:var(--gold-soft); font-weight:700;}
+  /* El signo del botón: + si el bloque está cerrado, × si está abierto */
+  .tutor-block:not(.open) > .tutor-toggle .chev{ transform:none !important; }
 </style>
 <script>
 (function(){
@@ -1762,7 +1764,7 @@ html, body, input, select, button, mjx-container{
   <div class="wrap">
     <p class="eyebrow">Cálculo Financiero &middot; Sistemas de Actualización</p>
     <h1 class="title">Régimen de <em>Descuento Simple Bancario</em></h1>
-    <p class="subtitle">Cómo, a partir del valor nominal de un documento a su vencimiento, se determina otro capital, único, en el pasado, según la ley pactada en el contrato: en esta unidad, la ley de actualización financiera de un régimen de descuento simple bancario. <b>Todos los capitales que surgen de esa ley, con las mismas condiciones, son equivalentes entre sí.</b> Cada régimen, con sus propias cláusulas, genera sus propias familias de capitales equivalentes.</p>
+    <p class="subtitle">Cómo, a partir del valor nominal de un documento a su vencimiento, se determina otro capital, único, en el pasado, según la ley pactada en el contrato: en esta unidad, la ley de actualización financiera de un régimen de descuento simple bancario. <b>Todos los capitales que surgen de esta ley, con las mismas condiciones, son equivalentes entre sí.</b> Cada régimen, con sus propias cláusulas, genera sus propias familias de capitales equivalentes.</p>
 
     <div class="apertura">
       <p>Con el objetivo de agilizar la lectura, en gran parte de este material usaremos las siguientes abreviaturas: RDSB para el régimen de descuento simple bancario y RIS para el régimen de interés simple.</p>
@@ -2695,7 +2697,7 @@ html, body, input, select, button, mjx-container{
               <div class="dev-math">\[ d \;=\; \dfrac{2 \cdot 20}{1} \;\cdot\; \dfrac{\tach{bimestres} \cdot \text{\$ de descuento por cada \$100 de valor nominal}}{\tach{bimestre}} \]</div>
             </div>
             <div class="dev-step">
-              <div class="dev-label">Paso 4 · Resultado<small>el descuento que corresponde a 2 bimestres, es decir, a 1 cuatrimestre</small></div>
+              <div class="dev-label">Paso 4 · Resultado<small>el descuento que corresponde a 2 bimestres, que equivalen a 1 cuatrimestre</small></div>
               <div class="dev-math">\[ d \;=\; \$40\ \text{de descuento por cada}\ \$100\ \text{de valor nominal, por cuatrimestre} \]</div>
             </div>
           </div>

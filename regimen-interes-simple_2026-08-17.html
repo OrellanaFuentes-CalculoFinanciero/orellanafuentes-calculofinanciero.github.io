@@ -1846,6 +1846,14 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
   #mdc-fs-2.abierta .ledger-body > :nth-child(1), #mdc-fs-2.abierta .ledger-body > :nth-child(2){margin-bottom:12px !important;}
 }
 @media (max-width:480px){.chart.tall .fbox{font-size:9px;padding:3px 4px;line-height:1.2}.chart.tall .fbox .big,.chart.tall .fbox b{font-size:10px}}
+  /* Calculadoras: ocultas por defecto, con botón para mostrarlas u ocultarlas */
+  .calc-block{ margin:18px 0; }
+  .calc-block .tutor-detail{ display:none; max-height:none; overflow:visible; }
+  .calc-block.open .tutor-detail{ display:block; max-height:none; }
+  .calc-detail-inner{ margin-top:14px; }
+  .calc-block .app-embed{ margin-top:0 !important; }
+  /* El signo del botón: + si el bloque está cerrado, × si está abierto */
+  .tutor-block:not(.open) > .tutor-toggle .chev{ transform:none !important; }
 </style>
 </head>
 <body>
@@ -2512,7 +2520,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
           \[ \begin{gathered} C_{n_{\text{en meses}}} = C_0 \cdot (1 + i_{\text{mensual}} \cdot n_{\text{en meses}}) \\[10pt]
           C_{2_{\text{en meses}}} = \$100.000 \cdot (1 + 0{,}02 \cdot 2) = \$104.000 \end{gathered} \]
         </div>
-        <p><b>Ejercicio B: tasa de interés del 10% anual.</b> La tasa es anual, así que el plazo tiene que estar expresado en años: 2 meses son \( \tfrac{2}{12} \) de año.</p>
+        <p><b>Ejercicio B: tasa de interés del 10% anual.</b> La tasa es anual, así que el plazo tiene que estar expresado en años: 2 meses equivalen a \( \tfrac{2}{12} \) de año.</p>
         <div class="formula-box">
           \[ \begin{gathered} C_{n_{\text{en años}}} = C_0 \cdot (1 + i_{\text{anual}} \cdot n_{\text{en años}}) \\[10pt]
           C_{2/12_{\text{ en años}}} = \$100.000 \cdot \left(1 + 0{,}10 \cdot \tfrac{2}{12}\right) = \$101.666{,}67 \end{gathered} \]
@@ -3174,7 +3182,7 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
               <div class="dev-math">\[ i \;=\; \dfrac{2 \cdot 20}{1} \;\cdot\; \dfrac{\tach{bimestres} \cdot \text{\$ de interés por cada \$100 de capital}}{\tach{bimestre}} \]</div>
             </div>
             <div class="dev-step">
-              <div class="dev-label">Paso 4 · Resultado<small>el interés que corresponde a 2 bimestres, es decir, a 1 cuatrimestre</small></div>
+              <div class="dev-label">Paso 4 · Resultado<small>el interés que corresponde a 2 bimestres, que equivalen a 1 cuatrimestre</small></div>
               <div class="dev-math">\[ i \;=\; \$40\ \text{de interés por cada}\ \$100\ \text{de capital, por cuatrimestre} \]</div>
             </div>
           </div>
@@ -3215,6 +3223,9 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
 
         <p class="soft">Antes de usar la calculadora de abajo, te conviene anticipar el resultado esperado con esta regla de tres y, después, verificarlo con la herramienta.</p>
         <p class="soft"><b>Sobre los plazos en días.</b> Los plazos de mes a año se relacionan como ciclos, sin imprecisión: un bimestre equivale a 2 meses y un cuatrimestre, a 2 bimestres. Si una tasa o un plazo vienen en días, elegí "Otro (en días)" y cargá la cantidad de días en ese mismo campo, según el contrato. El año tiene 365 días por defecto; podés cambiarlo bajo tu responsabilidad. Buen uso: pasar una tasa de 17 días a una anual, con el año de 365 o 366 días según el contrato. Mal uso: pasar una tasa mensual a anual a través de los días, porque se pierde la relación exacta entre el mes y el año. Cuando no se puede evitar la imprecisión, estos campos te permiten reducirla al mínimo. Decidir cuántos días corresponden según el contrato también es parte del oficio.</p>
+        <div class="tutor-block calc-block" data-section>
+          <button class="tutor-toggle" data-toggle type="button">Calculadora de tasas equivalentes: versión interés simple (mostrar u ocultar) <span class="chev">+</span></button>
+          <div class="tutor-detail"><div class="calc-detail-inner">
         <div class="app-embed">
           <div class="app-embed-head">
             <b>Calculadora de tasas equivalentes: versión interés simple</b>
@@ -3479,6 +3490,8 @@ table.data.comparativo.ocho th:not(:first-child), table.data.comparativo.ocho td
 
 
           </div>
+        </div>
+          </div></div>
         </div>
         <div style="display:none" aria-hidden="true">
         <div class="app-embed" style="margin-top:18px;">
