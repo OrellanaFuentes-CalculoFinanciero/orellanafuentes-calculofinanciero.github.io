@@ -100,8 +100,18 @@
     width:100%;
     border-collapse:collapse;
   }
+  .ledger, .ledger tbody{display:grid;}
+  .ledger tbody{grid-auto-rows:1fr;}
   .ledger tr{
+    display:grid;
+    grid-template-columns:84px minmax(0,1fr) auto;
+    align-items:center;
     border-bottom:1px solid var(--paper-line);
+  }
+  .ledger td:nth-child(2){padding-right:14px;}
+  @media (max-width:560px){
+    .ledger tr{grid-template-columns:62px minmax(0,1fr) auto;}
+    .ledger .idx{width:auto; padding-right:8px;}
   }
   .ledger tr:last-child{border-bottom:none;}
   .ledger td{
