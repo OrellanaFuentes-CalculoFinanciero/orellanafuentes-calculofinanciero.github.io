@@ -1758,6 +1758,21 @@ html, body, input, select, button, mjx-container{
   /* El signo del botón: + si el bloque está cerrado, × si está abierto */
   .tutor-block:not(.open) > .tutor-toggle .chev{ transform:none !important; }
 .llegada.conclusion p{font-size:1.08rem; max-width:860px; margin:8px auto 0;}
+.mg{border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper); padding:18px 22px;}
+.mg h4{font-family:var(--serif); font-size:1.18rem; font-weight:600; margin:28px 0 10px; color:var(--ink);}
+.mg-f{overflow-x:auto; overflow-y:hidden; margin:0 0 14px;}
+.mg-f mjx-container[jax="CHTML"][display="true"]{margin:.35em 0 !important;}
+.mg fieldset{border:0; padding:0; margin:0; min-width:0;}
+.mg legend{padding:0; margin:0 0 12px; color:var(--ink);}
+.mg-op{display:flex; align-items:center; gap:10px; width:max-content; min-width:150px; padding:8px 14px; margin:0 0 8px; background:var(--paper); border:1px solid var(--line-strong); border-radius:var(--radius); cursor:pointer; color:var(--ink);}
+.mg-op input{margin:0; width:17px; height:17px; accent-color:var(--teal);}
+.mg-bot{display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 4px;}
+.mg-bot button{font:inherit; font-weight:600; padding:9px 16px; border-radius:var(--radius); border:1px solid var(--teal); background:var(--paper); color:var(--teal); cursor:pointer;}
+.mg-bot #mg_comprobar{background:var(--teal); color:var(--paper);}
+.mg-bot #mg_comprobar:disabled{opacity:.45; cursor:not-allowed;}
+.mg-dev{margin:14px 0 0; padding:12px 16px; border-left:4px solid var(--gold); background:var(--pastel-gold); color:var(--ink);}
+.mg-dev.bien{border-left-color:#2E8B57; background:var(--pastel-green);}
+.mg [hidden]{display:none !important;}
 .rb{border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper-alt); padding:18px 20px;}
 .rb-dos{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px;}
 .rb fieldset{border:1px solid var(--line); border-radius:var(--radius); background:var(--paper); padding:12px 16px 16px; margin:0; min-width:0;}
@@ -2000,6 +2015,90 @@ html, body, input, select, button, mjx-container{
 <div id="rb_res" aria-live="polite"></div>
 </div></div></div>
 </div>
+<h3>Para profundizar</h3>
+<div class="tutor-block calc-block" data-section>
+<button class="tutor-toggle" data-toggle type="button">La tasa de rentabilidad promedio y el «es como si» (mostrar u ocultar) <span class="chev">+</span></button>
+<div class="tutor-detail"><div class="calc-detail-inner"><div class="mg" id="mg">
+<div class="para-pensar"><span class="k">Para pensar</span>
+<fieldset><legend>Una operación de 3 meses propone entregar $1.000 y ofrece una tasa de rentabilidad mensual del 10% para el primer mes, del 12% para el segundo y del 17% para el tercero. ¿Cuál es la tasa de rentabilidad mensual promedio para esos 3 meses, expresada con dos decimales?</legend>
+<label class="mg-op"><input type="radio" name="mg_r" value="geo"> 12,96%</label>
+<label class="mg-op"><input type="radio" name="mg_r" value="ari"> 13,00%</label>
+</fieldset>
+<div class="mg-bot"><button type="button" id="mg_comprobar" disabled>Comprobar mi respuesta</button><button type="button" id="mg_ver" aria-expanded="false" aria-controls="mg_desarrollo">Ver el desarrollo</button></div>
+<div aria-live="polite">
+<div class="mg-dev bien" id="mg_geo" hidden><b>¡Felicitaciones!</b> Se nota que manejás muy bien la media geométrica. Esa tasa, aplicada en cada uno de los 3 meses, lleva de $1.000 a $1.441,44, el mismo importe que se obtiene con la tasa de cada mes.</div>
+<div class="mg-dev" id="mg_ari" hidden><b>No es la opción correcta, pero es una respuesta muy habitual.</b> Cuando leemos la palabra «promedio», lo primero que se nos viene a la mente es la media aritmética: sumar las tres tasas y dividir por tres. En este caso, el promedio que corresponde es otro: la media geométrica de los factores que contienen a las tasas. Podés comprobarlo: con 13% en cada mes se obtienen $1.442,90, y con la tasa de cada mes, $1.441,44. Abajo tenés el desarrollo paso a paso. También podés volver a intentarlo.</div>
+</div>
+</div>
+<div id="mg_desarrollo" hidden>
+<h4>¿Por qué la tasa promedio es 12,96% y no 13,00%?</h4>
+<p>Un promedio es un valor único que representa a los valores de una variable tomados en conjunto. No equivale a cada uno por separado, sino a todos ellos: si la variable hubiera tomado siempre ese valor, el conjunto habría llevado al mismo resultado.</p>
+<p>La tasa de rentabilidad mensual promedio tiene que cumplir esa condición: aplicada en cada uno de los 3 meses, debe llevar al mismo importe final que las tres tasas, $1.441,44. El 13,00%, que es la media aritmética, no lo logra: lleva a $1.442,90.</p>
+<p><b>¿Qué hay que promediar?</b> Para llegar al importe final no se suman las tasas: se multiplican los factores de capitalización que las contienen.</p>
+<div class="mg-f">\[ 1.000 \cdot (1+0{,}10) \cdot (1+0{,}12) \cdot (1+0{,}17) = 1.441{,}44 \]</div>
+<p>Por eso la tasa promedio no se obtiene directamente. Primero se promedian los factores y después, del factor promedio, se despeja la tasa. Si R<sub>t</sub> es la tasa de rentabilidad del mes t, la variable que vamos a promediar es:</p>
+<div class="mg-f">\[ X_t = 1 + R_t \]</div>
+<p><b>La media geométrica.</b> Cuando los valores de una variable X se multiplican, el promedio que corresponde es la media geométrica. En los textos de estadística suele presentarse como la raíz enésima de un productorio de n factores:</p>
+<div class="mg-f">\[ G = \sqrt[n]{\prod_{t=1}^{n} X_t} = \sqrt[n]{X_1 \cdot X_2 \cdot \ldots \cdot X_n} \]</div>
+<p>Como una raíz enésima es una potencia de exponente 1/n, también puede escribirse en su variante potencia, la más habitual en cálculo financiero:</p>
+<div class="mg-f">\[ G = \left(\prod_{t=1}^{n} X_t\right)^{\frac{1}{n}} = \left(X_1 \cdot X_2 \cdot \ldots \cdot X_n\right)^{\frac{1}{n}} \]</div>
+<div class="callout">
+<p><b>Nota · Esta fórmula es un caso particular.</b> En ella todos los factores tienen el mismo peso, porque el exponente de cada uno es 1. En el caso general, cada factor tiene como exponente su propio peso, y el índice de la raíz es la suma de los pesos. Por ejemplo, si una tasa de rentabilidad mensual del 10% rige durante 2 meses y otra del 12% durante los 4 siguientes, los pesos son 2 y 4, y entonces:</p>
+<div class="mg-f">\[ G = \sqrt[6]{1{,}10^{2} \cdot 1{,}12^{4}} \approx 1{,}1133 \]</div>
+<p>La expresión general tiene esa misma estructura. Si hay m factores distintos, X<sub>1</sub>, X<sub>2</sub>, …, X<sub>m</sub>, y sus pesos son p<sub>1</sub>, p<sub>2</sub>, …, p<sub>m</sub>:</p>
+<div class="mg-f">\[ G = \sqrt[n]{X_1^{p_1} \cdot X_2^{p_2} \cdot \ldots \cdot X_m^{p_m}} = \left(X_1^{p_1} \cdot X_2^{p_2} \cdot \ldots \cdot X_m^{p_m}\right)^{\frac{1}{n}} \]</div>
+<div class="mg-f">\[ \text{con } n = p_1 + p_2 + \ldots + p_m \]</div>
+<p>En el ejemplo, m = 2, porque hay dos factores distintos: X<sub>1</sub> = 1,10, con p<sub>1</sub> = 2, y X<sub>2</sub> = 1,12, con p<sub>2</sub> = 4. La suma de los pesos es n = 6.</p>
+<p style="margin-bottom:0">Cuando todos los pesos son iguales a 1, n coincide con la cantidad de factores y se obtiene la fórmula habitual. Por comodidad, seguimos con ella.</p>
+</div>
+<p><b>La respuesta.</b> En nuestra operación hay tres factores, uno por mes, y n = 3:</p>
+<div class="mg-f">\[ G = \sqrt[3]{1{,}10 \cdot 1{,}12 \cdot 1{,}17} = \left(1{,}10 \cdot 1{,}12 \cdot 1{,}17\right)^{\frac{1}{3}} \approx 1{,}1296 \]</div>
+<p>G es el factor promedio y contiene a la tasa promedio: G = 1 + R<sub>mensual promedio</sub>. Entonces:</p>
+<div class="llegada">\[ R_{\text{mensual promedio}} = G - 1 \approx 12{,}96\% \]</div>
+<h4>Pongamos a prueba el método</h4>
+<p><b>Una operación con tasas de rentabilidad mensuales del 10%, 0% y 21%.</b> Se entregan $1.000 por 3 meses. La tasa de rentabilidad mensual es del 10% en el primer mes, del 0% en el segundo y del 21% en el tercero. En el segundo mes el capital no crece, y por eso su factor es 1.</p>
+<p>¿Cuánto se recibe al final?</p>
+<div class="mg-f">\[ C_3 = 1.000 \cdot 1{,}10 \cdot 1{,}00 \cdot 1{,}21 = 1.331 \]</div>
+<p>¿Cuál es la tasa de rentabilidad trimestral?</p>
+<div class="mg-f">\[ R_{\text{trimestral}} = \dfrac{C_3}{C_0} - 1 = \dfrac{1.331}{1.000} - 1 = 0{,}331 = 33{,}10\% \]</div>
+<p>¿Y la tasa de rentabilidad mensual promedio?</p>
+<div class="mg-f">\[ G = \sqrt[3]{1{,}10 \cdot 1{,}00 \cdot 1{,}21} = \sqrt[3]{1{,}331} = \sqrt[3]{1+0{,}331} = \left(1+0{,}331\right)^{\frac{1}{3}} = 1{,}10 \]</div>
+<div class="mg-f">\[ R_{\text{mensual promedio}} = G - 1 = 0{,}10 = 10\% \]</div>
+<p><b>Mirá lo que quedó entre paréntesis.</b> 1 + 0,331 es 1 más la tasa de rentabilidad trimestral, y G es 1 más la tasa de rentabilidad mensual promedio. Entonces:</p>
+<div class="mg-f">\[ 1 + R_{\text{mensual promedio}} = \left(1 + R_{\text{trimestral}}\right)^{\frac{1}{3}} \]</div>
+<p>¿La reconocés? Es la misma estructura con la que, en el régimen de interés compuesto, se relacionan una tasa de interés efectiva trimestral y su equivalente mensual:</p>
+<div class="mg-f">\[ 1 + i_{\text{mensual}} = \left(1 + i_{\text{trimestral}}\right)^{\frac{1}{3}} \]</div>
+<p><b>Ahora partamos de ese 1,10.</b> Si lo elevamos al cubo y calculamos la raíz cúbica del resultado, volvemos a obtener 1,10:</p>
+<div class="mg-f">\[ 1{,}10 = \left(1{,}10^{3}\right)^{\frac{1}{3}} = \left(1{,}10 \cdot 1{,}10 \cdot 1{,}10\right)^{\frac{1}{3}} \]</div>
+<p>Y si resolvemos el producto que quedó entre paréntesis:</p>
+<div class="mg-f">\[ 1{,}10 = \left(1{,}10 \cdot 1{,}10 \cdot 1{,}10\right)^{\frac{1}{3}} = \left(1{,}331\right)^{\frac{1}{3}} = \left(1+0{,}331\right)^{\frac{1}{3}} \]</div>
+<p>Llegamos a la misma expresión que con los factores 1,10, 1,00 y 1,21. Los dos productos son iguales a 1 + 0,331, es decir, a 1 + R<sub>trimestral</sub>:</p>
+<ul>
+<li>1,10 · 1,00 · 1,21 = 1 + 0,331. Es lo que ocurrió: tasas de rentabilidad mensuales del 10%, 0% y 21%.</li>
+<li>1,10 · 1,10 · 1,10 = 1 + 0,331. Es el relato del <b>«es como si»</b>: una única tasa de rentabilidad mensual del 10% en los tres meses.</li>
+</ul>
+<p>Esa tasa de rentabilidad mensual uniforme del 10% para los 3 meses tiene dos nombres, según la disciplina desde la que se la mire:</p>
+<ul>
+<li>En la jerga de la estadística, es la tasa de rentabilidad mensual <b>promedio</b>, porque surge de la media geométrica de los factores.</li>
+<li>En la jerga del cálculo financiero, es la tasa de rentabilidad mensual <b>equivalente</b>, porque lleva al mismo resultado que la tasa de rentabilidad trimestral del 33,10%.</li>
+</ul>
+<h4>¿Para qué sirve? La relevancia operativa del «es como si»</h4>
+<p>Imaginá una operación de 60 meses en la que la tasa de rentabilidad mensual puede cambiar todos los meses. ¿Qué es más fácil de recordar para calcular el monto al final: hasta 60 tasas de rentabilidad mensuales distintas, o una única tasa de rentabilidad mensual promedio para los 60 meses?</p>
+<p>La creatividad humana encontró una salida: una vez calculado el promedio, un solo número reemplaza a todas las tasas y lleva al mismo monto. Esa creatividad quedó plasmada en las dos disciplinas: en la estadística, con la media geométrica; en el cálculo financiero, con las tasas equivalentes.</p>
+<div class="mg-f">\[ C_n = C_0 \cdot \left(1 + R_{\text{mensual promedio}}\right)^{n} \]</div>
+<p>Es como si durante los 60 meses hubiera regido siempre esa misma tasa. Este recurso no se limita a los promedios: también está en los ejercicios que resolvés habitualmente.</p>
+<h4>Dónde vas a encontrar el «es como si»: las guías de ejercicios</h4>
+<p>Un contrato se pacta en el régimen de descuento compuesto, con una tasa de descuento efectiva mensual del 3%, sobre un documento de $1.000 que vence dentro de 12 meses. Hoy se reciben:</p>
+<div class="mg-f">\[ 1.000 \cdot (1-0{,}03)^{12} \approx 693{,}84 \]</div>
+<p>Un requerimiento posterior pregunta cuál <b>habría sido</b> la tasa de interés efectiva anual. ¿De dónde sale, si el contrato es de descuento?</p>
+<p>En lo formal, el contrato no tiene una tasa de interés. En lo operativo, te piden la que habría llevado de $693,84 a $1.000 en el mismo plazo:</p>
+<div class="mg-f">\[ i_{\text{anual}} = \dfrac{1.000}{693{,}84} - 1 = 44{,}12\ldots\% \]</div>
+<p>Es como si la operación se hubiera pactado en el régimen de interés compuesto con esa tasa. El contrato no cambió; cambió la forma de expresar la misma operación.</p>
+<div class="callout"><b>Antes de resolver un requerimiento, preguntate:</b> ¿me piden algo que está pactado en el contrato, o una tasa que nadie pactó y que lleva al mismo resultado? En el primer caso trabajás en lo formal; en el segundo, en lo operativo.</div>
+<p style="margin-bottom:0"><b>Qué se observa:</b> aunque haya tasas de rentabilidad diferentes para diferentes tramos, la media geométrica resume los factores de capitalización en uno solo, y a partir de él se determina la tasa de rentabilidad promedio para el plazo de referencia elegido. Es la misma que en cálculo financiero llamamos tasa de rentabilidad equivalente. Ya la usabas sin nombrarla: la equivalencia entre tasas efectivas del régimen de interés compuesto es la media geométrica con otro ropaje.</p>
+</div>
+</div></div></div>
+</div>
       </div>
     </div>
   </div>
@@ -2133,6 +2232,17 @@ html, body, input, select, button, mjx-container{
       ['A','B'].map(function(k){return '<tr><td style="text-align:left">'+k+'</td><td>'+pct(R[k].op)+' para '+R[k].pl+'</td><td><b>'+pct(R[k].eq)+'</b></td></tr>'}).join('')+'</tbody></table></div>'+
       '<p class="rb-concl">'+(ig?'Las dos alternativas le ofrecen al inversor la misma tasa de rentabilidad: son equivalentes.':'La <b>alternativa '+g+'</b> ofrece la mayor tasa de rentabilidad para el mismo plazo de referencia.')+'</p>'}
   $('rb').addEventListener('input',calc); $('rb').addEventListener('change',calc); calc();
+})();
+</script>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}; if(!$('mg'))return;
+  var ops=[].slice.call(document.querySelectorAll('input[name="mg_r"]')),des=$('mg_desarrollo'),ver=$('mg_ver'),com=$('mg_comprobar');
+  function dev(v){$('mg_geo').hidden=v!=='geo';$('mg_ari').hidden=v!=='ari'}
+  function mostrar(s){des.hidden=!s;ver.textContent=s?'Ocultar el desarrollo':'Ver el desarrollo';ver.setAttribute('aria-expanded',s?'true':'false')}
+  ops.forEach(function(o){o.checked=false;o.addEventListener('change',function(){com.disabled=false;dev('')})});
+  com.addEventListener('click',function(){var e=ops.filter(function(o){return o.checked})[0];if(!e)return;dev(e.value);mostrar(true)});
+  ver.addEventListener('click',function(){mostrar(des.hidden)});
 })();
 </script>
 </body>
