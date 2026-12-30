@@ -27,1287 +27,201 @@ window.MathJax = {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#1B2430;
-    --ink-soft:#5B6570;
-    --paper:#FFFFFF;
-    --paper-alt:#F3F6F5;
-    --paper-deep:#ECF0EE;
-    --gold:#B8862B;
-    --gold-soft:#E8D9B8;
-    --teal:#1F6F6B;
-    --teal-soft:#DCEBEA;
-    --line:#DDE3E0;
-    --line-strong:#B9C2BE;
-    --pastel-gold:#FBF1DC;
-    --pastel-teal:#E3F2F0;
-    --pastel-blue:#E7EEF7;
-    --pastel-rust:#EBA99B;
-    --rust:#A8462F;
-    --radius:4px;
-    --serif:'Fraunces', Georgia, serif;
-    --sans:'Source Sans 3', -apple-system, sans-serif;
-    --mono:'Source Sans 3', -apple-system, sans-serif;
-  }
-  /* ---------- temas alternativos para distintos entornos de luminosidad ---------- */
-  html[data-theme="oscuro"]{
-    --ink:#EDEFF3; --ink-soft:#9FB0C3; --paper:#12202F; --paper-alt:#1B2B3D; --paper-deep:#0E1826;
-    --gold:#D9B24C; --gold-soft:#4A3F22; --teal:#5FC4B8; --teal-soft:#173A38;
-    --line:#28394C; --line-strong:#3C5066;
-    --pastel-gold:#3A3221; --pastel-teal:#16302D; --pastel-blue:#1A2A3E; --pastel-rust:#4A2A20;
-  }
-  html[data-theme="contraste"]{
-    --ink:#000000; --ink-soft:#2E2E2E; --paper:#FFFFFF; --paper-alt:#EFEFEF; --paper-deep:#E2E2E2;
-    --gold:#7A5900; --gold-soft:#FFE6A0; --teal:#00594E; --teal-soft:#CBEAE4;
-    --line:#A6A6A6; --line-strong:#707070;
-    --pastel-gold:#FFEFC2; --pastel-teal:#CFEEE8; --pastel-blue:#D6E4F5; --pastel-rust:#F0A594;
-  }
-  html[data-theme="sepia"]{
-    --ink:#3B2F22; --ink-soft:#70604A; --paper:#F6EFDD; --paper-alt:#EFE4C9; --paper-deep:#E6D8B7;
-    --gold:#9C6B26; --gold-soft:#E6CC93; --teal:#5C7B67; --teal-soft:#DCE5D3;
-    --line:#DDCEA5; --line-strong:#C6B285;
-    --pastel-gold:#F1E1B5; --pastel-teal:#DEE8D6; --pastel-blue:#E1E6EA; --pastel-rust:#DE9F8C;
-  }
+  :root{--ink:#1B2430; --ink-soft:#5B6570; --paper:#FFFFFF; --paper-alt:#F3F6F5; --paper-deep:#ECF0EE; --gold:#B8862B; --gold-soft:#E8D9B8; --teal:#1F6F6B; --teal-soft:#DCEBEA; --line:#DDE3E0; --line-strong:#B9C2BE; --pastel-gold:#FBF1DC; --pastel-teal:#E3F2F0; --pastel-blue:#E7EEF7; --pastel-red:#F8E1DF; --pastel-green:#D9F0DF; --chart-grid:#E4E9E7; --chart-curve:#C7CFCC; --radius:4px; --serif:'Fraunces', Georgia, serif; --sans:'Source Sans 3', -apple-system, sans-serif; --mono:'Source Sans 3', -apple-system, sans-serif;}
+  html[data-theme="oscuro"]{--ink:#EDEFF3; --ink-soft:#9FB0C3; --paper:#12202F; --paper-alt:#1B2B3D; --paper-deep:#0E1826; --gold:#D9B24C; --gold-soft:#4A3F22; --teal:#5FC4B8; --teal-soft:#173A38; --line:#28394C; --line-strong:#3C5066; --pastel-gold:#3A3221; --pastel-teal:#16302D; --pastel-blue:#1A2A3E; --pastel-red:#3D2423; --pastel-green:#1B3626; --chart-grid:var(--line); --chart-curve:var(--ink-soft);}
+  html[data-theme="contraste"]{--ink:#000000; --ink-soft:#2E2E2E; --paper:#FFFFFF; --paper-alt:#EFEFEF; --paper-deep:#E2E2E2; --gold:#7A5900; --gold-soft:#FFE6A0; --teal:#00594E; --teal-soft:#CBEAE4; --line:#A6A6A6; --line-strong:#707070; --pastel-gold:#FFEFC2; --pastel-teal:#CFEEE8; --pastel-blue:#D6E4F5; --pastel-red:#F9D5D2; --pastel-green:#C6EBD0; --chart-grid:var(--line); --chart-curve:var(--line-strong);}
+  html[data-theme="sepia"]{--ink:#3B2F22; --ink-soft:#70604A; --paper:#F6EFDD; --paper-alt:#EFE4C9; --paper-deep:#E6D8B7; --gold:#9C6B26; --gold-soft:#E6CC93; --teal:#5C7B67; --teal-soft:#DCE5D3; --line:#DDCEA5; --line-strong:#C6B285; --pastel-gold:#F1E1B5; --pastel-teal:#DEE8D6; --pastel-blue:#E1E6EA; --pastel-red:#EBCFC2; --pastel-green:#CFE5C2; --chart-grid:var(--line); --chart-curve:var(--line-strong);}
   *{box-sizing:border-box; font-feature-settings:"zero" 0; font-variant-numeric:normal;}
   html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:var(--sans);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--sans); line-height:1.6; -webkit-font-smoothing:antialiased;}
   .wrap{max-width:880px;margin:0 auto;padding:0 28px;}
-
-  /* ---------- selector de apariencia ---------- */
-  .theme-switcher{
-    position:fixed; top:16px; right:16px; z-index:150; display:flex; align-items:center; gap:9px;
-    background:var(--paper); border:1px solid var(--line-strong); border-radius:20px; padding:7px 12px 7px 14px;
-    box-shadow:0 6px 20px rgba(0,0,0,0.15);
-  }
-  .theme-switcher-label{
-    font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);
-  }
-  .theme-swatch{
-    width:20px; height:20px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0;
-    background:linear-gradient(135deg, var(--swatch-bg) 50%, var(--swatch-accent) 50%);
-    transition:border-color .15s, transform .15s;
-  }
+  .theme-switcher{position:fixed; top:16px; right:16px; z-index:150; display:flex; align-items:center; gap:9px; background:var(--paper); border:1px solid var(--line-strong); border-radius:20px; padding:7px 12px 7px 14px; box-shadow:0 6px 20px rgba(0,0,0,0.15);}
+  .theme-switcher-label{font-family:var(--mono); font-size:9.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft);}
+  .theme-swatch{width:20px; height:20px; border-radius:50%; border:2px solid transparent; cursor:pointer; padding:0; background:linear-gradient(135deg, var(--swatch-bg) 50%, var(--swatch-accent) 50%); transition:border-color .15s, transform .15s;}
   .theme-swatch:hover{transform:scale(1.12);}
   .theme-swatch.active{border-color:var(--ink);}
   @media (max-width:640px){
     .theme-switcher{top:10px; right:10px; padding:6px 8px;}
     .theme-switcher-label{display:none;}
   }
-
-  /* ===== HERO ===== */
-  header.hero{
-    border-bottom:1px solid var(--line);
-    padding:64px 0 48px;
-    background:var(--paper);
-  }
-  .eyebrow{
-    font-family:var(--mono);
-    font-size:12.5px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--gold);
-    margin:0 0 18px;
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
+  header.hero{border-bottom:1px solid var(--line); padding:64px 0 48px; background:var(--paper);}
+  .eyebrow{font-family:var(--mono); font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); margin:0 0 18px; display:flex; align-items:center; gap:10px;}
   .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
-  h1.title{
-    font-family:var(--serif);
-    font-weight:600;
-    font-size:clamp(2.3rem,5vw,3.4rem);
-    line-height:1.05;
-    margin:0 0 14px;
-    letter-spacing:-.01em;
-  }
+  h1.title{font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,5vw,3.4rem); line-height:1.05; margin:0 0 14px; letter-spacing:-.01em;}
   h1.title em{font-style:italic;font-weight:500;color:var(--teal);}
-  .subtitle{
-    font-size:1.08rem;
-    color:var(--ink-soft);
-    max-width:56ch;
-    margin:0 0 8px;
-  }
-  .nodo-tag{
-    display:inline-block;
-    margin-top:18px;
-    font-family:var(--mono);
-    font-size:13px;
-    background:var(--paper);
-    border:1px solid var(--line-strong);
-    padding:5px 12px;
-    border-radius:999px;
-    color:var(--ink-soft);
-  }
-  .nodo-tag b{color:var(--ink);}
-
-  /* ===== LIVE LEDGER (signature element) ===== */
-  .ledger{
-    margin:40px 0 0;
-    border:1px solid var(--line-strong);
-    background:var(--paper);
-    border-radius:var(--radius);
-    overflow:hidden;
-  }
-  .ledger-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    padding:16px 20px;
-    background:var(--ink);
-    color:var(--paper-alt);
-  }
-  .ledger-head h3{
-    font-family:var(--serif);
-    font-weight:500;
-    font-size:1.05rem;
-    margin:0;
-    color:#fff;
-  }
-  .ledger-head span{font-family:var(--mono);font-size:11.5px;color:var(--gold-soft);letter-spacing:.06em;}
-  .ledger-controls{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:0;
-    border-bottom:1px solid var(--line);
-  }
-  .ctrl{
-    padding:16px 20px;
-    border-right:1px solid var(--line);
-  }
-  .ctrl:last-child{border-right:none;}
-  .ctrl label{
-    display:block;
-    font-family:var(--mono);
-    font-size:11.5px;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    color:var(--ink-soft);
-    margin-bottom:8px;
-  }
-  .ctrl .val{font-family:var(--mono);color:var(--teal);font-weight:600;}
-  .ctrl input[type=range]{width:100%;accent-color:var(--gold);}
-  .ledger-intro{
-    padding:16px 20px;
-    background:var(--paper);
-    border-bottom:1px solid var(--line);
-  }
-  .ledger-intro p{
-    margin:0 0 8px;
-    font-size:.92rem;
-    color:var(--ink-soft);
-    max-width:none;
-  }
-  .ledger-intro p:first-child{white-space:nowrap;}
-  @media (max-width:640px){
-    .ledger-intro p:first-child{white-space:normal;}
-  }
-  .ledger-intro p:last-child{margin-bottom:0;}
-  .ledger-intro ul.intro-list{
-    margin:0 0 10px;
-    padding-left:20px;
-    font-size:.92rem;
-    color:var(--ink-soft);
-    max-width:70ch;
-  }
-  .ledger-intro ul.intro-list li{margin-bottom:3px;}
-  .ledger-result{
-    padding:22px 20px 26px;
-    background:var(--paper-alt);
-  }
-  .ledger-sims{
-    padding:22px 20px 26px;
-    background:var(--paper);
-    border-top:1px solid var(--line);
-  }
-  .formula-line{
-    font-family:var(--mono);
-    font-size:14px;
-    color:var(--ink-soft);
-    margin-bottom:10px;
-  }
-  .result-big{
-    font-family:var(--mono);
-    font-size:2.1rem;
-    font-weight:600;
-    color:var(--ink);
-  }
-  .result-big small{
-    font-family:var(--sans);
-    font-size:.95rem;
-    font-weight:500;
-    color:var(--ink-soft);
-    margin-left:8px;
-  }
-  .period-strip{
-    margin-top:18px;
-    display:flex;
-    gap:3px;
-    align-items:flex-end;
-    height:70px;
-  }
-  .period-bar{
-    flex:1;
-    background:var(--teal-soft);
-    border-top:2px solid var(--teal);
-    position:relative;
-    min-width:4px;
-    transition:height .15s ease;
-  }
-
-  /* ===== SECTIONS / ACCORDION ===== */
+  .title-alcance{display:block;margin-top:10px;font-size:.45em;font-weight:500;line-height:1.3;letter-spacing:0;}
+  .subtitle{font-size:1.08rem; color:var(--ink-soft); max-width:56ch; margin:0 0 8px;}
   main{padding:8px 0 100px;}
-  .section-block{
-    border-bottom:1px solid var(--line);
-  }
-  .section-toggle{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:18px;
-    padding:26px 0;
-    background:none;
-    border:none;
-    text-align:left;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  .section-toggle .num{
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--gold);
-    min-width:26px;
-  }
-  .section-toggle h2{
-    font-family:var(--serif);
-    font-weight:600;
-    font-size:1.5rem;
-    margin:0;
-    flex:1;
-    color:var(--ink);
-  }
-  .section-toggle .chev{
-    font-family:var(--mono);
-    color:var(--ink-soft);
-    font-size:18px;
-    transition:transform .25s ease;
-  }
+  .section-block{border-bottom:1px solid var(--line);}
+  .section-toggle{width:100%; display:flex; align-items:center; gap:18px; padding:26px 0; background:none; border:none; text-align:left; cursor:pointer; font-family:inherit;}
+  .section-toggle .num{font-family:var(--mono); font-size:13px; color:var(--gold); min-width:26px;}
+  .section-toggle h2{font-family:var(--serif); font-weight:600; font-size:1.5rem; margin:0; flex:1; color:var(--ink);}
+  .section-toggle .chev{font-family:var(--mono); color:var(--ink-soft); font-size:18px; transition:transform .25s ease;}
   .section-block.open .chev{transform:rotate(45deg);}
-  .section-body{
-    max-height:0;
-    overflow:hidden;
-    transition:max-height .35s ease;
-  }
-  .section-body-inner{
-    padding:0 0 34px 44px;
-    max-width:64ch;
-  }
-  .section-block.open .section-body{max-height:30000px; overflow:visible;}
-
+  .section-body{max-height:0; overflow-x:visible; overflow-y:hidden; transition:max-height .35s ease;}
+  .section-body-inner{padding:0 0 34px 44px; max-width:64ch;}
+  .section-block.open .section-body{max-height:30000px;}
   .section-body-inner p{margin:0 0 16px;color:var(--ink);}
-  .section-body-inner ul{margin:0 0 16px;padding-left:22px;color:var(--ink);}
-  .section-body-inner ul li{margin:0 0 8px;}
   .section-body-inner p.soft{color:var(--ink-soft);}
-  .callout{
-    border-left:3px solid var(--gold);
-    background:var(--pastel-gold);
-    padding:14px 18px;
-    margin:18px 0;
-    font-size:.96rem;
-    border-radius:0 var(--radius) var(--radius) 0;
-  }
+  .callout{border-left:3px solid var(--gold); background:var(--pastel-gold); padding:14px 18px; margin:18px 0; font-size:.96rem; border-radius:0 var(--radius) var(--radius) 0;}
   .callout b{color:var(--ink);}
-  .plain-intro{
-    font-style:italic;
-    color:var(--ink-soft);
-    border-left:3px solid var(--teal);
-    padding:2px 0 2px 16px;
-    margin:0 0 14px;
-    font-size:.97rem;
+  .ejemplos-ley{display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; margin:18px 0;}
+  .ejemplos-ley .ej{border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; background:var(--paper-alt);}
+  .ejemplos-ley .ej b{display:block; font-family:var(--serif); font-size:1.02rem; margin-bottom:4px;}
+  @media (max-width:700px){
+    .ejemplos-ley{grid-template-columns:1fr;}
   }
+  .ejemplos-ley .example-card{display:flex; flex-direction:column;}
+  @supports (grid-template-rows: subgrid){
+    .ejemplos-ley{grid-template-rows:repeat(5, auto);}
+    .ejemplos-ley .example-card{display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0;}
+  }
+  .ejemplos-ley .example-card table.data{table-layout:fixed; width:100%; margin-top:0; align-self:start;}
+  .ejemplos-ley .example-card table.data th:nth-child(1), .ejemplos-ley .example-card table.data td:nth-child(1){width:28%;}
+  .ejemplos-ley .example-card table.data th:nth-child(2), .ejemplos-ley .example-card table.data td:nth-child(2){width:46%; white-space:nowrap;}
+  .ejemplos-ley .example-card table.data th:nth-child(3), .ejemplos-ley .example-card table.data td:nth-child(3){width:26%;}
+  @media (max-width:980px){
+    .ejemplos-ley[style]{grid-template-columns:1fr !important; grid-template-rows:none;}
+    .ejemplos-ley .example-card{display:flex; grid-row:auto;}
+    .ejemplos-ley .example-card table.data{max-width:460px;}
+  }
+  @media (max-width:700px){
+    .ejemplos-ley .example-card table.data th:nth-child(1), .ejemplos-ley .example-card table.data td:nth-child(1){width:36%; font-size:.82rem; padding-left:8px; padding-right:4px;}
+    .ejemplos-ley .example-card table.data th:nth-child(2), .ejemplos-ley .example-card table.data td:nth-child(2){width:38%;}
+    .ejemplos-ley .example-card table.data th:nth-child(3), .ejemplos-ley .example-card table.data td:nth-child(3){width:26%;}
+  }
+  .plain-intro{font-style:italic; color:var(--ink-soft); border-left:3px solid var(--teal); padding:2px 0 2px 16px; margin:0 0 14px; font-size:.97rem;}
   .plain-intro b{font-style:normal; color:var(--ink);}
   .ped-license{font-style:italic; color:var(--teal);}
-  .prereq-block{
-    padding:0 0 34px;
-    margin-bottom:8px;
-    border-bottom:1px solid var(--line);
-  }
-  .prereq-tag{
-    display:inline-block;
-    font-family:var(--mono);
-    font-size:12px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--ink);
-    background:var(--pastel-gold);
-    border:1px solid var(--gold);
-    border-radius:20px;
-    padding:6px 14px;
-    margin:0 0 14px;
-  }
-  .prereq-block h2{
-    font-family:var(--serif);
-    font-weight:600;
-    font-size:1.4rem;
-    margin:0 0 18px;
-    color:var(--ink);
-  }
+  .prereq-block{padding:0 0 34px; margin-bottom:8px; border-bottom:1px solid var(--line);}
+  .prereq-tag{display:inline-block; font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink); background:var(--pastel-gold); border:1px solid var(--gold); border-radius:20px; padding:6px 14px; margin:0 0 14px;}
+  .prereq-block h2{font-family:var(--serif); font-weight:600; font-size:1.4rem; margin:0 0 18px; color:var(--ink); display:flex; align-items:center; justify-content:space-between; gap:12px;}
+  .prereq-toggle{display:block; width:100%; background:none; border:none; text-align:left; cursor:pointer; font-family:inherit; padding:0;}
+  .prereq-toggle .chev{font-family:var(--mono); color:var(--ink-soft); font-size:18px; transition:transform .25s ease; flex-shrink:0;}
+  .prereq-block.open .prereq-toggle .chev{transform:rotate(45deg);}
+  .prereq-body{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .prereq-block.open .prereq-body{max-height:4000px;}
+  .prereq-body-inner{padding-top:2px;}
   .prereq-block p{margin:0 0 16px; color:var(--ink);}
   .prereq-block p.soft{color:var(--ink-soft);}
-  .formula-box{
-    background:var(--pastel-teal);
-    color:var(--ink);
-    padding:32px 26px;
-    border-radius:var(--radius);
-    margin:20px 0;
-    text-align:center;
-    font-size:1.15rem;
-    line-height:1.9;
-    overflow-x:auto;
-    overflow-y:visible;
-    border:1px solid var(--line-strong);
-  }
-  .formula-box mjx-container{
-    color:var(--ink) !important;
-  }
-  .formula-box mjx-container[jax="CHTML"][display="true"]{
-    margin:0 !important;
-  }
-  .formula-box .label{
-    display:block;
-    font-family:var(--mono);
-    font-size:11px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--teal);
-    margin-bottom:10px;
-  }
-  .algebra-steps{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px 14px;
-  }
-  .algebra-step{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:4px;
-  }
-  .algebra-step .step-formula{
-    font-size:1.15rem;
-  }
-  .algebra-step .step-label{
-    font-family:var(--mono);
-    font-size:10.5px;
-    letter-spacing:.04em;
-    text-transform:uppercase;
-    color:var(--teal);
-  }
-  .algebra-arrow{
-    font-size:1.2rem;
-    color:var(--ink-soft);
-  }
-  .notation-compare{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px;
-    margin:18px 0 6px;
-  }
-  .notation-col{
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    padding:18px 16px 14px;
-    text-align:center;
-    background:var(--pastel-blue);
-    overflow-x:auto;
-  }
-  .notation-col::-webkit-scrollbar{height:8px;background:#F7F8F7;}
-  .notation-col::-webkit-scrollbar-track{background:#F7F8F7;border-radius:8px;}
-  .notation-col::-webkit-scrollbar-thumb{background:#C9CDCB;border-radius:8px;}
-  .notation-col{scrollbar-width:thin;scrollbar-color:#C9CDCB #F7F8F7;}
+  .formula-box{background:var(--pastel-teal); color:var(--ink); padding:22px 26px; border-radius:var(--radius); margin:20px 0; text-align:center; font-size:1.15rem; overflow-x:auto; border:1px solid var(--line-strong);}
+  .formula-box mjx-container{color:var(--ink) !important;}
+  .formula-box::-webkit-scrollbar{height:8px; background:#F7F8F7;}
+  .formula-box::-webkit-scrollbar-track{background:#F7F8F7; border-radius:8px;}
+  .formula-box::-webkit-scrollbar-thumb{background:#C9CDCB; border-radius:8px;}
+  .formula-box::-webkit-scrollbar-thumb:hover{background:#B3B8B5;}
+  .formula-box{scrollbar-width:thin; scrollbar-color:#C9CDCB #F7F8F7;}
+  .formula-box mjx-container[jax="CHTML"][display="true"]{margin:0 !important;}
+  .formula-box .label{display:block; font-family:var(--mono); font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--teal); margin-bottom:10px;}
+  .notation-compare{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 6px;}
+  .notation-col{border:1px solid var(--line-strong); border-radius:var(--radius); padding:18px 16px 14px; text-align:center; background:var(--pastel-blue);}
   .notation-col:last-child{background:var(--pastel-gold);}
-  .notation-tag{
-    display:block;
-    font-family:var(--mono);
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--teal);
-    margin-bottom:10px;
-  }
+  .notation-tag{display:block; font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--teal); margin-bottom:10px;}
   @media (max-width:640px){
     .notation-compare{grid-template-columns:1fr;}
   }
-  .num-inputs{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:14px;
-    margin-top:18px;
-    padding-top:16px;
-    border-top:1px dashed var(--line-strong);
-  }
-  .num-field label{
-    display:block;
-    font-family:var(--mono);
-    font-size:11px;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--ink-soft);
-    margin-bottom:6px;
-  }
-  .num-field .num-wrap{
-    display:flex;
-    align-items:center;
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    background:#fff;
-    overflow:hidden;
-  }
-  .num-field .num-wrap span{
-    padding:8px 10px;
-    font-family:var(--mono);
-    font-size:13px;
-    color:var(--ink-soft);
-    background:var(--paper-alt);
-    border-right:1px solid var(--line-strong);
-  }
-  .num-field .num-wrap span.suffix{
-    border-right:none;
-    border-left:1px solid var(--line-strong);
-  }
-  .num-field input[type=number],
-  .num-field input[type=text]{
-    border:none;
-    outline:none;
-    padding:8px 10px;
-    font-family:var(--mono);
-    font-size:14px;
-    width:100%;
-    text-align:center;
-    color:var(--ink);
-    background:transparent;
-  }
-  .num-field input[type=number]::-webkit-inner-spin-button{opacity:.5;}
-
-  /* ===== ALWAYS-VISIBLE MULTI-SIMULATOR BLOCK ===== */
-  .sim-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:18px;
-    margin:26px 0 20px;
-  }
-  .sim-card{
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:18px 18px 14px;
-    background:var(--paper);
-  }
-  .sim-card.full{grid-column:1 / -1;}
-  .sim-card h4{
-    font-family:var(--serif);
-    font-size:1.02rem;
-    font-weight:600;
-    margin:0 0 4px;
-  }
-  .sim-card p.sim-desc{
-    font-size:.86rem;
-    color:var(--ink-soft);
-    margin:0 0 16px;
-  }
-  .chart{
-    display:flex;
-    align-items:flex-end;
-    gap:4px;
-    height:110px;
-    padding:0 2px;
-  }
-  .chart-col{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    justify-content:flex-end;
-    align-items:center;
-    height:100%;
-    position:relative;
-  }
-  .chart-bar{
-    width:100%;
-    max-width:34px;
-    border-radius:2px 2px 0 0;
-    background:var(--teal-soft);
-    border-top:2px solid var(--teal);
-    transition:height .15s ease;
-    position:relative;
-  }
-  .chart-bar.gold{background:var(--gold-soft);border-top-color:var(--gold);}
-  .chart-bar .bar-value{
-    position:absolute;
-    left:0;right:0;
-    top:5px;
-    font-family:var(--mono);
-    font-size:9px;
-    font-weight:600;
-    color:var(--ink);
-    text-align:center;
-    line-height:1.15;
-    pointer-events:none;
-    white-space:nowrap;
-    overflow:hidden;
-    padding:0 1px;
-  }
-  .chart-bar .bar-value.outside{
-    top:auto;
-    bottom:100%;
-    margin-bottom:3px;
-    color:var(--ink-soft);
-  }
-  .chart-bar .stack-top{
-    position:absolute;
-    left:0;right:0;bottom:100%;
-    border-radius:2px 2px 0 0;
-    background:var(--gold-soft);
-    border-top:2px solid var(--gold);
-  }
-  .chart-bar .stack-top .bar-value{top:4px;}
-  .chart-axis{
-    display:flex;
-    gap:4px;
-    padding:0 2px;
-    margin-top:6px;
-    border-top:1px solid var(--line-strong);
-    padding-top:6px;
-  }
-  .chart-axis span{
-    flex:1;
-    text-align:center;
-    font-family:var(--mono);
-    font-size:10px;
-    color:var(--ink-soft);
-  }
-  .chart-legend{
-    display:flex;
-    gap:16px;
-    margin-top:12px;
-    font-family:var(--mono);
-    font-size:11px;
-    color:var(--ink-soft);
-  }
-  .chart-legend .dot{
-    display:inline-block;
-    width:9px;height:9px;
-    border-radius:2px;
-    margin-right:5px;
-    vertical-align:middle;
-  }
-  .flow-labels{
-    display:flex;
-    justify-content:space-between;
-    gap:8px;
-    padding:0 2px;
-  }
-  .flow-labels .flabel{
-    text-align:center;
-    font-size:.72rem;
-    color:var(--ink-soft);
-    line-height:1.3;
-  }
-  .flow-labels .flabel b{display:block;color:var(--ink);font-size:.76rem;}
-  @media (max-width:640px){
-    .sim-grid{grid-template-columns:1fr;}
-    .num-inputs{grid-template-columns:1fr;}
-  }
-    list-style:none;
+  list-style:none;
     margin:16px 0;
     padding:0;
     border-top:1px solid var(--line);
   }
-  .glossary li{
-    padding:14px 0;
-    border-bottom:1px solid var(--line);
-    display:grid;
-    grid-template-columns:64px 1fr;
-    gap:16px;
-  }
-  .glossary .sym{
-    font-family:var(--serif);
-    font-style:italic;
-    font-size:1.2rem;
-    color:var(--teal);
-  }
+  .glossary li{padding:14px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:64px 1fr; gap:16px;}
+  .glossary .sym{font-family:var(--serif); font-style:italic; font-size:1.2rem; color:var(--teal);}
   .glossary .def{font-size:.95rem;color:var(--ink-soft);}
   .glossary .def b{color:var(--ink);font-weight:600;}
-
-  .steps{counter-reset:step;margin:20px 0;}
-  .step{
-    position:relative;
-    padding:0 0 22px 38px;
-    border-left:1px solid var(--line);
-    margin-left:10px;
-  }
-  .step:last-child{border-left:1px solid transparent;padding-bottom:0;}
-  .step::before{
-    counter-increment:step;
-    content:counter(step);
-    position:absolute;
-    left:-11px;
-    top:0;
-    width:22px;height:22px;
-    border-radius:50%;
-    background:var(--paper);
-    border:1px solid var(--teal);
-    color:var(--teal);
-    font-family:var(--mono);
-    font-size:12px;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .step h4{margin:0 0 6px;font-family:var(--serif);font-weight:600;font-size:1.05rem;}
-  .step p{margin:0;font-size:.95rem;color:var(--ink-soft);}
-
-  table.data{
-    width:100%;
-    border-collapse:collapse;
-    margin:18px 0;
-    font-family:var(--mono);
-    font-size:.86rem;
-  }
-  table.data caption{
-    text-align:left;
-    font-family:var(--sans);
-    font-size:.85rem;
-    color:var(--ink-soft);
-    margin-bottom:8px;
-    caption-side:top;
-  }
-  table.data th{
-    text-align:right;
-    padding:8px 10px;
-    background:var(--ink);
-    color:var(--paper-alt);
-    font-weight:500;
-  }
+  table.data{width:100%; border-collapse:collapse; margin:18px 0; font-family:var(--mono); font-size:.86rem;}
+  table.data caption{text-align:left; font-family:var(--sans); font-size:.85rem; color:var(--ink-soft); margin-bottom:8px; caption-side:top;}
+  table.data th{text-align:right; padding:8px 10px; background:var(--ink); color:var(--paper-alt); font-weight:500;}
   table.data th:first-child, table.data td:first-child{text-align:left;}
-  table.data td{
-    text-align:right;
-    padding:7px 10px;
-    border-bottom:1px solid var(--line);
-  }
+  table.data td{text-align:right; padding:7px 10px; border-bottom:1px solid var(--line);}
   table.data tr:hover td{background:var(--paper-alt);}
-
-  .example-card{
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:20px 22px;
-    margin:20px 0;
-    background:var(--paper);
-  }
-  .example-card .ex-tag{
-    font-family:var(--mono);
-    font-size:11px;
-    color:var(--gold);
-    text-transform:uppercase;
-    letter-spacing:.08em;
-  }
-  .example-card h4{
-    font-family:var(--serif);
-    font-size:1.1rem;
-    margin:6px 0 12px;
-    font-weight:600;
-  }
-
-  .placeholder-card{
-    border:1px dashed var(--line-strong);
-    border-radius:var(--radius);
-    padding:26px;
-    text-align:center;
-    color:var(--ink-soft);
-    background:var(--paper-alt);
-  }
-  .placeholder-card .icon{font-size:1.6rem;margin-bottom:8px;display:block;}
-  .placeholder-card b{color:var(--ink);}
-
-  /* ===== Indicadores RIS ===== */
-  .indic-card{
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    padding:26px 26px 28px;
-    background:var(--paper);
-  }
-  .indic-title{font-family:var(--serif); font-weight:600; font-size:1.25rem; margin:0 0 4px;}
-  .indic-sub{color:var(--ink-soft); font-size:.92rem; margin:0 0 20px;}
-  .indic-tabs{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-bottom:20px;
-  }
-  .indic-tab{
-    font-family:var(--mono);
-    font-size:12.5px;
-    padding:8px 14px;
-    border-radius:20px;
-    border:1px solid var(--line-strong);
-    background:var(--paper);
-    color:var(--ink-soft);
-    cursor:pointer;
-    transition:background .15s,color .15s,border-color .15s;
-  }
-  .indic-tab:hover{border-color:var(--teal);}
-  .indic-tab.active{background:var(--ink); color:#fff; border-color:var(--ink);}
-  .indic-fields{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-    margin-bottom:22px;
-  }
-  .indic-field label{
-    display:block;
-    font-family:var(--mono);
-    font-size:10.5px;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--ink-soft);
-    margin-bottom:6px;
-  }
-  .indic-field .indic-wrap{
-    display:flex;
-    align-items:center;
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    background:#fff;
-    overflow:hidden;
-  }
-  .indic-field .indic-wrap span{
-    padding:8px 8px;
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--ink-soft);
-    background:var(--paper-alt);
-    border-right:1px solid var(--line-strong);
-  }
-  .indic-field input{
-    border:none;
-    outline:none;
-    padding:8px 8px;
-    font-family:var(--mono);
-    font-size:14px;
-    width:100%;
-    text-align:center;
-    color:var(--ink);
-    background:transparent;
-  }
-  .indic-field.is-target .indic-wrap{
-    background:var(--pastel-gold);
-    border-color:var(--gold);
-  }
-  .indic-field.is-target input{
-    color:var(--gold);
-    font-weight:600;
-  }
-  .indic-field.is-target input::placeholder{color:var(--gold); opacity:.7;}
-  .indic-prompt{
-    color:var(--ink-soft);
-    font-size:.92rem;
-    font-style:italic;
-    padding:14px 0;
-  }
-  .indic-result{
-    background:var(--pastel-teal);
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    padding:18px 20px;
-    margin-bottom:22px;
-  }
-  .indic-result .k{font-family:var(--mono); font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin-bottom:6px;}
-  .indic-result .v{font-family:var(--mono); font-size:1.8rem; font-weight:600; color:var(--ink);}
-  .indic-steps-title{font-family:var(--serif); font-weight:600; font-size:1rem; margin:0 0 10px;}
-  .indic-chart{
-    display:flex;
-    align-items:flex-end;
-    gap:3px;
-    height:70px;
-    margin-top:18px;
-  }
-  .indic-select{
-    width:100%;
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    background:#fff;
-    font-family:var(--mono);
-    font-size:14px;
-    padding:9px 8px;
-    color:var(--ink);
-  }
-  .indic-sync-box{
-    border-radius:var(--radius);
-    padding:16px 18px;
-    margin:18px 0;
-    font-size:.92rem;
-  }
-  .indic-sync-box.ok{background:var(--pastel-teal); border:1px solid var(--teal);}
-  .indic-sync-box.warn{background:var(--pastel-gold); border:1px solid var(--gold);}
-  .indic-sync-box .indic-sync-title{font-weight:700; color:var(--ink); margin-bottom:6px;}
-  .indic-strategy-btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
-  .indic-strategy-btn{
-    font-family:var(--mono);
-    font-size:12px;
-    padding:9px 16px;
-    border-radius:20px;
-    border:1px solid var(--gold);
-    background:#fff;
-    color:var(--ink);
-    cursor:pointer;
-    transition:background .15s,color .15s;
-  }
-  .indic-strategy-btn:hover{background:var(--gold); color:#fff;}
-  .indic-strategy-btn.chosen{background:var(--gold); color:#fff;}
-  .indic-chart .bar{
-    flex:1;
-    background:var(--teal-soft);
-    border-top:2px solid var(--teal);
-    min-width:4px;
-  }
+  .example-card{border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; margin:20px 0; background:var(--paper);}
+  .example-card .ex-tag{font-family:var(--mono); font-size:11px; color:var(--gold); text-transform:uppercase; letter-spacing:.08em;}
+  .example-card h4{font-family:var(--serif); font-size:1.1rem; margin:6px 0 12px; font-weight:600;}
+  footer{border-top:1px solid var(--line); padding:26px 0 60px; font-family:var(--mono); font-size:12px; color:var(--ink-soft); text-align:center;}
+  .author-credit{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); text-align:center;}
+  .author-credit .name{font-family:var(--serif); font-size:15px; font-weight:500; margin:0; color:var(--ink);}
+  .author-credit .role{font-size:11px; color:var(--ink-soft); margin:4px 0 0;}
+  .license{max-width:70ch; margin:20px auto 0; text-align:left; font-size:12.5px; line-height:1.55; border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:var(--paper-alt);}
+  .license p{margin:0 0 8px;}
+  .license p:last-child{margin:0;}
   @media (max-width:640px){
-    .indic-fields{grid-template-columns:1fr 1fr;}
-  }
-
-  .app-embed{
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    overflow-x:auto;
-    overflow-y:visible;
-    max-width:none;
-    margin-left:-70px;
-    margin-right:-70px;
-  }
-  @media (max-width:760px){
-    .app-embed{margin-left:0;margin-right:0;}
-  }
-  .app-embed-head{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    flex-wrap:wrap;
-    gap:10px;
-    padding:14px 28px;
-    background:var(--paper-alt);
-    border-bottom:1px solid var(--line-strong);
-    font-size:.92rem;
-    text-align:center;
-  }
-  .app-embed-head b{color:var(--ink);}
-  .app-embed-tag{
-    font-family:var(--mono);
-    font-size:10.5px;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--teal);
-    background:var(--pastel-teal);
-    border:1px solid var(--line-strong);
-    border-radius:20px;
-    padding:3px 10px;
-  }
-  .app-embed > div.te1, .app-embed > div.te2{
-    padding:8px 0 20px;
-  }
-
-  footer{
-    border-top:1px solid var(--line);
-    padding:26px 0 60px;
-    font-family:var(--mono);
-    font-size:12px;
-    color:var(--ink-soft);
-    text-align:center;
-  }
-
-  @media (max-width:640px){
-    .ledger-controls{grid-template-columns:1fr;}
-    .ctrl{border-right:none;border-bottom:1px solid var(--line);}
     .section-body-inner{padding-left:0;}
     .glossary li{grid-template-columns:44px 1fr;}
   }
-
-/* ===== Apps embebidas: tasas equivalentes ===== */
-
-.te1{
-  --ink:#101a24; --ink2:#16222f;
-  --parchment:#efe7d6; --parchment-dim:#c9beaa;
-  --gold:#b98a3d; --gold-bright:#d9ab5c;
-  --teal:#4c8378; --teal-dim:#325850;
-  --rust:#a1503a; --rust-dim:#6e3729;
-  --line: rgba(239,231,214,0.14);
-  --bg-grad1:#1b2836; --bg-grad2:#1a2e2a;
-  --result-bg:#1c1a12;
-  --err:#c96a5a;
-  --hint-bg: rgba(185,138,61,0.1); --hint-border: rgba(185,138,61,0.35);
-  --btn-text:#101a24;
-}
-
-/* Claro — fondo papel claro con texto oscuro */
-/* Esmeralda — oscuro con tinte verde */
-/* Vino — oscuro con tinte borgoña */
-.te1 *{box-sizing:border-box;transition:background-color .25s ease, border-color .25s ease, color .25s ease;}
-.te1{
-  margin:0;
-  background:
-    radial-gradient(ellipse at 20% -10%, var(--bg-grad1) 0%, transparent 55%),
-    radial-gradient(ellipse at 90% 0%, var(--bg-grad2) 0%, transparent 45%),
-    var(--ink);
-  color:var(--parchment);
-  font-family:'Source Sans 3',-apple-system,sans-serif;
-  padding:0 0 80px 0;
-  font-variant-numeric: normal;
-  font-feature-settings: "zero" 0, "ss01" 0, "ss02" 0;
-  -webkit-font-feature-settings: "zero" 0, "ss01" 0, "ss02" 0;
-  transition: background-color .25s ease, color .25s ease;
-}
-.te1 .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
-
-.te1 header{padding:52px 28px 32px 40px;max-width:1120px;margin:0 auto;border-bottom:1px solid var(--line);}
-@media(max-width:480px){
-  .te1 header{padding:32px 18px 22px 18px;}
-  .te1 .card-section{padding:0 18px;}
-  .te1 .card{padding:22px 18px 20px 18px;}
-}
-.te1 .eyebrow{
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:11.5px;letter-spacing:0.22em;
-  color:var(--gold-bright);text-transform:uppercase;margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
-.te1 .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold-bright);display:inline-block;}
-.te1 h1{
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);
-  line-height:1.14;margin:0 0 14px 0;letter-spacing:-0.01em;
-}
-.te1 h1 em{font-style:italic;color:var(--gold-bright);font-weight:500;}
-.te1 .sub{font-size:15px;color:var(--parchment-dim);max-width:680px;line-height:1.6;}
-.te1 .install-hint{
-  margin-top:18px;padding:10px 14px;background:var(--hint-bg);
-  border:1px solid var(--hint-border);border-radius:2px;
-  font-size:12.5px;color:var(--gold-bright);max-width:680px;line-height:1.5;
-}
-.te1 .install-hint b{color:var(--parchment);}
-
-.te1 .card-section{max-width:1120px;margin:40px auto 0 auto;padding:0 28px;}
-.te1 .card{border:1px solid var(--line);background:var(--ink2);padding:30px 30px 26px 30px;}
-.te1 .card-num{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:24px;height:24px;border:1px solid var(--gold);color:var(--gold-bright);
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:12px;margin-right:10px;
-}
-.te1 .card-title{
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:20px;font-weight:600;
-  display:flex;align-items:center;margin-bottom:4px;
-}
-.te1 .card-desc{font-size:13px;color:var(--parchment-dim);margin:0 0 22px 34px;}
-
-.te1 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px;}
-@media(max-width:760px){.te1 .grid{grid-template-columns:1fr;}}
-.te1 .field{transition:opacity .15s ease;}
-.te1 .field.disabled{opacity:0.35;pointer-events:none;}
-.te1 .field label{
-  display:flex;align-items:baseline;gap:6px;
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:10.5px;letter-spacing:0.05em;
-  text-transform:uppercase;color:var(--parchment-dim);margin-bottom:7px;
-}
-.te1 .field label .num{color:var(--gold-bright);font-weight:600;}
-.te1 .field select, .te1 .field input{
-  width:100%;background:var(--ink);border:1px solid var(--line);color:var(--parchment);
-  padding:12px 10px;font-family:'Source Sans 3',-apple-system,sans-serif;font-size:16px;border-radius:1px;
-  min-height:44px;text-align:center;
-}
-.te1 .field select:focus, .te1 .field input:focus{outline:none;border-color:var(--gold);}
-.te1 .field .hint{font-size:11px;color:var(--parchment-dim);margin-top:5px;font-style:italic;}
-.te1 .field.indent{padding-left:18px;border-left:2px solid var(--line);}
-
-.te1 .pct-wrap{position:relative;}
-.te1 .pct-wrap input{
-  padding-right:36px;text-align:center;font-variant-numeric:normal;
-  font-feature-settings:"zero" 0;-webkit-font-feature-settings:"zero" 0;
-}
-.te1 .pct-wrap .pct-suffix{
-  position:absolute;right:12px;top:50%;transform:translateY(-50%);
-  color:var(--gold-bright);font-family:'Source Sans 3',-apple-system,sans-serif;
-  font-size:15px;font-weight:600;pointer-events:none;
-}
-
-.te1 .run-row{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
-.te1 button#calc{
-  background:var(--gold);color:var(--btn-text);border:none;padding:15px 30px;
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:13px;letter-spacing:0.1em;
-  text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .15s ease;
-  min-height:48px;-webkit-tap-highlight-color:transparent;
-}
-.te1 button#calc:hover{background:var(--gold-bright);}
-.te1 .err{font-family:'Source Sans 3',-apple-system,sans-serif;font-size:12px;color:var(--err);}
-
-.te1 .result-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;}
-@media(max-width:760px){.te1 .result-grid{grid-template-columns:1fr;}}
-.te1 .result-box{border:1px solid var(--gold);background:var(--result-bg);padding:22px 24px;}
-.te1 .result-box .lbl{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:10.5px;letter-spacing:0.1em;color:var(--gold-bright);text-transform:uppercase;margin-bottom:8px;}
-.te1 .result-box .val{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;color:var(--parchment);}
-.te1 .subresults{display:flex;flex-direction:column;gap:10px;}
-.te1 .subresults .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px;}
-.te1 .subresults .row span:first-child{color:var(--parchment-dim);}
-.te1 .subresults .row span:last-child{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;}
-
-.te1 .formula-block{
-  margin-top:18px;padding:14px 16px;background:rgba(0,0,0,0.25);border-left:2px solid var(--gold);
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.9;color:var(--parchment-dim);white-space:pre-wrap;
-}
-
-.te1 footer{max-width:1120px;margin:50px auto 0 auto;padding:20px 28px 0 28px;border-top:1px solid var(--line);
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:11px;color:var(--parchment-dim);}
-
-@media(max-width:480px){
+  .para-pensar{background:var(--pastel-blue); border-left:3px solid var(--teal); padding:14px 18px; margin:6px 0 18px; border-radius:0 var(--radius) var(--radius) 0;}
+  .para-pensar .k{display:block; font-family:var(--mono); font-size:12.5px; color:var(--teal); font-weight:600; margin-bottom:4px;}
+  .para-pensar p:last-child{margin-bottom:0;}
+  .section-toggle .prov-tag{font-family:var(--mono); font-size:11.5px; color:var(--ink-soft); border:1px dashed var(--line-strong); border-radius:20px; padding:2px 10px; margin-left:4px; white-space:nowrap;}
+  .section-block.revelado .prov-tag{display:none;}
+  .cierre-titulo{margin:28px 0 6px; padding:16px 20px; border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper-alt);}
+  .cierre-titulo p{margin:0 0 10px !important; font-weight:600;}
+  .cierre-titulo textarea{width:100%; min-height:44px; font-family:var(--sans); font-size:1rem; padding:8px 10px; border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper); color:var(--ink); resize:vertical; box-sizing:border-box;}
+  .cierre-titulo button{margin-top:10px; font-family:var(--mono); font-size:13px; color:#fff; background:var(--teal); border:none; border-radius:20px; padding:8px 18px; cursor:pointer;}
+  .cierre-titulo button:hover{filter:brightness(1.1);}
+  .cierre-titulo .propuesta{display:none; margin-top:12px; font-family:var(--serif); font-size:1.08rem; color:var(--ink);}
+  .cierre-titulo .propuesta small{display:block; font-family:var(--sans); font-size:.85rem; color:var(--ink-soft); margin-top:4px;}
+  .section-block.revelado .cierre-titulo .propuesta{display:block;}
+  .llevamos{border:1px solid var(--teal); background:var(--pastel-teal); border-radius:var(--radius); padding:14px 18px; margin:24px 0 18px;}
+  .llevamos .k{display:block; font-family:var(--mono); font-size:12.5px; color:var(--teal); font-weight:600; margin-bottom:4px;}
+  .llevamos p:last-child{margin-bottom:0;}
+  .llevamos .titulo{display:block; font-size:1.15em; font-weight:700; color:var(--ink); margin-bottom:12px;}
+  .llevamos .dos{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;}
+  .llevamos .dos div{border-radius:8px; padding:12px 14px; color:var(--ink); background:var(--paper);}
+  .llevamos .dos .am{border:2px solid var(--teal);}
+  .llevamos .dos .in{border:2px solid var(--gold); background:var(--pastel-gold);}
+  .llevamos .dos strong{display:block; font-size:1.15em;}
+  .apertura{margin:14px 0 22px;}
+  .apertura p{margin:0 0 10px;}
+  .apertura ol{margin:0 0 12px; padding-left:22px;}
+  .apertura li{margin-bottom:6px;}
+  .apertura ol ul{margin-top:4px; padding-left:20px;}
+  .profundiza{margin:6px 0 20px; border:1px solid var(--line-strong); border-radius:var(--radius); background:var(--paper);}
+  .profundiza summary .pq{display:block; margin-top:4px;}
+  .profundiza summary{cursor:pointer; padding:10px 14px; font-weight:600; font-size:.92rem; color:var(--ink);}
+  .profundiza-cuerpo{padding:2px 16px 14px;}
+  .profundiza-cuerpo p{font-size:.9rem; margin:0 0 8px;}
+  .profundiza-cuerpo ol.supuestos{font-size:.9rem; margin:8px 0 4px;}
+  @media (max-width:480px){
+    .section-toggle .prov-tag{padding:2px 7px; margin-left:0;}
   }
-
-
-.te2{
-  --ink:#101a24; --ink2:#16222f;
-  --parchment:#efe7d6; --parchment-dim:#c9beaa;
-  --gold:#b98a3d; --gold-bright:#d9ab5c;
-  --teal:#4c8378; --teal-dim:#325850;
-  --rust:#a1503a; --rust-dim:#6e3729;
-  --line: rgba(239,231,214,0.14);
-  --bg-grad1:#1b2836; --bg-grad2:#1a2e2a;
-  --result-bg:#1c1a12;
-  --err:#c96a5a;
-  --hint-bg: rgba(185,138,61,0.1); --hint-border: rgba(185,138,61,0.35);
-  --btn-text:#101a24;
-}
-
-/* Claro — fondo papel claro con texto oscuro */
-/* Esmeralda — oscuro con tinte verde */
-/* Vino — oscuro con tinte borgoña */
-.te2 *{box-sizing:border-box;transition:background-color .25s ease, border-color .25s ease, color .25s ease;}
-.te2{
-  margin:0;
-  background:
-    radial-gradient(ellipse at 20% -10%, var(--bg-grad1) 0%, transparent 55%),
-    radial-gradient(ellipse at 90% 0%, var(--bg-grad2) 0%, transparent 45%),
-    var(--ink);
-  color:var(--parchment);
-  font-family:'Source Sans 3',-apple-system,sans-serif;
-  padding:0 0 80px 0;
-  font-variant-numeric: normal;
-  font-feature-settings: "zero" 0, "ss01" 0, "ss02" 0;
-  -webkit-font-feature-settings: "zero" 0, "ss01" 0, "ss02" 0;
-  transition: background-color .25s ease, color .25s ease;
-}
-.te2 .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
-
-.te2 header{padding:52px 28px 32px 40px;max-width:1120px;margin:0 auto;border-bottom:1px solid var(--line);}
-@media(max-width:480px){
-  .te2 header{padding:32px 18px 22px 18px;}
-  .te2 .card-section{padding:0 18px;}
-  .te2 .card{padding:22px 18px 20px 18px;}
-}
-.te2 .eyebrow{
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:11.5px;letter-spacing:0.22em;
-  color:var(--gold-bright);text-transform:uppercase;margin-bottom:14px;
-  display:flex;align-items:center;gap:10px;
-}
-.te2 .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold-bright);display:inline-block;}
-.te2 h1{
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-weight:600;font-size:clamp(28px,3.6vw,40px);
-  line-height:1.14;margin:0 0 14px 0;letter-spacing:-0.01em;
-}
-.te2 h1 em{font-style:italic;color:var(--gold-bright);font-weight:500;}
-.te2 .sub{font-size:15px;color:var(--parchment-dim);max-width:680px;line-height:1.6;}
-.te2 .install-hint{
-  margin-top:18px;padding:10px 14px;background:var(--hint-bg);
-  border:1px solid var(--hint-border);border-radius:2px;
-  font-size:12.5px;color:var(--gold-bright);max-width:680px;line-height:1.5;
-}
-.te2 .install-hint b{color:var(--parchment);}
-
-.te2 .card-section{max-width:1120px;margin:40px auto 0 auto;padding:0 28px;}
-.te2 .card{border:1px solid var(--line);background:var(--ink2);padding:30px 30px 26px 30px;}
-.te2 .card-num{
-  display:inline-flex;align-items:center;justify-content:center;
-  width:24px;height:24px;border:1px solid var(--gold);color:var(--gold-bright);
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:12px;margin-right:10px;
-}
-.te2 .card-title{
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:20px;font-weight:600;
-  display:flex;align-items:center;margin-bottom:4px;
-}
-.te2 .card-desc{font-size:13px;color:var(--parchment-dim);margin:0 0 22px 34px;}
-
-.te2 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 26px;}
-@media(max-width:760px){.te2 .grid{grid-template-columns:1fr;}}
-.te2 .field{transition:opacity .15s ease;}
-.te2 .field.disabled{opacity:0.35;pointer-events:none;}
-.te2 .field label{
-  display:flex;align-items:baseline;gap:6px;
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:10.5px;letter-spacing:0.05em;
-  text-transform:uppercase;color:var(--parchment-dim);margin-bottom:7px;
-}
-.te2 .field label .num{color:var(--gold-bright);font-weight:600;}
-.te2 .field select, .te2 .field input{
-  width:100%;background:var(--ink);border:1px solid var(--line);color:var(--parchment);
-  padding:12px 10px;font-family:'Source Sans 3',-apple-system,sans-serif;font-size:16px;border-radius:1px;
-  min-height:44px;text-align:center;
-}
-.te2 .field select:focus, .te2 .field input:focus{outline:none;border-color:var(--gold);}
-.te2 .field .hint{font-size:11px;color:var(--parchment-dim);margin-top:5px;font-style:italic;}
-.te2 .field.indent{padding-left:18px;border-left:2px solid var(--line);}
-
-.te2 .pct-wrap{position:relative;}
-.te2 .pct-wrap input{
-  padding-right:36px;text-align:center;font-variant-numeric:normal;
-  font-feature-settings:"zero" 0;-webkit-font-feature-settings:"zero" 0;
-}
-.te2 .pct-wrap .pct-suffix{
-  position:absolute;right:12px;top:50%;transform:translateY(-50%);
-  color:var(--gold-bright);font-family:'Source Sans 3',-apple-system,sans-serif;
-  font-size:15px;font-weight:600;pointer-events:none;
-}
-
-.te2 .run-row{margin-top:28px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
-.te2 button#calc{
-  background:var(--gold);color:var(--btn-text);border:none;padding:15px 30px;
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:13px;letter-spacing:0.1em;
-  text-transform:uppercase;font-weight:600;cursor:pointer;transition:background .15s ease;
-  min-height:48px;-webkit-tap-highlight-color:transparent;
-}
-.te2 button#calc:hover{background:var(--gold-bright);}
-.te2 .err{font-family:'Source Sans 3',-apple-system,sans-serif;font-size:12px;color:var(--err);}
-
-.te2 .result-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:24px;}
-@media(max-width:760px){.te2 .result-grid{grid-template-columns:1fr;}}
-.te2 .result-box{border:1px solid var(--gold);background:var(--result-bg);padding:22px 24px;}
-.te2 .result-box .lbl{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;font-size:10.5px;letter-spacing:0.1em;color:var(--gold-bright);text-transform:uppercase;margin-bottom:8px;}
-.te2 .result-box .val{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-size:30px;font-weight:700;color:var(--parchment);}
-.te2 .subresults{display:flex;flex-direction:column;gap:10px;}
-.te2 .subresults .row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:8px 0;font-size:13px;}
-.te2 .subresults .row span:first-child{color:var(--parchment-dim);}
-.te2 .subresults .row span:last-child{font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-weight:700;}
-
-.te2 .formula-block{
-  margin-top:18px;padding:14px 16px;background:rgba(0,0,0,0.25);border-left:2px solid var(--gold);
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-variant-numeric:tabular-nums;font-size:13px;line-height:1.9;color:var(--parchment-dim);white-space:pre-wrap;
-}
-
-.te2 footer{max-width:1120px;margin:50px auto 0 auto;padding:20px 28px 0 28px;border-top:1px solid var(--line);
-  font-family:'Source Sans 3',-apple-system,sans-serif;font-size:11px;color:var(--parchment-dim);}
-
-@media(max-width:480px){
-  }
-
-/* ===== Patrón tutor: texto breve + boton para expandir el detalle ===== */
-.tutor-block{ margin:18px 0; }
-.tutor-brief{ margin:0 0 10px; }
-.tutor-toggle{
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  font-family:var(--mono);
-  font-size:12px;
-  letter-spacing:.03em;
-  color:var(--teal);
-  background:var(--pastel-teal);
-  border:1px solid var(--teal);
-  border-radius:20px;
-  padding:7px 14px;
-  cursor:pointer;
-  transition:background .15s;
-}
-.tutor-toggle:hover{ background:var(--teal); color:#fff; }
-.tutor-toggle .chev{ transition:transform .25s ease; }
-.tutor-block.open > .tutor-toggle .chev{ transform:rotate(45deg); }
-.tutor-detail{
-  max-height:0;
-  overflow-x:visible;
-  overflow-y:hidden;
-  transition:max-height .35s ease;
-}
-.tutor-block.open > .tutor-detail{ max-height:6000px; }
-.tutor-detail-inner{
-  margin-top:14px;
-  padding:16px 20px;
-  background:var(--paper-alt);
-  border-left:3px solid var(--teal);
-  border-radius:0 var(--radius) var(--radius) 0;
-}
-.tutor-detail-inner p:last-child{ margin-bottom:0; }
-
-/* ===== Bloque puente (galletas -> finanzas) ===== */
-.bridge-block{
-  background:var(--pastel-gold);
-  border:1px solid var(--gold);
-  border-radius:var(--radius);
-  padding:24px 28px;
-  margin:24px 0;
-}
-.bridge-block h4{ font-family:var(--serif); font-size:1.1rem; margin:0 0 10px; color:var(--ink); }
-
-/* ===== Mini calculadora de precio ===== */
-.price-calc{
-  border:1px solid var(--line-strong);
-  border-radius:var(--radius);
-  padding:24px 26px;
-  margin:22px 0;
-  background:var(--paper);
-}
-.price-calc .pc-row{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:14px; }
-.price-calc label{
-  display:block; font-family:var(--mono); font-size:10.5px; text-transform:uppercase;
-  letter-spacing:.06em; color:var(--ink-soft); margin-bottom:6px;
-}
-.price-calc .pc-wrap{
-  display:flex; align-items:center; border:1px solid var(--line-strong);
-  border-radius:var(--radius); background:#fff; overflow:hidden;
-}
-.price-calc .pc-wrap span{
-  padding:8px; font-family:var(--mono); font-size:12px; color:var(--ink-soft);
-  background:var(--paper-alt); border-right:1px solid var(--line-strong);
-}
-.price-calc input, .price-calc select{
-  border:none; outline:none; padding:9px 8px; font-family:var(--mono);
-  font-size:14px; width:100%; text-align:center; color:var(--ink); background:transparent;
-}
-.price-calc select{ text-align:left; }
-.price-calc .pc-result{
-  background:var(--pastel-teal); border:1px solid var(--teal); border-radius:var(--radius);
-  padding:16px 20px; margin-top:6px; text-align:center;
-}
-.price-calc .pc-result .k{ font-family:var(--mono); font-size:11px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:4px; }
-.price-calc .pc-result .v{ font-family:var(--mono); font-size:1.6rem; font-weight:600; color:var(--ink); }
-
-
-/* ===== Pie de autoría ===== */
-.author-credit{
-  margin-top:26px;
-  padding-top:14px;
-  border-top:1px solid var(--line);
-  text-align:center;
-}
-.author-credit .name{
-  font-family:var(--serif);
-  font-size:15px;
-  font-weight:500;
-  margin:0;
-  color:var(--ink);
-}
-.author-credit .role{
-  font-size:11px;
-  color:var(--ink-soft);
-  margin:4px 0 0;
-}
-  .license{ max-width:70ch; margin:20px auto 0; text-align:left; font-size:12.5px; line-height:1.55; border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; background:var(--paper-alt); }
-  .license p{ margin:0 0 8px; }
-  .license p:last-child{ margin:0; }
+  .wrap{max-width:1180px;}
+  .section-body-inner{max-width:none; padding-right:4px;}
+  .subtitle{max-width:none;}
+  html, body, input, select, button, mjx-container{font-feature-settings:"zero" 0 !important; -webkit-font-feature-settings:"zero" 0 !important; font-variant-numeric:normal !important;}
+  /* ===== Propio de El puente: encabezado de cada parte, tablas de texto y cierre ===== */
+  .parte{padding:56px 0 14px; border-bottom:1px solid var(--line-strong);}
+  .parte .eyebrow{margin:0 0 10px;}
+  .parte h2{font-family:var(--serif); font-weight:600; font-size:1.9rem; line-height:1.2; margin:0; color:var(--ink);}
+  main > .prereq-block{padding-top:34px;}
+  .section-toggle .num{min-width:34px;}
+  .section-body-inner{padding-left:52px;}
+  .section-body-inner ul{margin:0 0 16px; padding-left:22px; color:var(--ink);}
+  .section-body-inner ul li{margin:0 0 8px;}
+  table.data.texto{font-size:.95rem;}
+  table.data.texto th, table.data.texto td{text-align:left; padding:10px 14px;}
+  .ejemplos-ley{grid-template-rows:none;}
+  .section-body-inner h3{font-size:1.15rem; margin:26px 0 12px; color:var(--ink);}
+  .ejemplos-ley .ej p{margin:0;}
+  .cierre{padding:56px 0 40px;}
+  details.fuentes{margin:0 0 72px;}
+  details.fuentes ul{margin:0 0 14px; padding-left:20px; font-size:.9rem;}
+  details.fuentes li{margin:0 0 6px;}
+  details.fuentes a{color:var(--teal); overflow-wrap:anywhere;}
+  .cierre .eyebrow{margin:0 0 10px;}
+  .cierre h2{font-family:var(--serif); font-weight:600; font-size:1.9rem; line-height:1.2; margin:0 0 20px; color:var(--ink);}
+  .cierre p{margin:0 0 16px;}
+  .cierre p.sigue{font-family:var(--serif); font-weight:600; font-size:1.4rem; margin:26px 0 0; color:var(--teal);}
+  @media (max-width:640px){ .section-body-inner{padding-left:0;} .parte{padding-top:40px;} }
 </style>
-
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('ris_theme');
+    if(t) document.documentElement.setAttribute('data-theme', t);
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -1322,7 +236,7 @@ window.MathJax = {
 <header class="hero">
   <div class="wrap">
     <p class="eyebrow">Cálculo Financiero</p>
-    <h1 class="title">El puente hacia el <em>crédito</em>: por qué existen las operaciones financieras</h1>
+    <h1 class="title">El puente hacia el <em>crédito</em> <span class="title-alcance">por qué existen las operaciones financieras</span></h1>
     <p class="subtitle">Antes de aprender a calcular, conviene entender por qué hay algo que calcular.</p>
   </div>
 </header>
@@ -1330,34 +244,28 @@ window.MathJax = {
 
 <main class="wrap">
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Apertura</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">Antes de empezar</h2>
-  </div>
-
-  <div class="section-block open" data-section>
-    <button class="section-toggle" data-toggle>
-      <span class="num">Ap.1</span>
-      <h2>Una aclaración necesaria antes de empezar</h2>
-      <span class="chev">+</span>
+  <div class="prereq-block open" data-section>
+    <button class="prereq-toggle" data-toggle type="button">
+      <p class="prereq-tag">Antes de empezar</p>
+      <h2>Una aclaración necesaria antes de empezar <span class="chev">+</span></h2>
     </button>
-    <div class="section-body">
-      <div class="section-body-inner">
+    <div class="prereq-body">
+      <div class="prereq-body-inner">
 
         <div class="callout">
           El presente material tiene fines exclusivamente didácticos. Para ello, se han tomado licencias narrativas e históricas: se reorganiza la secuencia de ideas, se adopta un tono más conversacional y se presenta el origen del dinero según el relato convencional de la disciplina económica (la superación del trueque y su &laquo;doble coincidencia de necesidades&raquo;), sin que ello implique desconocer que existen otras miradas &mdash;antropológicas e históricas&mdash; que discuten esta narrativa tradicional. Estas licencias tienen como único propósito facilitar la lectura y la comprensión progresiva de los conceptos.
         </div>
-        <p class="soft"><span class="ped-license">Una aclaración más:</span> este material no reemplaza el desarrollo teórico formal de cada unidad temática de la materia. Es, como ya viste en <i>&laquo;Como en el tenis&raquo;</i>, un recorrido previo &mdash;esta vez centrado en el <b>por qué</b> existe el crédito, antes de entrar en el <b>cómo</b> se calcula&mdash; que te va a dar el terreno conceptual sobre el que van a apoyarse las unidades técnicas que siguen.</p>
+        <p><span class="ped-license">Una aclaración más:</span> este material no reemplaza el desarrollo teórico formal de cada unidad temática de la materia. Es, como ya viste en <i>&laquo;Como en el tenis&raquo;</i>, un recorrido previo &mdash;esta vez centrado en el <b>por qué</b> existe el crédito, antes de entrar en el <b>cómo</b> se calcula&mdash; que te va a dar el terreno conceptual sobre el que van a apoyarse las unidades técnicas que siguen.</p>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte A</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">De la necesidad al consumo</h2>
+  <div class="parte">
+    <p class="eyebrow">Parte A</p>
+    <h2>De la necesidad al consumo</h2>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">A.1</span>
       <h2>Necesidades que se repiten</h2>
@@ -1366,7 +274,7 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Los seres humanos compartimos algo muy simple: tenemos múltiples necesidades, y esas necesidades suelen ser recurrentes &mdash;no se resuelven una vez y para siempre, vuelven una y otra vez.</p>
+        <p>Los seres humanos compartimos algo muy simple: tenemos múltiples necesidades, y esas necesidades suelen ser recurrentes &mdash;no se resuelven una vez y para siempre, vuelven una y otra vez.</p>
         <p>Pensemos en el ejemplo más básico posible: el hambre. Es una necesidad que se reduce, transitoriamente, a través del consumo de alimentos &mdash;y que, tarde o temprano, vuelve a aparecer.</p>
         <div class="callout">
           <b>¿Qué tienen en común nuestras necesidades?</b> Que pueden reducirse o aplacarse, de forma transitoria, a través del consumo de bienes o servicios.
@@ -1375,7 +283,7 @@ window.MathJax = {
     </div>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">A.2</span>
       <h2>El consumo como beneficio: la utilidad</h2>
@@ -1384,18 +292,18 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Del consumo se desprende algo más: cuando consumimos un bien o un servicio, obtenemos un beneficio. A ese beneficio, en economía, lo llamamos <b>utilidad</b>.</p>
-        <p class="soft">Esta idea &mdash;necesidad recurrente &rarr; consumo &rarr; utilidad&mdash; parece obvia dicha así, pero es el primer eslabón de una cadena que nos va a llevar, en pocos pasos, hasta el crédito y las operaciones financieras.</p>
+        <p>Del consumo se desprende algo más: cuando consumimos un bien o un servicio, obtenemos un beneficio. A ese beneficio, en economía, lo llamamos <b>utilidad</b>.</p>
+        <p>Esta idea &mdash;necesidad recurrente &rarr; consumo &rarr; utilidad&mdash; parece obvia dicha así, pero es el primer eslabón de una cadena que nos va a llevar, en pocos pasos, hasta el crédito y las operaciones financieras.</p>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte B</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">Consumir supone producir</h2>
+  <div class="parte">
+    <p class="eyebrow">Parte B</p>
+    <h2>Consumir supone producir</h2>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">B.1</span>
       <h2>Por qué no podemos ignorar la producción</h2>
@@ -1404,13 +312,13 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">El consumo es una actividad central en la vida cotidiana de las personas. Pero para poder consumir algo, antes tiene que existir &mdash;alguien, de alguna forma, tuvo que producirlo.</p>
+        <p>El consumo es una actividad central en la vida cotidiana de las personas. Algunas cosas las provee la naturaleza, como el aire que respiramos. Pero para poder consumir casi todas las demás, antes alguien tuvo que producirlas.</p>
         <p>Por eso no podemos hablar de consumo sin preguntarnos, aunque sea de forma simplificada, cómo se genera todo aquello que la sociedad necesita consumir.</p>
       </div>
     </div>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">B.2</span>
       <h2>Dos formas de producir: directa e indirecta</h2>
@@ -1419,25 +327,25 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">De manera simplificada, existen dos formas de producción.</p>
-        <table class="data" style="margin:18px 0;">
+        <p>De manera simplificada, existen dos formas de producción.</p>
+        <table class="data texto">
           <thead><tr><th>Forma de producción</th><th>Quién produce</th></tr></thead>
           <tbody>
             <tr><td>Directa</td><td>La producción la realizamos nosotros mismos</td></tr>
             <tr><td>Indirecta</td><td>La producción la realizan otras personas</td></tr>
           </tbody>
         </table>
-        <p class="soft">En nuestra organización económica y social &mdash;una economía de mercado&mdash; usamos la forma de producción <b>indirecta</b> para generar la casi totalidad de los bienes y servicios que consumimos. Casi nadie produce por sí mismo todo lo que necesita: dependemos, en la enorme mayoría de los casos, de que otros produzcan por nosotros.</p>
+        <p>En la actualidad, la organización económica de Argentina es la de una economía de mercado. En ella, la casi totalidad de los bienes y servicios que consumimos surge de la producción <b>indirecta</b>.</p>
+        <p>Nadie produce por sí mismo todo lo que necesita a lo largo de su vida. Ni siquiera un ermitaño: aunque hoy viva solo de lo que produce, cuando era bebé subsistió gracias a lo que produjeron otras personas.</p>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte C</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">El problema de adquirir lo que otros producen</h2>
+  <div class="parte">
+    <p class="eyebrow">Parte C</p>
+    <h2>El problema de acceder a lo que otros producen</h2>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">C.1</span>
       <h2>Tres formas de acceder a bienes ajenos</h2>
@@ -1445,10 +353,9 @@ window.MathJax = {
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Si la producción indirecta domina una economía de mercado, se abre una pregunta obligada: ¿de qué formas se puede adquirir o disponer de los bienes y servicios que produjeron terceros?</p>
+        <p>Si en una economía de mercado predomina la producción indirecta, surge una pregunta obligada: ¿de qué formas se puede acceder a los bienes y servicios que produjeron otras personas?</p>
         <p>Son tres formas, con muy distinto grado de aplicabilidad:</p>
-        <table class="data" style="margin:18px 0;">
+        <table class="data texto">
           <thead><tr><th>Mecanismo</th><th>Alcance</th></tr></thead>
           <tbody>
             <tr><td>Transferencias (regalos)</td><td>Existe, pero solo da acceso a una parte muy pequeña de los bienes y servicios</td></tr>
@@ -1456,139 +363,244 @@ window.MathJax = {
             <tr><td>Intercambio</td><td>Existe y es, por lejos, el mecanismo más utilizado</td></tr>
           </tbody>
         </table>
-        <p class="soft">El intercambio tiene dos elementos que lo caracterizan: la <b>prestación</b> (dar) y la <b>contraprestación</b> (recibir). A quien brinda la prestación lo llamamos <b>prestamista</b>; a quien retribuye con la contraprestación, <b>prestatario</b>. Vas a volver a encontrar estos dos roles &mdash;con el mismo nombre&mdash; en cada operación financiera de la materia.</p>
+        <p>En todo intercambio, cada parte entrega algo y recibe algo a cambio. Hoy reconocemos sin pensarlo quién es el comprador y quién es el vendedor, pero no creas que siempre fue así. Empecemos por la forma más simple de intercambio: el <b>trueque</b>.</p>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">C.2</span>
-      <h2>El límite del intercambio: la doble coincidencia de necesidades</h2>
+      <h2>El trueque: cada parte es comprador y vendedor a la vez</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">El intercambio es el mecanismo dominante en una economía de mercado, pero tiene una desventaja de fondo: para que se concrete, hace falta que exista una <b>doble coincidencia</b> entre los deseos de ambas partes.</p>
-        <p>Quien tiene lo que vos necesitás tiene que, a su vez, necesitar exactamente lo que vos tenés para ofrecer &mdash;y los dos tienen que estar dispuestos a concretar el intercambio en el mismo momento. Cuando esa doble coincidencia no se da, el intercambio directo simplemente no ocurre, o se vuelve lento e ineficiente.</p>
-        <div class="tutor-block" data-section>
-          <p class="tutor-brief">Este problema &mdash;la doble coincidencia de necesidades&mdash; es el relato convencional que explica el surgimiento del dinero en la disciplina económica, desde Adam Smith hasta los manuales introductorios actuales.</p>
-          <button class="tutor-toggle" data-toggle type="button">¿Es esta la única explicación posible? <span class="chev">+</span></button>
-          <div class="tutor-detail">
-            <div class="tutor-detail-inner">
-              <p>Vale la pena saber que existe un debate real dentro de la propia disciplina. Algunos antropólogos y economistas heterodoxos cuestionan si alguna vez existió, históricamente, una economía de trueque generalizada tal como la describe el relato convencional &mdash;y proponen, en cambio, que el dinero habría surgido más ligado a relaciones de deuda y de autoridad. No vamos a desarrollar ese debate acá: seguimos el relato convencional porque es el que mejor conecta, de forma sencilla, con la lógica de las operaciones financieras que vamos a estudiar &mdash;pero conviene saber que no es la única mirada posible sobre el origen del dinero.</p>
-            </div>
-          </div>
+        <p>Imaginá que tenés tomates y necesitás una herramienta. Encontrás a alguien que tiene la herramienta y necesita tomates, y hacen el cambio. ¿Quién es el comprador y quién es el vendedor?</p>
+        <p><b>Cada parte es comprador y vendedor a la vez.</b> Vos sos vendedor de los tomates y comprador de la herramienta; la otra persona es vendedora de la herramienta y compradora de los tomates.</p>
+        <p>Hoy nos resulta extraño, porque en cada transacción que hacemos asignamos un solo rol a cada parte: una es el comprador y la otra, el vendedor.</p>
+        <div class="para-pensar"><span class="k">Para pensar</span>
+          <p>¿Por qué en el trueque se nos dificulta asignar esos roles? Antes de seguir leyendo, pensá qué entrega cada parte en una transacción cotidiana y qué entrega cada parte en este trueque.</p>
         </div>
-        <div class="callout">
-          <b>La pregunta que abre la siguiente parte:</b> ¿habrá alguna herramienta que permita agilizar el proceso de intercambio, evitando el problema de la doble coincidencia?
+        <p>En la actualidad, en las transacciones cotidianas, solo una de las partes entrega algo de <b>aceptación generalizada</b>, es decir, algo que quien lo recibe va a poder usar en otros intercambios. En el trueque, ninguno de los dos bienes cumple esa condición: sirven para este intercambio, porque cada parte necesita lo que la otra ofrece, pero nada garantiza que sirvan para los demás. Por eso se nos dificulta asignar los roles de forma <b>unívoca</b>, es decir, uno solo a cada parte.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">C.3</span>
+      <h2>Las dificultades del trueque</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>Retomemos el trueque, la forma más simple de intercambio. Ya vimos una dificultad: como ninguno de los dos bienes es de aceptación generalizada, no podemos asignar los roles de forma unívoca. Esa misma causa genera otra dificultad: puede impedir que el intercambio se concrete en el primer intento, y entonces hay que dedicar más tiempo a conseguir lo que se necesita.</p>
+        <p>Para verla, imaginá su dinámica: tenés tomates y necesitás una herramienta. Encontrás a alguien que tiene la herramienta, pero no necesita tomates. ¿Qué pasa?</p>
+        <p>El intercambio no se concreta, y tenés que seguir buscando. No alcanza con encontrar a alguien que tenga lo que necesitás: también tiene que necesitar lo que vos ofrecés. Por eso, en el trueque hace falta una <b>doble coincidencia de necesidades</b>, y encontrarla lleva tiempo.</p>
+        <p>Aun cuando encontrás a la persona indicada, falta ponerse de acuerdo: ¿cuántos kilos de tomates vale una herramienta? ¿Y cuánto vale en zapatos o en leña? Cada par de bienes necesita su propia respuesta, porque no hay una <b>unidad común</b> para expresar el valor de todos.</p>
+        <p>Supongamos ahora que la coincidencia existe y que se pusieron de acuerdo en el valor. Vos tenés los tomates hoy, pero la herramienta va a estar terminada dentro de un mes. ¿Podés esperar? Los tomates se van degradando con el correr de los días, y conservarlos tiene un costo. Con el mero paso del tiempo, cada vez vas a conseguir menos a cambio de ellos: pierden <b>poder de compra</b>.</p>
+        <p>Entonces, el trueque deja cuatro dificultades: cuesta asignar los roles de forma unívoca, lleva tiempo encontrar con quién intercambiar, no hay una unidad común para expresar el valor y los bienes pueden perder poder de compra mientras se espera.</p>
+        <div class="para-pensar"><span class="k">Para pensar</span>
+          <p>¿Qué suele hacer la humanidad cuando se enfrenta a un problema? Para trasladar cargas pesadas creó la rueda; para conservar lo que sabía, la escritura. ¿Qué herramientas tendría que crear para resolver estas dificultades?</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte D</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">El dinero como solución</h2>
+  <div class="parte">
+    <p class="eyebrow">Parte D</p>
+    <h2>El dinero como solución a las dificultades del trueque</h2>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">D.1</span>
+      <h2>Las funciones del dinero</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>La sociedad creó una herramienta para resolver las dificultades del trueque: el <b>dinero</b>. Así explica la disciplina económica su surgimiento. Es el relato convencional, desde Adam Smith hasta los manuales introductorios actuales.</p>
+        <details class="profundiza">
+          <summary>¿Es esta la única explicación posible?</summary>
+          <div class="profundiza-cuerpo">
+            <p>Vale la pena saber que existe un debate real dentro de la propia disciplina. Algunos antropólogos y economistas heterodoxos cuestionan si alguna vez existió, históricamente, una economía de trueque generalizada tal como la describe el relato convencional. Proponen, en cambio, que el dinero habría surgido más ligado a relaciones de deuda y de autoridad. No vamos a desarrollar ese debate acá: seguimos el relato convencional porque es el que mejor conecta, de forma sencilla, con la lógica de las operaciones financieras que vamos a estudiar, pero conviene saber que no es la única mirada posible sobre el origen del dinero.</p>
+          </div>
+        </details>
+        <p>¿Qué sentido tendría crear una solución que no soluciona? A cada una de las soluciones que aporta esta herramienta, el dinero, la llamamos <b>función</b>. Por eso, las funciones del dinero no son una lista que a alguien se le ocurrió: cada función es la solución a un problema.</p>
+        <p>Las funciones del dinero son cuatro: <b>medio de cambio</b>, <b>reserva de valor</b>, <b>unidad de cuenta</b> y <b>patrón de pagos diferidos</b>. De ellas, las tres primeras son soluciones a los problemas del trueque:</p>
+        <table class="data texto">
+          <thead><tr><th>Dificultad del trueque</th><th>Función del dinero que la resuelve</th></tr></thead>
+          <tbody>
+            <tr><td>Lleva tiempo encontrar con quién intercambiar, y cuesta asignar los roles de forma unívoca</td><td><b>Medio de cambio</b></td></tr>
+            <tr><td>Los bienes pueden perder poder de compra mientras se espera</td><td><b>Reserva de valor</b></td></tr>
+            <tr><td>No hay una unidad común para expresar el valor</td><td><b>Unidad de cuenta</b></td></tr>
+          </tbody>
+        </table>
+        <p>La cuarta surgió después, cuando al dinero se le encontró un nuevo uso. La vamos a ver en la Parte E, junto con el problema que resuelve.</p>
+        <p>En la vida cotidiana, el dinero cumple todas sus funciones a la vez. Acá vamos a verlas de a una, en situaciones sencillas, para poder detenernos en cada una sin perder el hilo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">D.2</span>
       <h2>El dinero como medio de cambio</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">La sociedad encontró una respuesta a ese problema y la llamó <b>dinero</b>.</p>
-        <p>El dinero es, ante todo, un <b>medio de cambio</b>: agiliza el proceso de intercambio evitando que haga falta la doble coincidencia de deseos entre prestamista y prestatario. En una economía de mercado, el dinero es un bien que todos los agentes económicos aceptan para concretar una transacción &mdash;y esa aceptación generalizada es, justamente, lo que lo vuelve útil.</p>
+        <p>En el trueque, el intercambio depende de una doble coincidencia de necesidades: cada parte tiene que necesitar lo que la otra ofrece. El dinero resuelve esa dificultad. En cada época, algún bien ocupó ese rol y pasó a ser de aceptación generalizada para el intercambio: cada persona lo acepta porque sabe que las demás también lo van a aceptar. A esta función la llamamos <b>medio de cambio</b>.</p>
+        <h3>De un único intercambio con el trueque a dos intercambios con el dinero</h3>
+        <p>Volvamos a los tomates y la herramienta. Con el trueque había un único intercambio; con el dinero, pasa a haber dos.</p>
+        <p><b>Primer intercambio.</b> Buscás a alguien que necesite tomates, aunque no tenga ninguna herramienta para ofrecer. Entregás tomates y recibís dinero.</p>
+        <p><b>Segundo intercambio.</b> Buscás a alguien que ofrezca la herramienta, aunque no necesite tomates. Entregás dinero y recibís la herramienta.</p>
+        <p><b>Los dos intercambios tienen un elemento en común, el dinero, y ese elemento es de aceptación generalizada.</b> Por eso ya no hace falta la doble coincidencia de necesidades: quien ofrece la herramienta no necesita tus tomates, pero acepta tu dinero, porque sabe que va a poder usarlo en otros intercambios.</p>
+        <p>¿No es más trabajo hacer dos intercambios que uno? Más pasos no siempre significan más esfuerzo. Para llegar al otro lado de una montaña, suele ser más rápido rodearla por un camino llano, aunque la distancia sea mayor, que escalarla.</p>
+        <p>Con el dinero pasa lo mismo. El trueque es un solo paso, pero puede llevar mucho tiempo encontrar a la persona indicada. Los dos intercambios con dinero son más pasos, pero cada uno es más fácil de concretar, y lo que necesitás lo conseguís antes.</p>
+        <h3>Un único rol para cada parte</h3>
+        <p>Pasar de un único intercambio a dos tiene otra consecuencia. En cada intercambio, solo una de las partes entrega dinero, y eso permite asignar los roles de forma unívoca: por usos y costumbres, es comprador quien entrega el dinero y es vendedor quien lo recibe. En el primero sos vendedor de los tomates; en el segundo, comprador de la herramienta. En el trueque, en cambio, eras comprador y vendedor en simultáneo.</p>
+        <div class="callout">Lo que vimos con los tomates y la herramienta vale para toda transacción en la que interviene el dinero: <b>los roles se asignan de forma unívoca, uno solo a cada parte.</b></div>
+        <p>El trueque, de todos modos, no desapareció. Imaginá que a un amigo le gusta un mueble tuyo y le proponés: «Te lo cambio por pintarme el garage». Si acepta, no hay dinero de por medio, y cada uno vuelve a ser comprador y vendedor a la vez: vos vendés el mueble y comprás el servicio de pintura; tu amigo vende ese servicio y compra el mueble.</p>
+        <p>Estamos tan acostumbrados al dinero que su impacto nos pasa inadvertido. Cada vez que decimos «compré» o «vendí», usamos una distinción que en el trueque no podíamos hacer. Y no es lo único que cambió: cobramos un sueldo sin que quien nos paga tenga que ofrecernos justo lo que necesitamos, comparamos el precio de cosas que no se parecen en nada y trabajamos hoy para comprar algo dentro de unos meses.</p>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">D.2</span>
+      <span class="num">D.3</span>
       <h2>El dinero como reserva de valor</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Además de agilizar el intercambio, el dinero cumple una segunda función: es <b>reserva de valor</b>. Permite mantener el poder de compra a lo largo del tiempo &mdash;guardar hoy algo que vas a poder usar mañana, sin que pierda (en principio) su capacidad de comprar bienes y servicios.</p>
-        <p class="soft">Guardate estas dos funciones &mdash;medio de cambio y reserva de valor&mdash; porque van a reaparecer, de una u otra forma, en toda la materia: cada vez que hablemos de un capital financiero, vamos a estar hablando de dinero cumpliendo alguna de estas dos funciones.</p>
+        <p>Para un agricultor que cosecha tomates, no es sensato guardarlos para intercambiarlos más adelante: con el transcurso del tiempo se van degradando y, con ellos, se va diluyendo su poder de compra.</p>
+        <p>La herramienta dinero tiene como función evitar esa pérdida. Con su existencia, el agricultor puede vender los tomates hoy y comprar otro bien o servicio en el futuro, cuando esté disponible o cuando lo necesite.</p>
+        <p>A esta función la llamamos <b>reserva de valor</b>: permite trasladar poder de compra de un momento a otro sin que se reduzca por el mero paso del tiempo. Gracias a ella, vender y comprar pueden separarse en el tiempo.</p>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">D.3</span>
-      <h2>El dinero y el bien que lo representa no son lo mismo</h2>
+      <span class="num">D.4</span>
+      <h2>El dinero como unidad de cuenta</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Hay una distinción importante que conviene aclarar: el <b>dinero</b> no es lo mismo que el <b>bien o activo que ocupa el rol de dinero</b>. El dinero, como institución, siempre va a existir en una economía de mercado; pero el bien concreto que cumple ese rol puede cambiar con el tiempo.</p>
-        <div class="bridge-block">
-          <h4>Una analogía para fijar la idea</h4>
-          <p>Pensá en Spider-Man. El <b>personaje</b> siempre es Spider-Man, sin importar quién lo interprete &mdash;pero a lo largo de los años, varios <b>actores</b> distintos ocuparon ese rol: Tobey Maguire, Andrew Garfield, Tom Holland. El personaje no cambió; lo que cambió fue quién lo representaba en cada momento. De la misma forma, el dinero (el &laquo;personaje&raquo;) siempre existe en una economía de mercado, mientras que el bien que ocupa ese rol (el &laquo;actor&raquo;: ganado, metales preciosos, papel moneda) fue cambiando a lo largo de la historia.</p>
-        </div>
-        <p class="soft">A lo largo de la historia, los bienes que ocuparon el rol de dinero fueron cambiando: primero el ganado, luego los metales preciosos, y en la actualidad el dinero fiduciario (papel moneda). El cambio ocurre, típicamente, cuando el bien deja de cumplir bien alguna de las dos funciones básicas del dinero &mdash;medio de cambio o reserva de valor.</p>
+        <p>Para medir el tiempo usamos la hora. Una hora dura lo mismo para todos, aunque para un mismo examen a un alumno le parezca mucho y a otro, poco. Esa apreciación es <b>subjetiva</b>, y no entra en conflicto con la unidad de medida, que es <b>objetiva</b>. Al contrario: podemos opinar si es mucho o poco porque los dos hablamos de la misma referencia temporal: una hora.</p>
+        <p>Con el valor de las cosas pasa lo mismo. Que una herramienta cueste $10.000 es un dato igual para todos; que resulte cara o barata depende de cada persona. En el trueque faltaba esa unidad común. El dinero la aporta, y a esta función la llamamos <b>unidad de cuenta</b>. El <b>precio</b> de un bien o servicio es su valor expresado en esa unidad. Por eso el dinero no tiene precio: es la unidad en la que se expresan los precios de todo lo demás. En Argentina, la unidad es el peso, la moneda de curso legal.</p>
+        <p>En cálculo financiero, la moneda en la que se pacta una operación financiera es la unidad de medida con la que se construyen muchas variables financieras. Cuando digamos que un capital es de $100, el número informa la cantidad y el signo $ informa la unidad: pesos.</p>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">D.4</span>
+      <span class="num">D.5</span>
+      <h2>El dinero y el activo que ocupa su rol</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>El dinero es una <b>institución</b>: una herramienta que la sociedad creó para intercambiar, trasladar poder de compra en el tiempo y expresar el valor. Es un invento de la humanidad, no una creación de la naturaleza. El oro existe en la naturaleza, pero nada en él lo convierte en dinero: ocupó ese rol porque la sociedad así lo decidió, al reconocer que servía para resolver las dificultades del trueque. Esas decisiones se toman de distintas maneras: a veces surgen de los usos y costumbres; otras, de una ley, como ocurre con la moneda de curso legal.</p>
+        <p>Es probable que en la mayoría de los textos académicos, en lugar de <b>herramienta</b>, encuentres el término <b>instrumento</b>. Acá elegimos la palabra que usaría un albañil o un mecánico. El concepto es el mismo, algo creado para cumplir una función, y mientras el concepto no cambie, hay lugar para elegir cómo nombrarlo.</p>
+        <div class="example-card">
+          <h4>Una analogía para fijar la idea</h4>
+          <p>Pensá en Spider-Man. El <b>personaje</b> siempre es Spider-Man, sin importar quién lo interprete, pero a lo largo de los años varios <b>actores</b> distintos ocuparon ese rol: Tobey Maguire, Andrew Garfield, Tom Holland. El personaje no cambió; lo que cambió fue quién lo representaba en cada momento. De la misma forma, el dinero es el personaje, y el activo que ocupa su rol es el actor. A lo largo de la historia lo ocuparon, por ejemplo, el ganado, los metales preciosos y el papel moneda.</p>
+        </div>
+        <p>En la actualidad, en Argentina, el activo que ocupa el rol de dinero es el peso. Contablemente se lo registra como <b>caja</b>. Usamos esta referencia solo para ubicarlo entre los activos que ya conocés, sin pretender la rigurosidad propia de la contabilidad como disciplina.</p>
+        <p>El dinero siempre cumple sus funciones, porque son esas funciones las que definen el rol. Entonces, ¿quién puede incumplirlas? Pensá en otra herramienta, los anteojos recetados: su función es corregir un problema de visión. Si con el tiempo la graduación de los cristales ya no es la adecuada para esa persona, no decimos que la herramienta anteojos dejó de cumplir su función: decimos que hay que cambiar <b>esos</b> cristales. Con la herramienta dinero pasa lo mismo: quien puede incumplir las funciones es el activo que ocupa el rol.</p>
+        <p>Un incumplimiento leve o pasajero no alcanza para reemplazarlo, como no cambiamos los cristales por una diferencia mínima de graduación. Distinto es el caso de una pérdida de poder de compra considerable y sostenida en el tiempo, como la que producen los procesos inflacionarios más intensos. Ahí el activo deja de ser reserva de valor y, con ello, también deja de cumplir como medio de cambio: nadie quiere recibir hoy algo con lo que mañana va a poder comprar mucho menos. Entonces la sociedad decide que otro activo, que sí cumple esas funciones, pase a ocupar el rol.</p>
+        <p>Comparemos dos casos. En Estados Unidos los precios también aumentan, pero en general lo hacen de forma leve, y el dólar sigue ocupando el rol de dinero desde hace más de dos siglos. En Argentina, los procesos inflacionarios fueron mucho más intensos, y desde 1970 la moneda cambió cuatro veces: del peso moneda nacional al peso ley, de este al peso argentino, después al austral y, desde 1992, al peso actual. Cambiar de moneda no resuelve el problema por sí solo: si los precios siguen aumentando al mismo ritmo, la nueva moneda también pierde poder de compra.</p>
+        <p>En la vida cotidiana usamos los términos «dinero» y «pesos» de forma indistinta: decimos «presté dinero y me devuelven dinero». Formalmente, lo que se presta y se devuelve son pesos, el activo que hoy ocupa ese rol. También escuchamos que «el dinero pierde valor», cuando lo que pierde poder de compra es el peso. En este material no vamos a evitar el lenguaje coloquial: es el que usamos en la vida cotidiana y no impide ser precisos. Cuando importe la diferencia entre el rol y el activo que lo ocupa, vamos a dejar de usar «dinero» y «pesos» como sinónimos. Por ejemplo, un capital se mide en pesos, no en dinero.</p>
+        <div class="llevamos"><span class="k">Lo que nos llevamos</span>
+          <p>El dinero es un rol, y sus funciones no cambian ni se incumplen. Quien puede incumplirlas, de forma leve o considerable, es el activo que ocupa ese rol. Cuando el incumplimiento es considerable y se sostiene en el tiempo, la sociedad lo reemplaza por otro activo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">D.6</span>
+      <h2>Las características deseables del activo</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>La sociedad creó el dinero para resolver las dificultades del trueque. No tendría sentido, entonces, que eligiera para ese rol un activo que genere otras dificultades en su lugar. Por eso cabe preguntarse: ¿qué características debería tener?</p>
+        <table class="data texto">
+          <thead><tr><th>Característica deseable</th><th>Dificultad que evita</th></tr></thead>
+          <tbody>
+            <tr><td><b>Durable</b></td><td>Los tomates se degradan. Se los puede congelar, pero mantenerlos congelados tiene un costo</td></tr>
+            <tr><td><b>Divisible</b></td><td>Quien paga con ganado tendría que juntar compras hasta alcanzar el valor de un animal entero. Si quisiera pagar solo con una parte, habría que matarlo, y el resto se degradaría y perdería poder de compra</td></tr>
+            <tr><td><b>Homogéneo</b></td><td>Aun si se divide el animal, un kilo de hígado no vale lo mismo que un kilo de lomo</td></tr>
+            <tr><td><b>Fácil de trasladar</b></td><td>Con ladrillos, una compra grande exigiría camiones. Según la distancia, trasladarlos podría costar más de lo que valen los propios ladrillos</td></tr>
+            <tr><td><b>Escaso</b></td><td>El aire está al alcance de todos: nadie lo produce ni es su dueño, así que nadie entregaría algo a cambio. Distinto es el oxígeno medicinal, que alguien produce y suministra</td></tr>
+          </tbody>
+        </table>
+        <p>Ningún activo las reúne todas por completo. Por eso sirven como referencia: entre los distintos candidatos, la sociedad elige el que en conjunto más se acerca a ellas.</p>
+        <p>A veces, la sociedad encuentra cómo resolver lo que falta. Dos monedas de oro de igual aspecto podían tener distinta calidad o distinto peso, y lo resolvió certificándolos: así, quien las recibía no tenía que comprobarlos en cada intercambio.</p>
+        <p>Conviene no confundir las características deseables con las funciones. Las <b>funciones</b> responden a la pregunta <b>¿para qué sirve el dinero?</b>: pertenecen al rol y no cambian. Las <b>características deseables</b> responden a la pregunta <b>¿cómo debe ser el activo que ocupa ese rol?</b>, y cada activo las reúne en mayor o menor medida.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">D.7</span>
       <h2>Dos categorías de dinero: mercancía y fiduciario</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Según qué bien ocupe el rol de dinero, podemos distinguir dos categorías.</p>
-        <div class="notation-compare">
-          <div class="notation-col">
-            <span class="notation-tag">Dinero mercancía</span>
-            Por ejemplo, monedas de oro. Si deja de operar como dinero, todavía conserva valor &mdash;porque mantiene su valor como mercancía.
-          </div>
-          <div class="notation-col">
-            <span class="notation-tag">Dinero fiduciario</span>
-            Por ejemplo, el peso en Argentina. Si deja de operar como dinero, pierde prácticamente todo su valor &mdash;su valor como mercancía (papel impreso) es casi nulo.
-          </div>
+        <p>Según qué activo ocupe el rol de dinero, podemos distinguir dos categorías.</p>
+        <div class="ejemplos-ley">
+          <div class="ej"><b>Dinero mercancía</b><p>Por ejemplo, monedas de oro. Si dejan de operar como dinero, todavía conservan su valor como mercancía.</p></div>
+          <div class="ej"><b>Dinero fiduciario</b><p>Por ejemplo, el peso en Argentina. Si deja de operar como dinero, pierde prácticamente todo su valor, porque como mercancía es solo papel impreso.</p></div>
         </div>
-        <p class="soft">Por eso, con el dinero fiduciario, la totalidad del valor que le asignamos radica pura y exclusivamente en la <b>confianza</b> que la sociedad deposita en él.</p>
+        <p>Por eso, con el dinero fiduciario, el valor que le asignamos se apoya en la <b>confianza</b> que la sociedad deposita en él.</p>
+        <details class="profundiza">
+          <summary>¿El dólar y las criptomonedas son dinero?</summary>
+          <div class="profundiza-cuerpo">
+            <p>En la vida cotidiana se los suele llamar así. Veámoslo con lo que ya sabemos: el activo que ocupa el rol de dinero es de aceptación generalizada, y quien lo entrega es el comprador.</p>
+            <p><b>El dólar.</b> La respuesta depende del abordaje:</p>
+            <ul style="font-size:.9rem">
+              <li><b>Formalmente, no.</b> La moneda de curso legal en Argentina es el peso. Cuando vas al banco y entregás pesos para recibir dólares, hacés una compra: el dólar tiene un precio en pesos, que puede cambiar de un día a otro. En cambio, si en ese mismo banco cambiás pesos por pesos de otra denominación, recibís exactamente la misma cantidad que entregaste. No hay precio, y por eso tampoco hay compra ni venta.</li>
+              <li><b>Operativamente, en algunas operaciones, sí.</b> Argentina es una economía <b>bimonetaria</b>: las operaciones cotidianas se hacen en pesos, y las de gran importe, como la compraventa de inmuebles, generalmente en dólares. En ellas, el dólar se usa para pagar y también para expresar el precio.</li>
+            </ul>
+            <p><b>Una criptomoneda.</b> También se compra con pesos, y cada vendedor decide si la acepta o no. Quien la recibe no tiene garantía de que los demás la acepten después. Hoy, en Argentina, no es dinero en ninguno de los dos abordajes: no es moneda de curso legal ni es de aceptación generalizada.</p>
+            <div class="llevamos"><span class="k">Lo que nos llevamos</span>
+              <p>Antes de responder una pregunta, conviene aclarar desde qué abordaje se la responde. Dos personas pueden afirmar cosas opuestas y tener razón las dos, si una habla desde lo <b>formal</b> y la otra, desde lo <b>operativo</b>. El error es mezclarlos sin avisar.</p>
+            </div>
+          </div>
+        </details>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">D.5</span>
-      <h2>El dinero como activo: liquidez, atesoramiento e inversión</h2>
+      <span class="num">D.8</span>
+      <h2>La liquidez del activo</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Desde el punto de vista económico, el dinero fiduciario se considera el <b>activo más líquido</b> de todos, y también un <b>activo o capital financiero</b>.</p>
-        <p>La liquidez combina dos elementos: la <b>rapidez</b> con la que un activo permite concretar una transacción, y el <b>costo</b> de concretarla. El dinero es el activo más líquido porque permite transacciones casi inmediatas, con un costo de transacción prácticamente nulo.</p>
-        <p class="soft">Quien posee dinero tiene libre disponibilidad sobre él: puede usarlo para consumir, o puede ahorrarlo. Y dentro del ahorro hay, a su vez, dos caminos posibles &mdash;guardar el dinero sin que crezca (atesoramiento: guardar $100 hoy y tener exactamente $100 mañana), o invertirlo, con la expectativa de que esa magnitud aumente con el tiempo (prestar $100 hoy y recibir más de $100 en el futuro). Ese segundo camino &mdash;invertir, prestar&mdash; es la puerta de entrada al resto de este recorrido.</p>
+        <p>En contabilidad ya usaste la <b>liquidez</b> como criterio para ordenar los rubros del activo, de mayor a menor. Tomemos tres, a modo de ejemplo:</p>
+        <ol>
+          <li>Caja y bancos</li>
+          <li>Mercaderías</li>
+          <li>Inmuebles</li>
+        </ol>
+        <p>¿Qué hay detrás de ese orden? Imaginá que tenés una fábrica de tomates en lata y querés comprar un automóvil 0 km que cuesta, por todo concepto, $100.000.000.</p>
+        <p><b>Si vas a la concesionaria con $100.000.000 en efectivo,</b> la compra se concreta en el momento.</p>
+        <p><b>Si vas con latas de tomates por ese mismo valor,</b> el vendedor te va a decir que solo aceptan efectivo. Primero tenés que transformar mercaderías en dinero, y cuanto más rápido quieras hacerlo, mayor va a ser el descuento que tengas que ofrecerles a tus clientes. Supongamos que, para reunir los $100.000.000, entregaste latas que a su precio normal valían $120.000.000. Recién entonces podés volver a la concesionaria y comprar el automóvil.</p>
+        <p>Esa diferencia es la liquidez. Es un <b>combo</b> de dos componentes, el <b>plazo</b> y el <b>costo</b> de concretar una transacción, inseparables como los dos lados de una moneda. De todos los rubros del activo, caja y bancos es el que permite concretarla en el menor plazo y con el menor costo. Por eso, el activo que ocupa el rol de dinero es el <b>más líquido</b> de todos.</p>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte E</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">De guardar dinero a prestarlo: nace el crédito</h2>
+  <div class="parte">
+    <p class="eyebrow">Parte E</p>
+    <h2>El crédito como solución a la falta transitoria de poder de compra</h2>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">E.1</span>
       <h2>La necesidad de anticipar poder de compra</h2>
@@ -1596,69 +608,53 @@ window.MathJax = {
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">En una economía de mercado, las personas necesitan recursos para consumir o para emprender proyectos de inversión. Pero muchas veces esos recursos no están disponibles en el momento en que se necesitan &mdash;están disponibles recién en el futuro.</p>
-        <p>Como sociedad, podemos evitar esa postergación si otras personas, que sí tienen un excedente de recursos hoy, se los anticipan a quienes los necesitan. A ese servicio de anticipación lo llamamos <b>crédito</b> o <b>financiamiento</b>.</p>
-        <p class="soft">Ese servicio no es gratuito: debe restituirse, y además debe retribuirse. Genera derechos y obligaciones contractuales entre las partes &mdash;lo que, en esta materia, vamos a llamar una <b>operación financiera en un contexto de certeza</b>.</p>
+        <p>El dinero resolvió las dificultades del trueque. Pero para comprar algo <b>no solo hay que querer, sino también poder</b>: para comprar hoy, hay que tener dinero hoy. ¿Qué pasa cuando una necesidad es de hoy y el dinero va a estar disponible recién en el futuro?</p>
+        <p>Le pasa al agricultor que ya sembró, necesita una herramienta ahora y va a cosechar dentro de tres meses. Hoy le falta poder de compra; cuando venda la cosecha, lo va a tener. El problema desaparece con el tiempo, pero vuelve en cada siembra. Y le pasa a quien se le rompe la heladera a mitad de mes y cobra el sueldo a principios del siguiente. El bien existe y hay quien lo venda, pero hoy el intercambio no se efectiviza. Habrá que esperar, y recién en ese momento se verá si querer y poder coinciden. Algunas necesidades admiten esa espera. Otras, como un tratamiento médico, no.</p>
+        <p>¿Y si quien vende la herramienta la entrega hoy y cobra dentro de tres meses? El agricultor resolvería su necesidad ahora, pero el vendedor también puede tener necesidades que atender hoy. A ninguno de los dos le da lo mismo hoy que en el futuro.</p>
+        <p>Otra vez hay un problema, y otra vez la sociedad creó una herramienta para resolverlo, una que permite anticipar poder de compra: el <b>crédito</b> o <b>financiamiento</b>. Quien hoy tiene poder de compra que no necesita utilizar por un tiempo puede anticipárselo a quien sí lo necesita. Prestar es una opción, nunca una obligación.</p>
+        <p>¿Y con qué se lo anticipa? Podría ser con bienes, pero volverían las dificultades del trueque: habría que encontrar a alguien que tenga justo lo que necesitamos y que acepte recibir más adelante lo que vamos a tener. El dinero ya había resuelto esas dificultades. No hizo falta crear algo nuevo, sino darle un nuevo uso a una herramienta que ya existía: acordar hoy lo que se va a pagar en el futuro. A esta función la llamamos <b>patrón de pagos diferidos</b>.</p>
+        <p>El crédito se pacta en el activo que ocupa el rol de dinero en el momento en que se otorga.</p>
+        <p>Antes de otorgar un préstamo, un banco toma recaudos para que la contraparte cumpla lo acordado en tiempo y forma. Pueden consistir, por ejemplo, en pedir un recibo de sueldo y la antigüedad en el empleo, o un bien en garantía.</p>
+        <p>En la realidad hay casos más complejos. Por ejemplo, un residente en Argentina puede financiar en el exterior, y en moneda extranjera, la compra de un producto. En este material trabajaremos con una <b>única moneda</b>, la de curso legal, que en Argentina es el <b>peso</b>. Simplificar no es negar esas complejidades, sino empezar por las ideas de base, para que después resulte más fácil incorporarlas.</p>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">E.2</span>
-      <h2>Qué es, en definitiva, una operación financiera</h2>
+      <h2>¿Cuándo hay una transacción financiera?</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Existen infinitas variantes de operaciones financieras, pero todas comparten algo: brindan un servicio de financiamiento o crédito.</p>
-        <div class="callout">
-          <b>De forma simplificada, una operación financiera es el intercambio de capitales financieros entre dos tipos de agentes económicos.</b>
-        </div>
-        <p class="soft">Con esta definición, ya estamos en condiciones de entrar en el terreno propio de Cálculo Financiero: identificar los elementos que forman parte de toda operación financiera, sin importar cuál sea su forma particular.</p>
+        <p>Alguien te pide que le cambies un billete de $10.000 por cinco de $2.000. Los dos entregan dinero y los dos reciben dinero. ¿Hubo una transacción?</p>
+        <p>No. Cada uno tiene lo mismo que antes, solo que en billetes distintos. Ahora cambiemos un solo detalle: vos entregás los $10.000 hoy y la otra persona te entrega el dinero dentro de un mes. ¿Sigue siendo lo mismo?</p>
+        <p>Ya no. Durante ese mes, la otra persona dispone de un dinero que vos dejaste de tener disponible. Ese <b>desfasaje temporal</b> es lo que hace que exista una <b>transacción de tipo financiero</b>: las dos partes entregan dinero, y lo hacen en distintos momentos. Una transacción puede ser de bienes o de servicios, y esta es de un servicio: quien entrega el dinero primero le anticipa poder de compra a la otra parte. Es un <b>servicio financiero de anticipación de poder de compra</b>.</p>
+        <p>En el cambio de billetes, los dos importes son iguales porque se entregan en el mismo momento. Cuando hay un desfasaje temporal, ¿el importe que se devuelve será igual al que se entregó? Te invitamos a pensar la respuesta antes de llegar a F.4, donde retomamos esta pregunta.</p>
+        <details class="profundiza">
+          <summary>¿Y si las condiciones se fijan hoy, pero todo se entrega en el futuro?</summary>
+          <div class="profundiza-cuerpo">
+            <p>Pensemos en un productor que va a cosechar trigo dentro de tres meses. Hoy acuerda con un comprador la cantidad y el precio. Dentro de tres meses, el productor entrega el trigo y el comprador, el dinero. Las condiciones se fijan hoy y el intercambio se efectiviza en el futuro.</p>
+            <p>Si las partes acuerdan las cláusulas entre sí, se lo llama <b>contrato a plazo</b> (en inglés, <i>forward</i>). Si las cláusulas están estandarizadas y se negocia en un mercado organizado, se lo llama <b>contrato de futuros</b> (en inglés, <i>futures</i>).</p>
+            <p>¿Hay un crédito? No. Las dos partes esperan tres meses, pero ninguna cedió antes poder de compra: las dos entregas ocurren en simultáneo. En un crédito, en cambio, una de las partes entrega primero y espera para volver a disponer de poder de compra. <b>¿Del mismo que había cedido o de uno distinto?</b> Es la misma inquietud que planteamos antes, y la respuesta está en F.4.</p>
+          </div>
+        </details>
       </div>
     </div>
   </div>
-
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte F</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">Los elementos propios de toda operación financiera</h2>
-  </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">F.1</span>
-      <h2>Prestación y contraprestación</h2>
-      <span class="chev">+</span>
-    </button>
-    <div class="section-body">
-      <div class="section-body-inner">
-
-        <p class="plain-intro">Una operación financiera es, básicamente, una transacción &mdash;y como toda transacción, involucra una prestación y una contraprestación.</p>
-        <table class="data" style="margin:18px 0;">
-          <thead><tr><th>Clasificación</th><th>Variantes</th></tr></thead>
-          <tbody>
-            <tr><td>Según la cantidad de prestaciones</td><td>Única (un solo préstamo) o múltiple (varios préstamos)</td></tr>
-            <tr><td>Según la cantidad de contraprestaciones</td><td>Única (una sola devolución) o múltiple (varias devoluciones)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-block open" data-section>
-    <button class="section-toggle" data-toggle>
-      <span class="num">F.2</span>
+      <span class="num">E.3</span>
       <h2>Prestamista y prestatario</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Los dos tipos de agentes que intervienen en una operación financiera son el <b>prestamista</b> (quien otorga el préstamo, también llamado acreedor) y el <b>prestatario</b> (quien lo recibe, también llamado deudor).</p>
-        <table class="data" style="margin:18px 0;">
+        <p>Una transacción financiera es, ante todo, una transacción en la que interviene el dinero. Por lo tanto, también en ella cada parte tiene un único rol. Pero acá las dos partes entregan dinero, así que ya no alcanza con mirar quién lo entrega: hay que mirar <b>cuándo</b> lo entrega. Es <b>prestamista</b> (también llamado acreedor) quien lo entrega primero y es <b>prestatario</b> (también llamado deudor) quien lo entrega después.</p>
+        <p>¿Por qué alguien estaría dispuesto a entregar su dinero primero? Pensemos en una persona que tiene un <b>excedente de liquidez</b>, es decir, dinero que no piensa necesitar por un tiempo. Tiene dos alternativas: <b>atesorarlo</b>, que es guardarlo sin que crezca ($100 hoy siguen siendo $100 mañana), o <b>invertirlo</b>, con la expectativa de que crezca con el tiempo. Elegir una u otra es, en gran parte, una preferencia de cada uno. Una de las formas de invertir es brindar un servicio financiero, y quien lo hace ocupa el rol de prestamista.</p>
+        <p>Prestamista y prestatario son roles, como el dinero: lo que importa no es quién los ocupa, sino qué hace en esa transacción. Un banco es prestatario cuando recibe un depósito a plazo fijo y es prestamista cuando otorga un préstamo.</p>
+        <p>Cada rol puede estar ocupado por una o por varias personas:</p>
+        <table class="data texto">
           <thead><tr><th>Clasificación</th><th>Variantes</th></tr></thead>
           <tbody>
             <tr><td>Según la cantidad de prestamistas</td><td>Único acreedor o múltiples acreedores</td></tr>
@@ -1668,25 +664,106 @@ window.MathJax = {
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">F.3</span>
-      <h2>El desfasaje temporal</h2>
+      <span class="num">E.4</span>
+      <h2>El recorrido, del trueque al crédito</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">No tendría sentido que el prestamista le anticipe poder de compra al prestatario y, en ese mismo instante, el prestatario devuelva la totalidad de lo adeudado.</p>
-        <div class="callout">
-          <b>Por eso, en toda operación financiera existe un desfasaje temporal entre la prestación y la contraprestación.</b>
+        <p>Para saber qué <b>tipo de transacción</b> tenemos delante y qué rol cumple cada parte, alcanza con preguntarse quién entrega dinero y, si lo entregan las dos, cuándo lo hace cada una:</p>
+        <table class="data texto">
+          <thead><tr><th>¿Quién entrega dinero?</th><th>Tipo de transacción</th><th>Roles</th></tr></thead>
+          <tbody>
+            <tr><td>Ninguna de las partes</td><td>Trueque</td><td>Cada parte es comprador y vendedor a la vez</td></tr>
+            <tr><td>Solo una</td><td>Comercial</td><td>Comprador y vendedor</td></tr>
+            <tr><td>Las dos, en distintos momentos</td><td>Financiera</td><td>Prestamista y prestatario</td></tr>
+          </tbody>
+        </table>
+        <div class="llevamos"><span class="k">Lo que nos llevamos</span>
+          <p>El dinero permite asignar los roles de forma unívoca. Cuando las dos partes lo entregan, la existencia de un <b>desfasaje temporal</b> permite identificar quién es el prestamista y quién, el prestatario.</p>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="parte">
+    <p class="eyebrow">Parte F</p>
+    <h2>Los elementos propios de toda operación financiera</h2>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">F.1</span>
+      <h2>Prestación y contraprestación</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>Una operación financiera es una transacción y, como toda transacción, involucra una <b>prestación</b> y una <b>contraprestación</b>. La prestación está a cargo del prestamista, que entrega el dinero primero; la contraprestación, a cargo del prestatario, que lo entrega después. En una operación financiera, la prestación y la contraprestación nunca son simultáneas. Ese desfasaje temporal es lo que la distingue, por ejemplo, de un trueque o de una compraventa de contado, donde cada parte entrega y recibe en el mismo momento.</p>
+        <p>El prestamista adquiere el derecho a recibir la contraprestación en el momento pactado, y el prestatario asume la obligación de entregarla. Por eso la operación genera derechos y obligaciones contractuales entre las partes.</p>
+        <table class="data texto">
+          <thead><tr><th>Clasificación</th><th>Variantes</th></tr></thead>
+          <tbody>
+            <tr><td>Según la cantidad de prestaciones</td><td>Única (un solo préstamo) o múltiple (varios préstamos)</td></tr>
+            <tr><td>Según la cantidad de contraprestaciones</td><td>Única (una sola devolución) o múltiple (varias devoluciones)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">F.2</span>
+      <h2>El capital financiero: magnitud y momento</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>Hasta acá dijimos que en una transacción financiera se intercambia dinero en momentos distintos. La disciplina tiene un término que reúne esas dos ideas, el dinero y el momento en que está disponible: <b>capital financiero</b>. Con él podemos decir lo mismo de una forma más breve: en una transacción financiera se intercambian capitales financieros.</p>
+        <p>Un capital financiero es una variable con dos dimensiones: una <b>magnitud</b>, es decir, un importe medido en la moneda en que se pactó la operación, y el <b>momento</b> en que ese importe está disponible. Como ocurre con la liquidez, es un combo: las dos dimensiones son inseparables. La notación <i>C<sub>t</sub></i> da cuenta de un capital de determinada magnitud, disponible en el momento <i>t</i>.</p>
+        <div class="example-card">
+          <span class="ex-tag">Ejemplo</span>
+          <h4>Un mismo billete, dos momentos y los mismos precios</h4>
+          <p>Imaginá un billete de $10.000 disponible hoy en tu billetera, o ese mismo billete disponible recién dentro de un año. En los dos momentos, los precios de todos los bienes y servicios del mercado son los mismos, así que con él podés comprar lo mismo. ¿Te da igual una situación que la otra?</p>
+          <p>Lo más probable es que no: si lo tenés disponible hoy, podés usarlo cuando lo necesites; en el otro caso, tenés que esperar un año. La magnitud es la misma, pero el momento es distinto, y por eso son dos capitales financieros <b>diferentes</b>: C<sub>0</sub> = $10.000 y C<sub>1</sub> = $10.000.</p>
+        </div>
+        <p>Para que se trate del mismo capital financiero, tienen que coincidir las dos dimensiones:</p>
+        <table class="data texto">
+          <thead><tr><th>Importe</th><th>Momento</th><th>¿Es el mismo capital financiero?</th></tr></thead>
+          <tbody>
+            <tr><td>El mismo</td><td>Distinto</td><td>No</td></tr>
+            <tr><td>Distinto</td><td>El mismo</td><td>No</td></tr>
+            <tr><td>El mismo</td><td>El mismo</td><td>Sí</td></tr>
+          </tbody>
+        </table>
+        <p>Ahora se entiende mejor por qué cambiar un billete de $10.000 por cinco de $2.000 no era una transacción: el importe y el momento son los mismos, así que cada parte entrega y recibe <b>el mismo capital financiero</b>. En una operación financiera, en cambio, los capitales que se intercambian son distintos.</p>
+        <p>Con este concepto podemos definir formalmente lo que veníamos llamando transacción financiera:</p>
+        <div class="callout"><b>Una operación financiera es el intercambio de capitales financieros entre un prestamista y un prestatario.</b></div>
+        <p>Existen infinitas variantes de operaciones financieras, pero todas comparten algo: brindan un servicio de financiamiento o crédito.</p>
+        <p>Si leíste <i>Como en el tenis</i>, el capital financiero ya te resulta conocido: es el mismo concepto que se presenta en la sección A.8. Allá lo viste desde su tratamiento matemático; acá, desde su origen económico.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">F.3</span>
+      <h2>Los supuestos con los que vamos a trabajar</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>Para concentrarnos en las ideas de base, partimos de una operación sencilla, que cumple tres supuestos. Dos ya aparecieron en este recorrido; el primero es nuevo:</p>
+        <ul>
+          <li><b>Contexto de certeza:</b> la magnitud de los capitales y el momento en que van a estar disponibles se fijan en un contrato y, tomados los recaudos del caso, suponemos que se va a cumplir.</li>
+          <li><b>Precios constantes:</b> todos los precios se mantienen durante la operación. Así, la relación de intercambio entre los bienes y servicios es siempre la misma, y con $100 se puede comprar al final lo mismo que al inicio.</li>
+          <li><b>Única moneda:</b> la prestación y la contraprestación se pactan en la misma moneda.</li>
+        </ul>
+        <p>Los tres forman parte de los ocho supuestos simplificadores de <i>Como en el tenis</i> (G.6).</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">F.4</span>
       <h2>La onerosidad: por qué el préstamo tiene un precio</h2>
@@ -1694,76 +771,84 @@ window.MathJax = {
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Al otorgar o anticipar poder de compra, el prestamista le está brindando un servicio al prestatario &mdash;y todo servicio, en principio, tiene derecho a una retribución. Según el régimen financiero aplicado, esa retribución se llama <b>interés</b> o <b>descuento</b>.</p>
-        <p>La retribución mínima que exige el prestamista está asociada a sus expectativas de incrementar su poder de compra en términos reales. Para fijarla, toma en cuenta varios factores:</p>
-        <ul>
-          <li>El <b>riesgo</b> asociado al incumplimiento &mdash;ya sea en la magnitud de la devolución o en el plazo de restitución.</li>
-          <li>La <b>retribución real esperada</b>, influenciada a su vez por las expectativas sobre la fluctuación futura de precios (inflación o deflación esperada).</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-block open" data-section>
-    <button class="section-toggle" data-toggle>
-      <span class="num">F.5</span>
-      <h2>El contexto de riesgo que vamos a asumir en la materia</h2>
-      <span class="chev">+</span>
-    </button>
-    <div class="section-body">
-      <div class="section-body-inner">
-
-        <p class="plain-intro">Existen distintos tipos de riesgo en una operación financiera, asociados tanto a la magnitud de los flujos de fondos como al momento de su libre disponibilidad.</p>
-        <p class="soft">En la casi totalidad de este curso vamos a trabajar el caso más sencillo &mdash;de menor riesgo&mdash;, en el que tanto la magnitud de los flujos como el momento de su libre disponibilidad están preestablecidos en un contrato financiero, y partimos del supuesto de que ese compromiso se va a cumplir. Este es, precisamente, el &laquo;contexto de certeza&raquo; que ya mencionamos antes.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="section-block open" data-section>
-    <button class="section-toggle" data-toggle>
-      <span class="num">F.6</span>
-      <h2>El capital financiero: magnitud y momento</h2>
-      <span class="chev">+</span>
-    </button>
-    <div class="section-body">
-      <div class="section-body-inner">
-
-        <p class="plain-intro">Llegamos a un concepto que ya conocés, si leíste <i>&laquo;Como en el tenis&raquo;</i>: el <b>capital financiero</b>.</p>
-        <p>Un capital financiero es una variable con dos dimensiones: su <b>magnitud</b> (por ejemplo, $100) y el <b>momento</b> de su libre disponibilidad (por ejemplo, dentro de 1 mes). La notación <i>C<sub>t</sub></i> da cuenta de un capital con determinada magnitud, disponible en el momento <i>t</i>.</p>
+        <p>En C.1 vimos que una de las formas de acceder a lo que otros producen es el regalo. ¿En qué se diferencia de un préstamo? Lo regalado no se devuelve; lo prestado, sí. Si un amigo te regala un libro, pasa a ser tuyo. Si te lo presta, tenés que devolvérselo en el plazo y el lugar acordados.</p>
+        <p>Con el dinero ocurre lo mismo: si es prestado, hay que devolverlo. Pero, para evitar interpretaciones ambiguas, acá necesitamos hilar un poco más fino, porque un préstamo de dinero puede incluir o no un servicio financiero:</p>
+        <table class="data texto">
+          <thead><tr><th>Préstamo de dinero</th><th>Qué entrega el prestatario</th></tr></thead>
+          <tbody>
+            <tr><td>Sin servicio financiero incluido (por ejemplo, un préstamo de un familiar)</td><td><b>Solo</b> lo que le prestaron</td></tr>
+            <tr><td>Con servicio financiero incluido (por ejemplo, un préstamo de un banco)</td><td>Lo que le prestaron <b>más una retribución por el servicio financiero</b></td></tr>
+          </tbody>
+        </table>
+        <p>En cálculo financiero estudiamos el segundo. Como vimos en E.3, para el prestamista el servicio financiero es una forma de <b>inversión</b>. Por eso tiene siempre un <b>espíritu oneroso</b>: busca incrementar su poder de compra.</p>
+        <p>Buscar no es lo mismo que conseguir. En F.5 vamos a ver qué puede pasar cuando la realidad es más compleja que nuestros supuestos.</p>
+        <p>Ya podemos responder la pregunta que dejamos planteada en E.2: cuando hay un desfasaje temporal, ¿el importe que se devuelve será igual al que se entregó?</p>
+        <div class="callout"><b>No. En una operación financiera, el importe que se pacta devolver es siempre mayor que el que se entrega.</b></div>
+        <p>Supusimos que los precios son constantes, así que los $100 que se prestan hoy van a comprar lo mismo cuando se devuelvan. ¿Por qué, entonces, el prestamista recibe algo más que $100?</p>
+        <p>Porque <b>esperar tiene un costo</b>. Mientras espera la contraprestación, el prestamista posterga lo que podría hacer con su dinero, y no le da lo mismo disponer de él hoy que en el futuro. Por eso hay una retribución <b>mínima</b> por la que está dispuesto a esperar.</p>
+        <p>Al prestatario le pasa lo mismo, desde el otro lado: necesita el dinero hoy, y el préstamo le evita la espera. Por eso acepta pagar una retribución, hasta un <b>máximo</b>.</p>
+        <div class="callout">A esto nos referimos cuando hablamos del <b>valor del dinero en el tiempo</b>: el costo de esperar.</div>
+        <p>La retribución se puede analizar con distintos indicadores. Uno de ellos es su <b>precio</b> o, siendo más precisos, el precio del servicio financiero. Técnicamente, ese precio combina dos referencias: una <b>monetaria</b>, cuánto se retribuye por cada $100, y otra <b>temporal</b>, durante qué plazo. Por ejemplo, $10 por cada $100 durante un mes o, en su expresión más frecuente, <b>10% mensual</b>. A ese precio lo llamamos <b>tasa</b>.</p>
+        <p>Según el régimen financiero aplicado, la retribución se llama <b>interés</b> o <b>descuento</b>, y su precio, <b>tasa de interés</b> o <b>tasa de descuento</b>.</p>
         <div class="example-card">
           <span class="ex-tag">Ejemplo</span>
-          <h4>Dos alternativas frente a $100</h4>
-          <p>Un potencial prestamista puede: <b>no prestar</b> C<sub>0</sub> = $100 y disponer hoy de ese dinero para lo que desee; o <b>prestarlo</b> hoy y recibir en el futuro C<sub>1</sub> = $110, con libre disponibilidad de esos $110 recién en ese momento.</p>
+          <h4>Un préstamo de $500</h4>
+          <p>Un banco presta $500 por el plazo de un mes, a una tasa de interés del 10% mensual. ¿Cuánto es la retribución? Depende de qué indicador miremos:</p>
+        <table class="data texto">
+          <thead><tr><th>Indicador</th><th>Qué informa</th><th>En este préstamo</th></tr></thead>
+          <tbody>
+            <tr><td><b>Relativo:</b> la tasa de interés</td><td>La retribución por cada $100 y por cada mes</td><td>10% mensual, es decir, $10 por cada $100 por cada mes que dure el préstamo</td></tr>
+            <tr><td><b>Total:</b> el interés</td><td>La retribución de toda la operación</td><td>$50</td></tr>
+          </tbody>
+        </table>
+          <p>Los dos están relacionados. En $500 hay cinco veces $100, y por cada uno se retribuyen $10 por mes: en total, $50. En este préstamo, ese importe surge de multiplicar lo prestado por su precio y por el plazo.</p>
+          <p>Para hacer la cuenta, conviene expresar la tasa en <b>tanto por uno</b>. Decir 10% es decir 10 por cada 100, y 10 dividido 100 es 0,10:</p>
+          <p><b>$500 · 0,10 · 1 = $50</b></p>
+          <p>Al finalizar el mes, el prestatario entrega $550: los $500 que le prestaron más $50 por el servicio financiero.</p>
         </div>
-        <p class="soft">Esta doble dimensión &mdash;magnitud y momento&mdash; es exactamente la misma idea que ya viste formalizada, con más detalle, en la sección A.9 de <i>&laquo;Como en el tenis&raquo;</i>. No es casualidad: es el mismo concepto &mdash;allá lo viste desde su tratamiento matemático, y acá lo estás viendo desde su origen económico.</p>
       </div>
     </div>
   </div>
-
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
-      <span class="num">F.7</span>
+      <span class="num">F.5</span>
+      <h2>Qué pasa con la retribución cuando la realidad es más compleja</h2>
+      <span class="chev">+</span>
+    </button>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <p>En la realidad, los precios pueden aumentar y los contratos pueden no cumplirse. Si relajamos esos dos supuestos, la espera se vuelve más <b>riesgosa</b> para el prestamista, y por eso la retribución que pide es mayor.</p>
+        <h3>Si los precios aumentan</h3>
+        <p>Con precios constantes, el prestamista entrega $100 y recibe $110 un mes después: la tasa es del 10% mensual, y puede comprar un 10% más que al inicio.</p>
+        <p>Supongamos ahora que durante ese mes los precios aumentan un 5%. Lo que costaba $110 pasa a costar $115,50. Para poder comprar lo mismo que en el caso anterior, el prestamista tiene que recibir $115,50, es decir, la tasa tiene que ser del 15,5% mensual. No es del 15%, porque el aumento de precios alcanza a los $110 completos y no solo a los $100.</p>
+        <p>El servicio es el mismo: ceder la disponibilidad de $100 durante un mes. Lo que cambió es el poder de compra del peso, el activo en el que se pactó la operación, y por eso la tasa tiene que ser mayor.</p>
+        <p>En la práctica, la tasa se pacta al inicio, cuando todavía no se sabe cuánto van a aumentar los precios. Por eso, para tomar la decisión en el presente, se tienen en cuenta <b>estimaciones</b> sobre los elementos relevantes, como el aumento esperado de los precios.</p>
+        <h3>Si existe riesgo de incumplimiento</h3>
+        <p>El prestatario podría devolver lo pactado más tarde, devolver menos o no devolver nada. Cuanto mayor es ese riesgo, mayor tiende a ser la retribución que pide el prestamista.</p>
+      </div>
+    </div>
+  </div>
+  <div class="section-block" data-section>
+    <button class="section-toggle" data-toggle>
+      <span class="num">F.6</span>
       <h2>La efectivización de una operación financiera</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
-
-        <p class="plain-intro">Tanto el prestamista como el prestatario tienen, antes de negociar, un mínimo a recibir y un máximo a entregar que están dispuestos a aceptar.</p>
-        <div class="callout">
-          <b>Si ambas partes acuerdan una operación financiera, es porque esa operación cae dentro de los límites que cada una fijó de antemano.</b>
-        </div>
+        <p>Antes de negociar, cada parte tiene su límite. El prestamista tiene una retribución mínima por la que está dispuesto a esperar, y el prestatario, una máxima que está dispuesto a pagar para no hacerlo.</p>
+        <div class="callout"><b>La operación se concreta si la retribución pactada no es menor que la mínima que pide el prestamista ni mayor que la máxima que acepta pagar el prestatario.</b></div>
+        <p>Por ejemplo, si el prestamista pide al menos $8 por prestar $100 durante un mes y el prestatario acepta pagar hasta $12, una retribución de $10 les sirve a los dos. También cualquier otra entre $8 y $12. Que el valor acordado quede más cerca de un extremo o del otro depende del <b>poder de negociación</b> de cada uno: cuanto más cerca de $8, más conveniente es para el prestatario; cuanto más cerca de $12, para el prestamista.</p>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:0 0 44px;">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Parte G</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 0; color:var(--ink);">Hacia dónde apunta la materia</h2>
+  <div class="parte">
+    <p class="eyebrow">Parte G</p>
+    <h2>Hacia dónde apunta la materia</h2>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">G.1</span>
       <h2>El foco de la materia</h2>
@@ -1772,15 +857,21 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Ya tenés todos los elementos para entender, en una sola frase, en qué se concentra Cálculo Financiero.</p>
+        <p>Ya tenés todos los elementos para entender, en una sola frase, en qué se concentra Cálculo Financiero.</p>
         <div class="callout">
           <b>En Cálculo Financiero nos centramos, en mayor medida, en el análisis de alternativas financieras.</b>
         </div>
+        <p>El análisis puede hacerse en tres momentos:</p>
+        <ul>
+          <li><b>Antes de acordar la operación,</b> para decidir si conviene concretarla.</li>
+          <li><b>Durante la operación,</b> porque pueden aparecer nuevas alternativas. Por ejemplo, el prestatario puede preguntarse si le conviene cancelar el préstamo antes de tiempo o reemplazarlo por otro con mejores condiciones.</li>
+          <li><b>Una vez finalizada,</b> para confrontar las estimaciones con la realidad, que ya se conoce, y evaluar el resultado obtenido.</li>
+        </ul>
       </div>
     </div>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">G.2</span>
       <h2>Qué es una alternativa financiera</h2>
@@ -1789,12 +880,12 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Una alternativa financiera puede reconocerse como el combo &laquo;prestación y contraprestación&raquo;. Tanto la prestación como la contraprestación pueden ser únicas o múltiples &mdash;como ya vimos en la Parte F.</p>
+        <p>Una alternativa financiera puede reconocerse como el combo &laquo;prestación y contraprestación&raquo;. Como se indica en la tabla de F.1, tanto la prestación como la contraprestación pueden ser <b>únicas</b> o <b>múltiples</b>. Por ejemplo, un préstamo que se entrega en un solo pago y se devuelve en 12 cuotas mensuales tiene una única prestación y 12 contraprestaciones.</p>
       </div>
     </div>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">G.3</span>
       <h2>Analizar UNA alternativa financiera</h2>
@@ -1803,17 +894,17 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Analizar una alternativa financiera consiste en comparar la prestación con la contraprestación. De esa comparación se desprende, siempre, una de estas tres conclusiones &mdash;mutuamente excluyentes:</p>
+        <p>Analizar una alternativa financiera consiste en comparar la prestación con la contraprestación. De esa comparación se desprende, siempre, una de estas tres conclusiones &mdash;mutuamente excluyentes:</p>
         <ul>
           <li>Se prefiere la prestación a la contraprestación.</li>
           <li>Se prefiere la contraprestación a la prestación.</li>
-          <li>Ambas alternativas son indiferentes entre sí.</li>
+          <li>La prestación y la contraprestación son equivalentes.</li>
         </ul>
       </div>
     </div>
   </div>
 
-  <div class="section-block open" data-section>
+  <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">G.4</span>
       <h2>La aplicación del análisis: decidir si concretar una operación</h2>
@@ -1822,8 +913,8 @@ window.MathJax = {
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Este análisis se aplica de forma previa a la decisión de concretar o no una operación financiera &mdash;recordá que una operación financiera es, en definitiva, el intercambio de capitales financieros entre prestamista y prestatario, con el desfasaje temporal que ya vimos.</p>
-        <p>Para que la operación se concrete, ambas partes tienen que obtener, en el intercambio, algo que prefieran o que al menos les resulte indiferente respecto de lo que entregan.</p>
+        <p>Este análisis se aplica, en primer lugar, para decidir si concretar o no una operación financiera &mdash;recordá que una operación financiera es, en definitiva, el intercambio de capitales financieros entre prestamista y prestatario, con el desfasaje temporal que ya vimos.</p>
+        <p>Para que la operación se concrete, ambas partes tienen que obtener, en el intercambio, algo que prefieran o que, al menos, sea equivalente a lo que entregan.</p>
       </div>
     </div>
   </div>
@@ -1831,14 +922,14 @@ window.MathJax = {
   <div class="section-block" data-section>
     <button class="section-toggle" data-toggle>
       <span class="num">G.5</span>
-      <h2>Las cuatro variantes de operación financiera</h2>
+      <h2>Una forma de clasificar las operaciones financieras</h2>
       <span class="chev">+</span>
     </button>
     <div class="section-body">
       <div class="section-body-inner">
 
-        <p class="plain-intro">Por último, según la cantidad de prestaciones y contraprestaciones que contemple, toda operación financiera cae en uno de cuatro tipos.</p>
-        <table class="data" style="margin:18px 0;">
+        <p>La totalidad de las operaciones financieras se puede <b>segmentar</b> con distintos criterios. Ya vimos uno en E.3: la cantidad de acreedores y de deudores. Otro es la cantidad de prestaciones y de contraprestaciones, que da lugar a cuatro tipos:</p>
+        <table class="data texto">
           <thead><tr><th>Tipo</th><th>Prestaciones</th><th>Contraprestaciones</th></tr></thead>
           <tbody>
             <tr><td>1&ordm;</td><td>Una</td><td>Una</td></tr>
@@ -1847,19 +938,41 @@ window.MathJax = {
             <tr><td>4&ordm;</td><td>Múltiples</td><td>Múltiples</td></tr>
           </tbody>
         </table>
-        <p class="soft">Estas cuatro variantes van a reaparecer, con nombre y apellido, en cada uno de los regímenes financieros que vas a estudiar a continuación.</p>
+        <p>Los cinco regímenes financieros que vas a estudiar a continuación trabajan con la primera variante: una única prestación y una única contraprestación. Es la más sencilla, y a partir de ella se construyen las otras tres.</p>
       </div>
     </div>
   </div>
 
-  <div style="text-align:center; margin:64px 0 40px; padding-top:40px; border-top:2px solid var(--line-strong);">
-    <p style="font-family:var(--mono); font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); margin:0;">Para cerrar</p>
-    <h2 style="font-family:var(--serif); font-weight:600; font-size:1.7rem; margin:8px 0 20px; color:var(--ink);">Ya tenés el por qué. Ahora falta el cómo</h2>
-    <p style="max-width:60ch; margin:0 auto 24px; color:var(--ink);">Recorriste el camino completo: de la necesidad humana al consumo, de la producción a la necesidad de intercambio, del intercambio al dinero, y del dinero al crédito. Ya sabés por qué existen las operaciones financieras y qué elementos comparten todas ellas.</p>
-    <p style="max-width:60ch; margin:0 auto 24px; color:var(--ink-soft);">Lo que sigue es el desarrollo formal de esas operaciones: el <b>Régimen de Interés Simple (RIS)</b>, el <b>Régimen de Descuento Simple Bancario (RDSB)</b>, el <b>Régimen de Descuento Simple Matemático (RDSM)</b>, el <b>Régimen de Interés Compuesto (RIC)</b> y el <b>Régimen de Descuento Compuesto (RDC)</b> &mdash;cada uno, una forma distinta de proyectar un capital financiero en el tiempo.</p>
-    <p style="font-family:var(--serif); font-weight:600; font-size:1.5rem; margin:0; color:var(--teal);">Nos vemos en el Régimen de Interés Simple.</p>
+  <div class="cierre">
+    <p class="eyebrow">Para cerrar</p>
+    <h2>Ya tenés el por qué. Ahora falta el cómo</h2>
+    <p>Recorriste el camino completo: de la necesidad humana al consumo, de la producción a la necesidad de intercambio, del intercambio al dinero, y del dinero al crédito. Ya sabés por qué existen las operaciones financieras y qué elementos comparten todas ellas.</p>
+    <p>Lo que sigue es el desarrollo formal de esas operaciones, a través de cinco regímenes: el <b>Régimen de Interés Simple (RIS)</b>, el <b>Régimen de Descuento Simple Bancario (RDSB)</b>, el <b>Régimen de Descuento Simple Matemático (RDSM)</b>, el <b>Régimen de Interés Compuesto (RIC)</b> y el <b>Régimen de Descuento Compuesto (RDC)</b>.</p>
+    <p>Cada régimen tiene sus propias condiciones contractuales, y de ellas depende cómo se determina la retribución del servicio financiero. Lo importante es que te quede claro que <b>no existe una única forma de determinarla</b>.</p>
+    <p class="sigue">Nos vemos en el Régimen de Interés Simple.</p>
   </div>
 
+  <details class="profundiza fuentes">
+    <summary>Fuentes consultadas</summary>
+    <div class="profundiza-cuerpo">
+      <p><b>Funciones del dinero (Partes D y E)</b></p>
+      <ul>
+        <li>Banco Central de la República Argentina. <a href="https://www.bcra.gob.ar/efectivo/" target="_blank" rel="noopener"><i>Efectivo</i></a>.</li>
+        <li>OpenStax. <a href="https://openstax.org/books/principles-economics-3e/pages/27-1-defining-money-by-its-functions" target="_blank" rel="noopener"><i>Principles of Economics</i>, 3.ª edición, sección 27.1</a>. En inglés.</li>
+        <li>Blondeau, René D. <a href="https://wtest.derecho.uba.ar/publicaciones/lye/revistas/46-3/el-dinero-funciones-liquidez-formas-y-creacion.pdf" target="_blank" rel="noopener">«El dinero: funciones, liquidez, formas y creación»</a>. <i>Lecciones y Ensayos</i>, Facultad de Derecho (UBA), págs. 173-182.</li>
+      </ul>
+      <p><b>El peso y la inflación en Argentina (D.2)</b></p>
+      <ul>
+        <li>Banco Central de la República Argentina. <a href="https://www.bcra.gob.ar/emisiones-anteriores-de-billetes-y-monedas/" target="_blank" rel="noopener"><i>Emisiones anteriores de billetes y monedas</i></a>.</li>
+        <li>Rosignuolo, Lidia (2017). <a href="https://ojs.econ.uba.ar/index.php/RIMF/article/download/1470/2098" target="_blank" rel="noopener">«Principios de economía monetaria. Oferta y demanda monetaria, banca central y política monetaria»</a>. <i>Revista de Investigación en Modelos Financieros</i>, Facultad de Ciencias Económicas (UBA), año 6, vol. 2, págs. 1-37.</li>
+      </ul>
+      <p><b>Contrato a plazo y contrato de futuros (E.2)</b></p>
+      <ul>
+        <li>Hull, John C. <a href="https://www.oreilly.com/library/view/options-futures-and/9780136805199/xhtml/fileP7001013702000000000000000000048.xhtml" target="_blank" rel="noopener"><i>Options, Futures, and Other Derivatives</i>, 10.ª edición, sección 1.3</a>. En inglés.</li>
+        <li>Fundación MATba (2017). <a href="https://argentina.gob.ar/sites/default/files/ppt_matba_futuros_y_opciones.pdf" target="_blank" rel="noopener"><i>Contratos de futuros y opciones. Manual de estudio para su uso y aplicaciones</i>, sección 2.1</a>.</li>
+      </ul>
+    </div>
+  </details>
 </main>
 
 <footer>
@@ -1877,14 +990,6 @@ window.MathJax = {
 </footer>
 
 <script>
-(function(){
-  try{
-    var t = localStorage.getItem('notas_theme');
-    if(t) document.documentElement.setAttribute('data-theme', t);
-  }catch(e){}
-})();
-</script>
-<script>
   // Accordion de secciones y patrón tutor (handler único genérico)
   document.querySelectorAll('[data-toggle]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
@@ -1897,13 +1002,13 @@ window.MathJax = {
     if(theme === 'default'){ document.documentElement.removeAttribute('data-theme'); }
     else{ document.documentElement.setAttribute('data-theme', theme); }
     document.querySelectorAll('.theme-swatch').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
-    try{ localStorage.setItem('notas_theme', theme); }catch(e){}
+    try{ localStorage.setItem('ris_theme', theme); }catch(e){}
   }
   document.querySelectorAll('.theme-swatch').forEach(b => {
     b.addEventListener('click', () => applyTheme(b.dataset.theme));
   });
   let savedTheme = 'default';
-  try{ savedTheme = localStorage.getItem('notas_theme') || 'default'; }catch(e){}
+  try{ savedTheme = localStorage.getItem('ris_theme') || 'default'; }catch(e){}
   applyTheme(savedTheme);
 </script>
 
