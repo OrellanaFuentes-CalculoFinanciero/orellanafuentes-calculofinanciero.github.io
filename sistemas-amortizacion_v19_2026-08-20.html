@@ -190,6 +190,8 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
   .intro-note .conclusion-saldo{border-left:3px solid var(--amber); background:var(--panel-2); padding:12px 16px; margin:18px 0 22px; color:var(--text); border-radius:0 6px 6px 0;}
   .tabla-saldo.tabla-fuentes th:first-child{width:8%;} .tabla-saldo.tabla-fuentes th:last-child{width:44%;}
   .tabla-saldo.tabla-fuentes td:last-child{white-space:normal;} .tabla-saldo.tabla-fuentes td:nth-child(4){white-space:nowrap;}
+  #seguro-result-fixedhipotecario:empty{display:none;}
+  .nota-cft{background:var(--panel-2); border-left:3px solid var(--amber); border-radius:0 6px 6px 0; padding:16px 20px; margin:0 0 24px;} .nota-cft p,.nota-cft li{font-size:13.5px; color:var(--text-dim); line-height:1.65; max-width:860px;} .nota-cft p{margin:0 0 10px;} .nota-cft ul{margin:0 0 10px; padding-left:20px;} .nota-cft strong{color:var(--text);}
   .lista-saldo{margin:0 0 14px; padding-left:20px;} .lista-saldo li{font-size:13.5px; color:var(--text-dim); line-height:1.6; margin-bottom:6px;}
   .paso{border-left:3px solid var(--sis); padding:2px 0 2px 18px; margin:0 0 20px;}
   .paso h5{font-family:var(--font-display); font-size:16px; font-weight:600; color:var(--text); margin:0 0 6px;}
@@ -369,15 +371,6 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
   .cards.pair{grid-template-columns:1fr 1fr; margin-bottom:32px;}
   .card.cft-pesos-pending{cursor:default; opacity:0.75;}
   .card.cft-pesos-pending:hover{transform:none; box-shadow:none;}
-  .cft-tutor{margin-top:10px; padding-top:8px; border-top:1px dashed var(--line);}
-  .cft-tutor summary{cursor:pointer; font-size:11.5px; color:var(--blue); font-family:var(--font-body); list-style:none;}
-  .cft-tutor summary::-webkit-details-marker{display:none;}
-  .cft-tutor summary::before{content:"› "; color:var(--text-faint);}
-  .cft-tutor[open] summary::before{content:"⌄ ";}
-  .cft-tutor summary:hover{text-decoration:underline;}
-  .cft-tutor .tutor-body{font-size:12px; color:var(--text-dim); line-height:1.6; margin-top:8px;}
-  .cft-tutor .tutor-body b{color:var(--text);}
-  .cft-tutor .tutor-body ul{margin:6px 0; padding-left:18px;}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:20px 22px; border-top:3px solid var(--card-color, var(--blue)); cursor:pointer; transition:transform .15s, box-shadow .15s, border-color .15s;}
   .card:hover{transform:translateY(-3px); box-shadow:0 10px 28px rgba(0,0,0,0.3); border-color:var(--line-strong);}
   .card h3{font-family:var(--font-display); font-size:20px; font-weight:500; margin:0 0 4px; color:var(--text);}
@@ -1003,7 +996,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
         <tbody>
           <tr><td>A.1 / B.1</td><td><em>(ninguno — modelo puro)</em></td><td>La operación financiera "de libro": capital, tasa, tiempo.</td></tr>
           <tr><td>A.2 / B.2</td><td>Impuesto sobre los intereses</td><td>La primera fricción real: el Estado grava la parte de la cuota que es interés (ej. IVA).</td></tr>
-          <tr><td>A.3 / B.3</td><td>+ Comisión / gastos de otorgamiento</td><td>El costo que cobra el propio prestamista por dar el préstamo. No cambia el cuadro de marcha, pero sí el capital que realmente recibe el prestatario y, por lo tanto, el CFT.</td></tr>
+          <tr><td>A.3 / B.3</td><td>+ Comisión / gastos de otorgamiento</td><td>El costo que cobra el propio prestamista por dar el préstamo. No cambia el cuadro de marcha, pero sí el capital que realmente recibe el prestatario y, por lo tanto, el Costo Financiero Total (CFT).</td></tr>
           <tr><td>A.4 / B.4</td><td>Impuesto y comisión, pero <strong>opcionales</strong></td><td>Generaliza los dos nodos anteriores: el usuario decide si cada fricción existe o no, en vez de asumir que siempre están presentes.</td></tr>
           <tr><td>A.5</td><td>Moneda extranjera</td><td>Agrega el riesgo de descalce de moneda: el préstamo se piensa en una unidad distinta a la que finalmente se paga, y aparece el tipo de cambio como una variable más — con su propia incertidumbre en el tiempo.</td></tr>
           <tr><td>A.6</td><td>UVA o moneda extranjera, y seguros</td><td>El caso más cercano a un crédito hipotecario real: se suma el costo del seguro (con varias formas posibles de calcularlo, tal como lo cobran los bancos) sobre la base ya bimonetaria del Nodo A.5.</td></tr>
@@ -1067,7 +1060,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
           <div class="tag">Nodo A.2</div>
           <h2>Sistemas tradicionales con impuesto sobre las cuotas de intereses</h2>
           <p>Los mismos tres sistemas tradicionales, agregando un impuesto periódico sobre la cuota de interés de
-             cada período: una cuota de impuesto y una cuota de servicio con impuestos.</p>
+             cada período: una cuota de impuesto y una cuota de servicio no pura.</p>
           <div class="go">Ver sistemas con impuesto</div>
         </button>
         <button class="mode-card" data-fixed-cat="taxfee" style="--card-accent:var(--violet)">
@@ -1404,7 +1397,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-fixedtax">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
         de servicio periódica.</p>
       <div class="rate-grid">
         <div class="field">
@@ -1429,43 +1422,43 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     </nav>
 
     <section class="panel active" id="panel-fixedtax-frances">
-      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto sobre los intereses (por ejemplo, IVA).</strong> La cuota de servicio <strong>pura</strong> es constante. Si se le suma la cuota de impuesto, que se calcula sobre cada cuota de interés, se obtiene la cuota de servicio <strong>con impuestos</strong>. En este sistema, esa cuota <strong>disminuye</strong> en cada período, porque el impuesto sigue al interés.</p>
+      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto sobre los intereses (por ejemplo, IVA).</strong> La cuota de servicio <strong>pura</strong> es constante. La cuota de servicio <strong>no pura disminuye</strong> en cada período, porque el impuesto es proporcional a los intereses devengados y pagados, y esos intereses disminuyen.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedtax-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedtax-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedtax-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedtax-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedtax-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedtax-frances"></tbody>
       </table></div><table><tfoot id="tfoot-fixedtax-frances"></tfoot></table></div>
     </section>
 
     <section class="panel" id="panel-fixedtax-aleman">
-      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto.</strong> Amortización de capital constante; el impuesto sigue la evolución decreciente del interés, por lo que la cuota de servicio con impuestos también decrece.</p>
+      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto.</strong> Amortización constante. El impuesto es proporcional a los intereses devengados y pagados, que disminuyen en cada período. Por eso la cuota de servicio <strong>no pura</strong> también disminuye.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedtax-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedtax-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedtax-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedtax-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedtax-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedtax-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-fixedtax-aleman"></tfoot></table></div>
     </section>
 
     <section class="panel" id="panel-fixedtax-americano">
-      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto.</strong> Sólo interés en cada período (y su impuesto correspondiente); el capital y el último interés/impuesto se cancelan íntegros al vencimiento.</p>
+      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto.</strong> Hasta el último período, la cuota de servicio <strong>pura</strong> está formada solo por el interés, que es constante. El impuesto es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también es constante. En la última se suma la amortización de todo el préstamo.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedtax-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedtax-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedtax-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedtax-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedtax-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedtax-americano"></tbody>
       </table></div><table><tfoot id="tfoot-fixedtax-americano"></tfoot></table></div>
     </section>
@@ -1473,15 +1466,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-fixedtax-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten la misma tasa impositiva; el impuesto total, <strong>a su valor histórico</strong>, es mayor en el Americano, porque también lo es su interés total; lo siguen el Francés y el Alemán.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-fixedtax-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-fixedtax-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-fixedtax-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-fixedtax-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-fixedtax-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-fixedtax-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-fixedtax-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-fixedtax-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-fixedtax-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-fixedtax-comp-saldo-inicio"></canvas></div>
@@ -1607,7 +1600,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-fixedtaxfee">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
         de servicio periódica.</p>
       <div class="rate-grid">
         <div class="field">
@@ -1624,7 +1617,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="comision-block-fixedtaxfee">
       <h4>Comisión o gastos administrativos</h4>
       <p class="rate-hint">Cobro único que realiza el prestamista al otorgar el préstamo. No modifica el cuadro
-        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el CFT.</p>
+        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el Costo Financiero Total (CFT).</p>
       <div class="rate-grid">
         <div class="field">
           <label>Categoría de la comisión</label>
@@ -1660,43 +1653,43 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     </nav>
 
     <section class="panel active" id="panel-fixedtaxfee-frances">
-      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión inicial.</strong> La cuota de servicio <strong>pura</strong> es constante. Si se le suma la cuota de impuesto, que se calcula sobre cada cuota de interés, se obtiene la cuota de servicio <strong>con impuestos</strong>. En este sistema, esa cuota <strong>disminuye</strong> en cada período, porque el impuesto sigue al interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión inicial.</strong> La cuota de servicio <strong>pura</strong> es constante. La cuota de servicio <strong>no pura disminuye</strong> en cada período, porque el impuesto es proporcional a los intereses devengados y pagados, y esos intereses disminuyen. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedtaxfee-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedtaxfee-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedtaxfee-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedtaxfee-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedtaxfee-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedtaxfee-frances"></tbody>
       </table></div><table><tfoot id="tfoot-fixedtaxfee-frances"></tfoot></table></div>
     </section>
 
     <section class="panel" id="panel-fixedtaxfee-aleman">
-      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión inicial.</strong> Amortización de capital constante; el impuesto sigue la evolución decreciente del interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión inicial.</strong> Amortización constante. El impuesto es proporcional a los intereses devengados y pagados, que disminuyen en cada período. Por eso la cuota de servicio <strong>no pura</strong> también disminuye. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedtaxfee-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedtaxfee-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedtaxfee-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedtaxfee-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedtaxfee-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedtaxfee-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-fixedtaxfee-aleman"></tfoot></table></div>
     </section>
 
     <section class="panel" id="panel-fixedtaxfee-americano">
-      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión inicial.</strong> Sólo interés en cada período (y su impuesto correspondiente). La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión inicial.</strong> Hasta el último período, la cuota de servicio <strong>pura</strong> está formada solo por el interés, que es constante. El impuesto es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también es constante. En la última se suma la amortización de todo el préstamo. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedtaxfee-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedtaxfee-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedtaxfee-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedtaxfee-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedtaxfee-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedtaxfee-americano"></tbody>
       </table></div><table><tfoot id="tfoot-fixedtaxfee-americano"></tfoot></table></div>
     </section>
@@ -1704,15 +1697,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-fixedtaxfee-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten la misma tasa impositiva y la misma comisión de otorgamiento; esta última solo impacta en el CFT de cada sistema, no en las cuotas.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-fixedtaxfee-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-fixedtaxfee-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-fixedtaxfee-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-fixedtaxfee-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-fixedtaxfee-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-fixedtaxfee-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-fixedtaxfee-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-fixedtaxfee-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-fixedtaxfee-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-fixedtaxfee-comp-saldo-inicio"></canvas></div>
@@ -1838,7 +1831,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-fixedopt">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
         de servicio periódica.</p>
       <div class="rate-grid">
         <div class="field">
@@ -1862,7 +1855,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="comision-block-fixedopt">
       <h4>Comisión o gastos administrativos</h4>
       <p class="rate-hint">Cobro único que realiza el prestamista al otorgar el préstamo. No modifica el cuadro
-        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el CFT.</p>
+        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el Costo Financiero Total (CFT).</p>
       <div class="rate-grid">
         <div class="field">
           <label>¿El sistema tiene comisión o gastos administrativos?</label>
@@ -1905,43 +1898,43 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     </nav>
 
     <section class="panel active" id="panel-fixedopt-frances">
-      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión opcionales.</strong> La cuota de servicio <strong>pura</strong> es constante. Si hay impuesto y se le suma la cuota de impuesto, que se calcula sobre cada cuota de interés, se obtiene la cuota de servicio <strong>con impuestos</strong>. En este sistema, esa cuota <strong>disminuye</strong> en cada período, porque el impuesto sigue al interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión opcionales.</strong> La cuota de servicio <strong>pura</strong> es constante. Si hay impuesto, la cuota de servicio <strong>no pura disminuye</strong> en cada período, porque el impuesto es proporcional a los intereses devengados y pagados, y esos intereses disminuyen. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedopt-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedopt-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedopt-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedopt-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedopt-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedopt-frances"></tbody>
       </table></div><table><tfoot id="tfoot-fixedopt-frances"></tfoot></table></div>
     </section>
 
     <section class="panel" id="panel-fixedopt-aleman">
-      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión opcionales.</strong> Amortización de capital constante; el impuesto sigue la evolución decreciente del interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión opcionales.</strong> Amortización constante; la cuota de servicio <strong>pura</strong> disminuye en cada período, porque disminuyen los intereses. Si hay impuesto, es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también disminuye. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedopt-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedopt-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedopt-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedopt-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedopt-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedopt-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-fixedopt-aleman"></tfoot></table></div>
     </section>
 
     <section class="panel" id="panel-fixedopt-americano">
-      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión opcionales.</strong> Sólo interés en cada período (y su impuesto correspondiente). La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión opcionales.</strong> Hasta el último período, la cuota de servicio <strong>pura</strong> está formada solo por el interés, que es constante. Si hay impuesto, es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también es constante. En la última se suma la amortización de todo el préstamo. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedopt-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedopt-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedopt-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedopt-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedopt-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedopt-americano"></tbody>
       </table></div><table><tfoot id="tfoot-fixedopt-americano"></tfoot></table></div>
     </section>
@@ -1949,15 +1942,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-fixedopt-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten la misma configuración de impuesto y comisión (activados o no); cuando están activos, la comisión solo impacta en el CFT de cada sistema, no en las cuotas.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-fixedopt-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-fixedopt-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-fixedopt-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-fixedopt-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-fixedopt-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-fixedopt-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-fixedopt-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-fixedopt-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-fixedopt-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-fixedopt-comp-saldo-inicio"></canvas></div>
@@ -2111,7 +2104,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-fixedbimonetaria">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
         de servicio periódica.</p>
       <div class="rate-grid">
         <div class="field">
@@ -2135,7 +2128,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="comision-block-fixedbimonetaria">
       <h4>Comisión o gastos administrativos</h4>
       <p class="rate-hint">Cobro único que realiza el prestamista al otorgar el préstamo. No modifica el cuadro
-        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el CFT.</p>
+        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el Costo Financiero Total (CFT).</p>
       <div class="rate-grid">
         <div class="field">
           <label>¿El sistema tiene comisión o gastos administrativos?</label>
@@ -2178,15 +2171,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     </nav>
 
     <section class="panel active" id="panel-fixedbimonetaria-frances">
-      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión opcionales.</strong> La cuota de servicio <strong>pura</strong> es constante. Si hay impuesto y se le suma la cuota de impuesto, que se calcula sobre cada cuota de interés, se obtiene la cuota de servicio <strong>con impuestos</strong>. En este sistema, esa cuota <strong>disminuye</strong> en cada período, porque el impuesto sigue al interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión opcionales.</strong> La cuota de servicio <strong>pura</strong> es constante. Si hay impuesto, la cuota de servicio <strong>no pura disminuye</strong> en cada período, porque el impuesto es proporcional a los intereses devengados y pagados, y esos intereses disminuyen. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedbimonetaria-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedbimonetaria-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedbimonetaria-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedbimonetaria-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedbimonetaria-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedbimonetaria-frances"></tbody>
       </table></div><table><tfoot id="tfoot-fixedbimonetaria-frances"></tfoot></table></div>
     
@@ -2202,21 +2195,21 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <h4 style="font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin:0 0 14px;">Cuadro de marcha en pesos (según cotizaciones cargadas)</h4>
     <div class="table-wrap"><div class="table-scroll"><table>
-      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota</th><th>Cuota de servicio con impuestos</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
+      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
       <tbody id="tbody-fixedbimonetaria-frances-pesos"></tbody>
     </table></div></div>
     </section>
 
     <section class="panel" id="panel-fixedbimonetaria-aleman">
-      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión opcionales.</strong> Amortización de capital constante; el impuesto sigue la evolución decreciente del interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión opcionales.</strong> Amortización constante; la cuota de servicio <strong>pura</strong> disminuye en cada período, porque disminuyen los intereses. Si hay impuesto, es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también disminuye. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedbimonetaria-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedbimonetaria-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedbimonetaria-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedbimonetaria-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedbimonetaria-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedbimonetaria-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-fixedbimonetaria-aleman"></tfoot></table></div>
     
@@ -2232,21 +2225,21 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <h4 style="font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin:0 0 14px;">Cuadro de marcha en pesos (según cotizaciones cargadas)</h4>
     <div class="table-wrap"><div class="table-scroll"><table>
-      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota</th><th>Cuota de servicio con impuestos</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
+      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
       <tbody id="tbody-fixedbimonetaria-aleman-pesos"></tbody>
     </table></div></div>
     </section>
 
     <section class="panel" id="panel-fixedbimonetaria-americano">
-      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión opcionales.</strong> Sólo interés en cada período (y su impuesto correspondiente). La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión opcionales.</strong> Hasta el último período, la cuota de servicio <strong>pura</strong> está formada solo por el interés, que es constante. Si hay impuesto, es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también es constante. En la última se suma la amortización de todo el préstamo. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedbimonetaria-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedbimonetaria-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedbimonetaria-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedbimonetaria-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedbimonetaria-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedbimonetaria-americano"></tbody>
       </table></div><table><tfoot id="tfoot-fixedbimonetaria-americano"></tfoot></table></div>
     
@@ -2262,7 +2255,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <h4 style="font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin:0 0 14px;">Cuadro de marcha en pesos (según cotizaciones cargadas)</h4>
     <div class="table-wrap"><div class="table-scroll"><table>
-      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota</th><th>Cuota de servicio con impuestos</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
+      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
       <tbody id="tbody-fixedbimonetaria-americano-pesos"></tbody>
     </table></div></div>
     </section>
@@ -2270,15 +2263,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-fixedbimonetaria-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten la misma configuración de impuesto, comisión y moneda extranjera.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-fixedbimonetaria-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-fixedbimonetaria-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-fixedbimonetaria-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-fixedbimonetaria-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-fixedbimonetaria-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-fixedbimonetaria-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-fixedbimonetaria-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-fixedbimonetaria-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-fixedbimonetaria-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-fixedbimonetaria-comp-saldo-inicio"></canvas></div>
@@ -2435,7 +2428,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-fixedhipotecario">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
         de servicio periódica.</p>
       <div class="rate-grid">
         <div class="field">
@@ -2459,7 +2452,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="comision-block-fixedhipotecario">
       <h4>Comisión o gastos administrativos</h4>
       <p class="rate-hint">Cobro único que realiza el prestamista al otorgar el préstamo. No modifica el cuadro
-        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el CFT.</p>
+        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el Costo Financiero Total (CFT).</p>
       <div class="rate-grid">
         <div class="field">
           <label>¿El sistema tiene comisión o gastos administrativos?</label>
@@ -2493,8 +2486,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <div class="rate-block" id="seguro-block-fixedhipotecario">
       <h4>Seguro sobre el préstamo</h4>
-      <p class="rate-hint">Los créditos hipotecarios suelen incluir seguros (de vida, de incendio, etc.) cuya prima
-        se cobra junto con la cuota. Elegí la modalidad con la que se determina esa prima periódica.</p>
+      <p class="rate-hint">Los créditos hipotecarios suelen incluir seguros (de vida, de incendio, etc.) cuya prima paga el prestatario dentro de las cuotas de servicio. Elegí la modalidad con la que se determina esa prima.</p>
       <div class="rate-grid">
         <div class="field">
           <label>¿El sistema tiene seguro?</label>
@@ -2522,7 +2514,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
             <input type="text" id="in-fixedhipotecario-seguro-pct" value="0,025" inputmode="decimal" autocomplete="off">
             <span class="pct-suffix">%</span>
           </div>
-          <div class="hint">Se recalcula cada período sobre el saldo inicial vigente; por eso decrece junto con la amortización.</div>
+          <div class="hint">Se calcula en cada período sobre el saldo de deuda al comienzo de ese período, así que evoluciona con él.</div>
         </div>
         <div class="field" id="in-fixedhipotecario-seguro-unica-wrap">
           <label>Monto de la prima única</label>
@@ -2531,6 +2523,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
         </div>
       </div>
       <div class="rate-result" id="seguro-result-fixedhipotecario"></div>
+    </div>
+
+    <div class="nota-cft">
+      <p><strong>El seguro y el Costo Financiero Total (CFT).</strong> El CFT es la tasa que genera la equivalencia financiera entre lo que el prestatario recibe y todo lo que paga, cualquiera sea el destino del dinero. Por eso el seguro forma parte de su cálculo, aunque lo cobre una compañía aseguradora y no el prestamista.</p>
+      <p>Si la prima es única y se financia, aumenta la deuda y las cuotas, pero no el dinero que recibe el prestatario.</p>
+      <p>Esta calculadora computa en el CFT todos los conceptos que cargues. Qué seguros, impuestos y gastos corresponde computar lo establece el Banco Central de la República Argentina en el texto ordenado <em>Tasas de interés en las operaciones de crédito</em> (puntos 3.4.2 y 3.4.3). Podés ver el resumen y el enlace a la norma en <em>Costo Financiero Total (CFT)</em>.</p>
+      <p><strong>El seguro y la Tasa Interna de Retorno (TIR).</strong> La TIR es la tasa que genera la equivalencia financiera entre lo que el prestamista entrega y lo que le queda de lo que cobra. Por eso, a diferencia del CFT, depende del <strong>destino</strong> del dinero:</p>
+      <ul><li>si todo lo que sale del bolsillo de un agente <strong>permanece</strong> en el bolsillo del otro, la TIR y el CFT tienen igual magnitud;</li><li>si una parte termina en el bolsillo de un tercero, como ocurre con el IVA o con el seguro que se contrata con una compañía aseguradora, la TIR es menor que el CFT.</li></ul>
+      <p>Esta calculadora no informa la TIR, porque para calcularla hay que saber quién se queda con cada concepto y en qué momento, y eso depende de cada contrato y de la normativa que se le aplique. Podés ver el desarrollo en <em>Introducción al análisis de proyectos de inversión: indicadores VAN y TIR</em>.</p>
     </div>
 
     <section class="cards" id="summary-cards-fixedhipotecario" aria-label="Resumen por sistema"></section>
@@ -2544,15 +2545,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     </nav>
 
     <section class="panel active" id="panel-fixedhipotecario-frances">
-      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto y comisión opcionales.</strong> La cuota de servicio <strong>pura</strong> es constante. Si hay impuesto y se le suma la cuota de impuesto, que se calcula sobre cada cuota de interés, se obtiene la cuota de servicio <strong>con impuestos</strong>. En este sistema, esa cuota <strong>disminuye</strong> en cada período, porque el impuesto sigue al interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--blue)"><strong>Sistema Francés con impuesto, comisión y seguro opcionales.</strong> La cuota de servicio <strong>pura</strong> es constante. Si hay impuesto, la cuota de servicio <strong>no pura disminuye</strong> en cada período, porque el impuesto es proporcional a los intereses devengados y pagados, y esos intereses disminuyen. Si hay seguro, su efecto depende de cómo se cobra la prima: si es fija, no cambia de un período a otro, y si es un porcentaje del saldo de deuda, evoluciona con él. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedhipotecario-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedhipotecario-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedhipotecario-frances-servtotal"></canvas></div>
-        <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedhipotecario-frances-combo"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedhipotecario-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Interés + impuesto + seguro + amortización (combinado)</h4><canvas id="c-fixedhipotecario-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos y seguro</th><th>Cuota de Interés</th><th>Impuesto</th><th>Seguro</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Seguro</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedhipotecario-frances"></tbody>
       </table></div><table><tfoot id="tfoot-fixedhipotecario-frances"></tfoot></table></div>
     
@@ -2568,21 +2569,21 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <h4 style="font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin:0 0 14px;">Cuadro de marcha en pesos (según cotizaciones cargadas)</h4>
     <div class="table-wrap"><div class="table-scroll"><table>
-      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota</th><th>Cuota de servicio con impuestos</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
+      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Interés</th><th>Impuesto</th><th>Seguro</th><th>Amortización</th><th>Saldo final</th></tr></thead>
       <tbody id="tbody-fixedhipotecario-frances-pesos"></tbody>
     </table></div></div>
     </section>
 
     <section class="panel" id="panel-fixedhipotecario-aleman">
-      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto y comisión opcionales.</strong> Amortización de capital constante; el impuesto sigue la evolución decreciente del interés. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--green)"><strong>Sistema Alemán con impuesto, comisión y seguro opcionales.</strong> Amortización constante; la cuota de servicio <strong>pura</strong> disminuye en cada período, porque disminuyen los intereses. Si hay impuesto, es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también disminuye. Si hay seguro, su efecto depende de cómo se cobra la prima: si es fija, no cambia de un período a otro, y si es un porcentaje del saldo de deuda, evoluciona con él. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedhipotecario-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedhipotecario-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedhipotecario-aleman-servtotal"></canvas></div>
-        <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedhipotecario-aleman-combo"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedhipotecario-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Interés + impuesto + seguro + amortización (combinado)</h4><canvas id="c-fixedhipotecario-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos y seguro</th><th>Cuota de Interés</th><th>Impuesto</th><th>Seguro</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Seguro</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedhipotecario-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-fixedhipotecario-aleman"></tfoot></table></div>
     
@@ -2598,21 +2599,21 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <h4 style="font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin:0 0 14px;">Cuadro de marcha en pesos (según cotizaciones cargadas)</h4>
     <div class="table-wrap"><div class="table-scroll"><table>
-      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota</th><th>Cuota de servicio con impuestos</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
+      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Interés</th><th>Impuesto</th><th>Seguro</th><th>Amortización</th><th>Saldo final</th></tr></thead>
       <tbody id="tbody-fixedhipotecario-aleman-pesos"></tbody>
     </table></div></div>
     </section>
 
     <section class="panel" id="panel-fixedhipotecario-americano">
-      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto y comisión opcionales.</strong> Sólo interés en cada período (y su impuesto correspondiente). La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
+      <p class="system-note" style="--sys-color:var(--rust)"><strong>Sistema Americano con impuesto, comisión y seguro opcionales.</strong> Hasta el último período, la cuota de servicio <strong>pura</strong> está formada solo por el interés, que es constante. Si hay impuesto, es proporcional a los intereses devengados y pagados, así que la cuota de servicio <strong>no pura</strong> también es constante. En la última se suma la amortización de todo el préstamo. Si hay seguro, su efecto depende de cómo se cobra la prima: si es fija, no cambia de un período a otro, y si es un porcentaje del saldo de deuda, evoluciona con él. La comisión de otorgamiento no modifica el cuadro de marcha — solo se usa para calcular el CFT.</p>
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-fixedhipotecario-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-fixedhipotecario-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-fixedhipotecario-americano-servtotal"></canvas></div>
-        <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-fixedhipotecario-americano-combo"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-fixedhipotecario-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Interés + impuesto + seguro + amortización (combinado)</h4><canvas id="c-fixedhipotecario-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos y seguro</th><th>Cuota de Interés</th><th>Impuesto</th><th>Seguro</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Seguro</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-fixedhipotecario-americano"></tbody>
       </table></div><table><tfoot id="tfoot-fixedhipotecario-americano"></tfoot></table></div>
     
@@ -2628,23 +2629,23 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
 
     <h4 style="font-family:var(--font-body); font-weight:600; font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.05em; margin:0 0 14px;">Cuadro de marcha en pesos (según cotizaciones cargadas)</h4>
     <div class="table-wrap"><div class="table-scroll"><table>
-      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota</th><th>Cuota de servicio con impuestos</th><th>Interés</th><th>Impuesto</th><th>Amortización</th><th>Saldo final</th></tr></thead>
+      <thead><tr><th>Período</th><th>TCN</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Interés</th><th>Impuesto</th><th>Seguro</th><th>Amortización</th><th>Saldo final</th></tr></thead>
       <tbody id="tbody-fixedhipotecario-americano-pesos"></tbody>
     </table></div></div>
     </section>
 
     <section class="panel" id="panel-fixedhipotecario-comparacion">
-      <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten la misma configuración de impuesto, comisión y unidad en la que se pacta el préstamo.</p>
+      <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten la misma configuración de impuesto, comisión, seguro y unidad en la que se pacta el préstamo. Si la prima del seguro es única y se financia, también está incluida en la amortización.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total de seguros, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-fixedhipotecario-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-fixedhipotecario-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-fixedhipotecario-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-fixedhipotecario-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-fixedhipotecario-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-fixedhipotecario-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-fixedhipotecario-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-fixedhipotecario-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-fixedhipotecario-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-fixedhipotecario-comp-saldo-inicio"></canvas></div>
@@ -2864,8 +2865,8 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-variabletax">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
-        de servicio periódica.</p>
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
+        de servicio periódica. El impuesto es proporcional a los intereses devengados y pagados: si estos aumentan, aumenta, y si disminuyen, disminuye.</p>
       <div class="rate-grid">
         <div class="field">
           <label>Tasa impositiva sobre los intereses (%)</label>
@@ -2893,11 +2894,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variabletax-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variabletax-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variabletax-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variabletax-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variabletax-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variabletax-frances"></tbody>
       </table></div><table><tfoot id="tfoot-variabletax-frances"></tfoot></table></div>
     </section>
@@ -2907,11 +2908,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variabletax-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variabletax-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variabletax-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variabletax-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variabletax-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variabletax-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-variabletax-aleman"></tfoot></table></div>
     </section>
@@ -2921,11 +2922,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variabletax-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variabletax-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variabletax-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variabletax-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variabletax-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variabletax-americano"></tbody>
       </table></div><table><tfoot id="tfoot-variabletax-americano"></tfoot></table></div>
     </section>
@@ -2933,15 +2934,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-variabletax-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten los mismos tramos de tasa y la misma tasa impositiva.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-variabletax-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-variabletax-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-variabletax-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-variabletax-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-variabletax-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-variabletax-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-variabletax-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-variabletax-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-variabletax-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-variabletax-comp-saldo-inicio"></canvas></div>
@@ -3001,8 +3002,8 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-variabletaxfee">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
-        de servicio periódica.</p>
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
+        de servicio periódica. El impuesto es proporcional a los intereses devengados y pagados: si estos aumentan, aumenta, y si disminuyen, disminuye.</p>
       <div class="rate-grid">
         <div class="field">
           <label>Tasa impositiva sobre los intereses (%)</label>
@@ -3018,7 +3019,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="comision-block-variabletaxfee">
       <h4>Comisión o gastos administrativos</h4>
       <p class="rate-hint">Cobro único que realiza el prestamista al otorgar el préstamo. No modifica el cuadro
-        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el CFT.</p>
+        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el Costo Financiero Total (CFT).</p>
       <div class="rate-grid">
         <div class="field">
           <label>Categoría de la comisión</label>
@@ -3058,11 +3059,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variabletaxfee-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variabletaxfee-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variabletaxfee-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variabletaxfee-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variabletaxfee-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variabletaxfee-frances"></tbody>
       </table></div><table><tfoot id="tfoot-variabletaxfee-frances"></tfoot></table></div>
     </section>
@@ -3072,11 +3073,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variabletaxfee-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variabletaxfee-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variabletaxfee-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variabletaxfee-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variabletaxfee-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variabletaxfee-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-variabletaxfee-aleman"></tfoot></table></div>
     </section>
@@ -3086,11 +3087,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variabletaxfee-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variabletaxfee-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variabletaxfee-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variabletaxfee-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variabletaxfee-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variabletaxfee-americano"></tbody>
       </table></div><table><tfoot id="tfoot-variabletaxfee-americano"></tfoot></table></div>
     </section>
@@ -3098,15 +3099,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-variabletaxfee-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten los mismos tramos de tasa y la misma tasa impositiva y la misma comisión de otorgamiento.</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-variabletaxfee-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-variabletaxfee-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-variabletaxfee-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-variabletaxfee-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-variabletaxfee-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-variabletaxfee-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-variabletaxfee-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-variabletaxfee-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-variabletaxfee-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-variabletaxfee-comp-saldo-inicio"></canvas></div>
@@ -3166,8 +3167,8 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="tax-block-variableopt">
       <h4>Impuesto sobre los intereses</h4>
       <p class="rate-hint">Se aplica sobre la cuota de interés de cada período. Genera una cuota de impuesto
-        sincrónica con la cuota de interés, y una cuota de servicio con impuestos sincrónica con la cuota
-        de servicio periódica.</p>
+        sincrónica con la cuota de interés, y una cuota de servicio no pura sincrónica con la cuota
+        de servicio periódica. El impuesto es proporcional a los intereses devengados y pagados: si estos aumentan, aumenta, y si disminuyen, disminuye.</p>
       <div class="rate-grid">
         <div class="field">
           <label>¿El sistema tiene impuestos sobre los intereses?</label>
@@ -3190,7 +3191,7 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <div class="rate-block" id="comision-block-variableopt">
       <h4>Comisión o gastos administrativos</h4>
       <p class="rate-hint">Cobro único que realiza el prestamista al otorgar el préstamo. No modifica el cuadro
-        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el CFT.</p>
+        de marcha ni las cuotas: solo se descuenta del capital efectivamente recibido a la hora de calcular el Costo Financiero Total (CFT).</p>
       <div class="rate-grid">
         <div class="field">
           <label>¿El sistema tiene comisión o gastos administrativos?</label>
@@ -3237,11 +3238,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variableopt-frances-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variableopt-frances-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variableopt-frances-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variableopt-frances-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variableopt-frances-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variableopt-frances"></tbody>
       </table></div><table><tfoot id="tfoot-variableopt-frances"></tfoot></table></div>
     </section>
@@ -3251,11 +3252,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variableopt-aleman-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variableopt-aleman-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variableopt-aleman-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variableopt-aleman-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variableopt-aleman-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variableopt-aleman"></tbody>
       </table></div><table><tfoot id="tfoot-variableopt-aleman"></tfoot></table></div>
     </section>
@@ -3265,11 +3266,11 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
       <div class="chart-grid">
         <div class="chart-card"><h4>Cuota de amortización por período</h4><canvas id="c-variableopt-americano-amort"></canvas></div>
         <div class="chart-card"><h4>Cuota de interés y de impuesto por período</h4><canvas id="c-variableopt-americano-interesimp"></canvas></div>
-        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio con impuestos</h4><canvas id="c-variableopt-americano-servtotal"></canvas></div>
+        <div class="chart-card"><h4>Cuota de servicio pura y cuota de servicio no pura</h4><canvas id="c-variableopt-americano-servtotal"></canvas></div>
         <div class="chart-card"><h4>Interés + impuesto + amortización (combinado)</h4><canvas id="c-variableopt-americano-combo"></canvas></div>
       </div>
       <div class="table-wrap"><div class="table-scroll"><table>
-        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio con impuestos</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
+        <thead><tr><th>Período</th><th>Tasa vigente</th><th>Saldo inicial</th><th>Cuota de servicio pura</th><th>Cuota de servicio no pura</th><th>Cuota de Interés</th><th>Impuesto</th><th>Cuota de Amortización</th><th>Saldo final</th></tr></thead>
         <tbody id="tbody-variableopt-americano"></tbody>
       </table></div><table><tfoot id="tfoot-variableopt-americano"></tfoot></table></div>
     </section>
@@ -3277,15 +3278,15 @@ position:absolute;top:12px;right:16px;width:44px;height:44px;border:0;border-rad
     <section class="panel" id="panel-variableopt-comparacion">
       <p class="system-note" style="--sys-color:var(--violet)"><strong>Comparación.</strong> Los tres sistemas comparten los mismos tramos de tasa y la misma configuración de impuesto y comisión (activados o no).</p>
       <div class="table-wrap comp-table"><table>
-        <thead><tr><th>Sistema</th><th>Cuota de servicio con impuestos período 1</th><th>Cuota de servicio con impuestos período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total pagado con impuestos, a su valor histórico</th></tr></thead>
+        <thead><tr><th>Sistema</th><th>Cuota de servicio no pura período 1</th><th>Cuota de servicio no pura período final</th><th>Total impuesto, a su valor histórico</th><th>Total amortización</th><th>Total de cuotas de servicio no puras, a su valor histórico</th></tr></thead>
         <tbody id="tbody-variableopt-comparacion"></tbody>
       </table></div>
       <div class="chart-grid">
-        <div class="chart-card"><h4>Total de impuesto pagado por sistema</h4><canvas id="c-variableopt-comp-totales"></canvas></div>
-        <div class="chart-card"><h4>Total pagado con impuestos por sistema, a su valor histórico</h4><canvas id="c-variableopt-comp-totpag"></canvas></div>
+        <div class="chart-card"><h4>Total de impuesto pagado por sistema, a su valor histórico</h4><canvas id="c-variableopt-comp-totales"></canvas></div>
+        <div class="chart-card"><h4>Total de cuotas de servicio no puras por sistema, a su valor histórico</h4><canvas id="c-variableopt-comp-totpag"></canvas></div>
         <div class="chart-pair-row">
-          <div class="chart-card"><h4>Cuota de servicio con impuestos por período (sin la última)</h4><canvas id="c-variableopt-comp-cuota"></canvas></div>
-          <div class="chart-card fixed-narrow"><h4>Última cuota</h4><canvas id="c-variableopt-comp-cuota-ultima"></canvas></div>
+          <div class="chart-card"><h4>Cuota de servicio no pura por período (sin la última)</h4><canvas id="c-variableopt-comp-cuota"></canvas></div>
+          <div class="chart-card fixed-narrow"><h4>Última cuota de servicio no pura</h4><canvas id="c-variableopt-comp-cuota-ultima"></canvas></div>
         </div>
         <div class="chart-pair-row">
           <div class="chart-card fixed-narrow"><h4>Saldo al inicio</h4><canvas id="c-variableopt-comp-saldo-inicio"></canvas></div>
@@ -3393,7 +3394,7 @@ const SYSTEM_DESC = {
 };
 const COLORS = {
   amort:'#4E9B8C', interes:'#C77B54', servicio:'#5E8FBF', saldo:'#C99A3E',
-  impuesto:'#8E7FB8', totalImp:'#C06B7D',
+  impuesto:'#8E7FB8', totalImp:'#C06B7D', seguro:'#B0913A',
   frances:'#4E9B8C', aleman:'#C99A3E', americano:'#C77B54'
 };
 
@@ -3454,6 +3455,9 @@ function computeTradTax(system, capital, i, n, taxRate){
     return {...r, impuesto, cuotaConImpuesto};
   });
 }
+
+/* Cuota de servicio no pura: la pura más el impuesto y, en el Nodo A.6, el seguro. */
+function cuotaNoPura(r){ return r.cuotaConTodo !== undefined ? r.cuotaConTodo : r.cuotaConImpuesto; }
 
 /* ============ CFT (costo financiero total): TIR del flujo de fondos real ============ */
 function computeCFT(capital, cashflows){
@@ -3929,7 +3933,7 @@ function setTableHeaderLabel(ns, label){
 /* Encabezados de la tabla de comparación ("Cuota [c/imp.] período 1" / "período final") —
    se actualizan según la frecuencia elegida por el usuario (1° mes, 1° año, 1° trimestre...),
    para que quede legible incluso fuera del contexto de la calculadora (por ejemplo, en una
-   presentación). prefix conserva si corresponde "Cuota" (sin impuesto) o "Cuota de servicio con impuestos". */
+   presentación). prefix conserva si corresponde "Cuota" (sin impuesto) o "Cuota de servicio no pura". */
 function setComparacionHeaders(regime, prefix){
   const tbody = document.getElementById(`tbody-${regime}-comparacion`);
   if(!tbody) return;
@@ -4020,7 +4024,7 @@ function renderSummaryCardsTrad(regime, schedules){
         <div class="row"><span>Cuota del último ${noun}</span><span>${money(last.cuota)}</span></div>
         <div class="row"><span>Total de intereses</span><span>${money(totInteres)}</span></div>
         <div class="row"><span>Total pagado</span><span>${money(totPagado)}</span></div>
-        <div class="row"><span>CFT anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel}</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -4102,11 +4106,11 @@ function renderSummaryCardsTax(regime, schedules){
       <div class="card" style="--card-color:${COLORS[sys]}">
         <h3>${SYSTEM_LABELS[sys]}</h3>
         <div class="sub">${SYSTEM_DESC[sys].replace('servicio constante','servicio pura constante')} · con impuesto</div>
-        <div class="row"><span>Cuota de servicio con impuestos del primer ${noun}</span><span>${money(first.cuotaConImpuesto)}</span></div>
-        <div class="row"><span>Cuota de servicio con impuestos del último ${noun}</span><span>${money(last.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del primer ${noun}</span><span>${money(first.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del último ${noun}</span><span>${money(last.cuotaConImpuesto)}</span></div>
         <div class="row"><span>Total de impuesto pagado</span><span>${money(totImpuesto)}</span></div>
-        <div class="row"><span>Total pagado (con impuestos)</span><span>${money(totConImpuestos)}</span></div>
-        <div class="row"><span>CFT anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Total de cuotas de servicio no puras, a su valor histórico</span><span>${money(totConImpuestos)}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel}</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -4134,13 +4138,13 @@ function renderSummaryCardsTaxFee(regime, schedules, commissionAmount){
       <div class="card" style="--card-color:${COLORS[sys]}">
         <h3>${SYSTEM_LABELS[sys]}</h3>
         <div class="sub">${SYSTEM_DESC[sys].replace('servicio constante','servicio pura constante')} · con impuesto y comisión</div>
-        <div class="row"><span>Cuota de servicio con impuestos del primer ${noun}</span><span>${money(first.cuotaConImpuesto)}</span></div>
-        <div class="row"><span>Cuota de servicio con impuestos del último ${noun}</span><span>${money(last.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del primer ${noun}</span><span>${money(first.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del último ${noun}</span><span>${money(last.cuotaConImpuesto)}</span></div>
         <div class="row"><span>Total de impuesto pagado</span><span>${money(totImpuesto)}</span></div>
         <div class="row"><span>Comisión / gastos administrativos</span><span>${money(commissionAmount)}</span></div>
         <div class="row"><span>Préstamo neto recibido por el Prestatario</span><span>${money(netCapital)}</span></div>
-        <div class="row"><span>Total pagado (con impuestos)</span><span>${money(totConImpuestos)}</span></div>
-        <div class="row"><span>CFT anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Total de cuotas de servicio no puras, a su valor histórico</span><span>${money(totConImpuestos)}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel}</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -4148,7 +4152,7 @@ function renderSummaryCardsTaxFee(regime, schedules, commissionAmount){
 }
 
 function renderComparacionTableTax(regime, schedules){
-  setComparacionHeaders(regime, 'Cuota de servicio con impuestos');
+  setComparacionHeaders(regime, 'Cuota de servicio no pura');
   const tbody = document.getElementById(`tbody-${regime}-comparacion`);
   let html = '';
   for(const sys of SYSTEMS){
@@ -4562,7 +4566,7 @@ function buildTaxCharts(ns, rows){
       type:'bar',
       data:{ labels, datasets:[
         {type:'bar', label:'Cuota de servicio pura', data:rows.map(r=>r.cuota), backgroundColor:COLORS.servicio, barThickness:12},
-        {type:'bar', label:'Cuota de servicio con impuestos', data:rows.map(r=>r.cuotaConImpuesto), backgroundColor:COLORS.totalImp, barThickness:12}
+        {type:'bar', label:'Cuota de servicio no pura', data:rows.map(r=>r.cuotaConImpuesto), backgroundColor:COLORS.totalImp, barThickness:12}
       ]},
       options:{...CHART_DEFAULTS, plugins:{legend:{labels:{color:'#7C8A93', font:{family:"'Georgia',serif", size:11}}}}, layout:BAR_LAYOUT, scales:{x:BAR_X_SCALE, y:yScale}}
     });
@@ -4610,7 +4614,7 @@ function buildComparacionChartsTax(regime, schedules){
   const elP = document.getElementById(`c-${regime}-comp-totpag`);
   state.charts[`c-${regime}-comp-totpag`] = new Chart(elP.getContext('2d'), {
     type:'bar',
-    data:{labels, datasets:[{label:'Total pagado con impuestos', data:totPag, backgroundColor:colors, borderRadius:3, barThickness:60}]},
+    data:{labels, datasets:[{label:'Total de cuotas de servicio no puras', data:totPag, backgroundColor:colors, borderRadius:3, barThickness:60}]},
     options:{...CHART_DEFAULTS, plugins:{legend:{display:false}}, layout:BAR_LAYOUT, scales:{x:BAR_X_SCALE, y:yScale}}
   });
 
@@ -4619,7 +4623,7 @@ function buildComparacionChartsTax(regime, schedules){
 
   destroyChart(`c-${regime}-comp-cuota`);
   const elC = document.getElementById(`c-${regime}-comp-cuota`);
-  setChartTitle(`c-${regime}-comp-cuota`, `Cuota de servicio con impuestos por ${getPeriodNounForRegime(regime)} (sin la última)`);
+  setChartTitle(`c-${regime}-comp-cuota`, `Cuota de servicio no pura por ${getPeriodNounForRegime(regime)} (sin la última)`);
   state.charts[`c-${regime}-comp-cuota`] = new Chart(elC.getContext('2d'), {
     type:'line',
     data:{labels:periodos.slice(0, -1), datasets:SYSTEMS.map(s=>({
@@ -5264,13 +5268,13 @@ function renderSummaryCardsTaxFeeFx(regime, schedules, commissionAmount){
       <div class="card" style="--card-color:${COLORS[sys]}">
         <h3>${SYSTEM_LABELS[sys]}</h3>
         <div class="sub">${SYSTEM_DESC[sys].replace('servicio constante','servicio pura constante')} · con impuesto y comisión</div>
-        <div class="row"><span>Cuota de servicio con impuestos del primer ${noun}</span><span>${fmt(first.cuotaConImpuesto)}</span></div>
-        <div class="row"><span>Cuota de servicio con impuestos del último ${noun}</span><span>${fmt(last.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del primer ${noun}</span><span>${fmt(first.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del último ${noun}</span><span>${fmt(last.cuotaConImpuesto)}</span></div>
         <div class="row"><span>Total de impuesto pagado</span><span>${fmt(totImpuesto)}</span></div>
         <div class="row"><span>Comisión / gastos administrativos</span><span>${fmt(commissionAmount)}</span></div>
         <div class="row"><span>Préstamo neto recibido por el Prestatario</span><span>${fmt(netCapital)}</span></div>
-        <div class="row"><span>Total pagado (con impuestos)</span><span>${fmt(totConImpuestos)}</span></div>
-        <div class="row"><span>CFT anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Total de cuotas de servicio no puras, a su valor histórico</span><span>${fmt(totConImpuestos)}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel}</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -5278,7 +5282,7 @@ function renderSummaryCardsTaxFeeFx(regime, schedules, commissionAmount){
 }
 
 function renderComparacionTableTaxFx(regime, schedules){
-  setComparacionHeaders(regime, 'Cuota de servicio con impuestos');
+  setComparacionHeaders(regime, 'Cuota de servicio no pura');
   const tbody = document.getElementById(`tbody-${regime}-comparacion`);
   const fmt = makeMoneyFx('in-' + regime);
   let html = '';
@@ -5331,7 +5335,7 @@ function buildTaxChartsFx(ns, rows){
       type:'bar',
       data:{ labels, datasets:[
         {type:'bar', label:'Cuota de servicio pura', data:rows.map(r=>r.cuota), backgroundColor:COLORS.servicio, barThickness:12},
-        {type:'bar', label:'Cuota de servicio con impuestos', data:rows.map(r=>r.cuotaConImpuesto), backgroundColor:COLORS.totalImp, barThickness:12}
+        {type:'bar', label:'Cuota de servicio no pura', data:rows.map(r=>r.cuotaConImpuesto), backgroundColor:COLORS.totalImp, barThickness:12}
       ]},
       options:{...CHART_DEFAULTS, plugins:{legend:{labels:{color:'#7C8A93', font:{family:"'Georgia',serif", size:11}}}}, layout:BAR_LAYOUT, scales:{x:BAR_X_SCALE, y:yScaleFx(symbol)}}
     });
@@ -5379,7 +5383,7 @@ function buildComparacionChartsTaxFx(regime, schedules){
   const elP = document.getElementById(`c-${regime}-comp-totpag`);
   state.charts[`c-${regime}-comp-totpag`] = new Chart(elP.getContext('2d'), {
     type:'bar',
-    data:{labels, datasets:[{label:'Total pagado con impuestos', data:totPag, backgroundColor:colors, borderRadius:3, barThickness:60}]},
+    data:{labels, datasets:[{label:'Total de cuotas de servicio no puras', data:totPag, backgroundColor:colors, borderRadius:3, barThickness:60}]},
     options:{...CHART_DEFAULTS, plugins:{legend:{display:false}}, layout:BAR_LAYOUT, scales:{x:BAR_X_SCALE, y:yScaleFx(symbol)}}
   });
 
@@ -5388,7 +5392,7 @@ function buildComparacionChartsTaxFx(regime, schedules){
 
   destroyChart(`c-${regime}-comp-cuota`);
   const elC = document.getElementById(`c-${regime}-comp-cuota`);
-  setChartTitle(`c-${regime}-comp-cuota`, `Cuota de servicio con impuestos por ${getPeriodNounForRegime(regime)} (sin la última)`);
+  setChartTitle(`c-${regime}-comp-cuota`, `Cuota de servicio no pura por ${getPeriodNounForRegime(regime)} (sin la última)`);
   state.charts[`c-${regime}-comp-cuota`] = new Chart(elC.getContext('2d'), {
     type:'line',
     data:{labels:periodos.slice(0, -1), datasets:SYSTEMS.map(s=>({
@@ -5561,8 +5565,8 @@ function renderCFTPesos(ns, regime, variants){
         <div class="sub">Capital convertido con la cotización de inicio · cuotas con la cotización propia de cada una</div>
         <div class="row"><span>Cotización de inicio (TCN)</span><span>${money(tcnInicial)}</span></div>
         <div class="row"><span>Préstamo neto en pesos</span><span>${money(netCapitalPesos)}</span></div>
-        <div class="row"><span>Total pagado en pesos</span><span>${money(totalPesos)}</span></div>
-        <div class="row"><span>CFT anual (pesos)</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Total de cuotas de servicio no puras, en pesos, a su valor histórico</span><span>${money(totalPesos)}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual, en pesos</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel} (pesos)</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -5683,61 +5687,30 @@ function renderSummaryCardsSeguroFx(regime, schedules, schedulesSinSeguro, commi
     const totImpuesto = rows.reduce((a,r)=>a+r.impuesto,0);
     const totSeguro = rows.reduce((a,r)=>a+r.seguro,0);
     const totTodo = rows.reduce((a,r)=>a+r.cuotaConTodo,0);
-    /* El préstamo neto "sin seguro" se calcula sobre el cuadro virtual (capital original, sin la
-       prima financiada); el "con seguro" sobre el cuadro real (capital + prima, si corresponde).
-       Con esta separación, las 3 modalidades (fija, pct, única) quedan resueltas con la misma
-       lógica — antes, con prima única, los dos CFT terminaban comparando el mismo cuadro. */
-    const capitalEfectivo = first.saldoInicial;
     const capitalOriginal = rowsSin[0].saldoInicial;
-    const netCapital = Math.max(0, capitalEfectivo - commissionAmount);
-    const netCapitalSinSeguro = Math.max(0, capitalOriginal - commissionAmount);
+    /* La prima única financiada aumenta la deuda y las cuotas, pero no el dinero que recibe el
+       prestatario: el CFT con y sin seguro parte del mismo préstamo neto. */
+    const netCapital = Math.max(0, capitalOriginal - commissionAmount);
+    const netCapitalSinSeguro = netCapital;
     const cftPeriodoSinSeguro = computeCFT(netCapitalSinSeguro, rowsSin.map(r=>r.cuotaConImpuesto));
     const cftAnualSinSeguro = isFinite(cftPeriodoSinSeguro) ? Math.pow(1 + cftPeriodoSinSeguro, frecuencia) - 1 : NaN;
     const cftPeriodo = computeCFT(netCapital, rows.map(r=>r.cuotaConTodo));
     const cftAnual = isFinite(cftPeriodo) ? Math.pow(1 + cftPeriodo, frecuencia) - 1 : NaN;
 
-    /* Bloque tutor: solo tiene sentido con prima única y comisión > 0 — es el único caso donde
-       el CFT sin seguro puede dar distinto (y hasta más alto) que el CFT con seguro por una razón
-       no obvia (la comisión, fija, pesa proporcionalmente distinto según la base de cada cuadro). */
-    let tutorHtml = '';
-    if(esPrimaUnica && commissionAmount > 0 && capitalEfectivo > 0 && capitalOriginal > 0){
-      const pctSobreConSeguro = commissionAmount / capitalEfectivo * 100;
-      const pctSobreSinSeguro = commissionAmount / capitalOriginal * 100;
-      const cftMasAlto = (isFinite(cftAnualSinSeguro) && isFinite(cftAnual) && cftAnualSinSeguro > cftAnual) ? 'sin seguro' : 'con seguro';
-      tutorHtml = `
-        <details class="cft-tutor" onclick="event.stopPropagation()">
-          <summary>¿Por qué puede dar distinto el CFT sin seguro?</summary>
-          <div class="tutor-body">
-            Con comisión $0, este CFT sin seguro y el CFT con seguro darían <b>exactamente iguales</b> — financiar la prima
-            solo escala todas las cuotas por el mismo factor, sin cambiar la tasa del préstamo. La diferencia que ves acá
-            viene pura y exclusivamente de la comisión (<b>${fmt(commissionAmount)}</b>), que es un monto <b>fijo</b> y no
-            proporcional al capital:
-            <ul>
-              <li>Sobre la base con seguro (<b>${fmt(capitalEfectivo)}</b>), la comisión representa el <b>${pct(pctSobreConSeguro)}</b> de esa base.</li>
-              <li>Sobre la base sin seguro (<b>${fmt(capitalOriginal)}</b>), representa el <b>${pct(pctSobreSinSeguro)}</b>.</li>
-            </ul>
-            Como la comisión pesa proporcionalmente distinto según la base, el CFT ${cftMasAlto} queda más alto en este caso
-            — no porque el seguro encarezca o abarate el préstamo en sí, sino porque diluye (o concentra) el peso relativo
-            de la comisión.
-          </div>
-        </details>`;
-    }
-
     html += `
       <div class="card" style="--card-color:${COLORS[sys]}">
         <h3>${SYSTEM_LABELS[sys]}</h3>
         <div class="sub">${SYSTEM_DESC[sys].replace('servicio constante','servicio pura constante')} · con impuesto, comisión y seguro</div>
-        <div class="row"><span>Cuota de servicio con impuestos y seguro del primer ${noun}</span><span>${fmt(first.cuotaConTodo)}</span></div>
-        <div class="row"><span>Cuota de servicio con impuestos y seguro del último ${noun}</span><span>${fmt(last.cuotaConTodo)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del primer ${noun}</span><span>${fmt(first.cuotaConTodo)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del último ${noun}</span><span>${fmt(last.cuotaConTodo)}</span></div>
         <div class="row"><span>Total de impuesto pagado</span><span>${fmt(totImpuesto)}</span></div>
-        <div class="row"><span>Total de seguro pagado</span><span>${fmt(totSeguro)}</span></div>
+        <div class="row"><span>${esPrimaUnica ? 'Prima única del seguro, financiada (incluida en la amortización)' : 'Total de seguro pagado, a su valor histórico'}</span><span>${fmt(esPrimaUnica ? seguroCfg.montoUnica : totSeguro)}</span></div>
         <div class="row"><span>Comisión / gastos administrativos</span><span>${fmt(commissionAmount)}</span></div>
         <div class="row"><span>Préstamo neto recibido por el Prestatario</span><span>${fmt(netCapital)}</span></div>
-        <div class="row"><span>Total pagado (todo incluido)</span><span>${fmt(totTodo)}</span></div>
-        <div class="row"><span>CFT anual (sin seguro)</span><span>${isFinite(cftAnualSinSeguro) ? pct(cftAnualSinSeguro*100) : '—'}</span></div>
+        <div class="row"><span>Total de cuotas de servicio no puras, a su valor histórico</span><span>${fmt(totTodo)}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual, sin seguro</span><span>${isFinite(cftAnualSinSeguro) ? pct(cftAnualSinSeguro*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel} (sin seguro)</span><span>${isFinite(cftPeriodoSinSeguro) ? pct(cftPeriodoSinSeguro*100) : '—'}</span></div>
-        ${tutorHtml}
-        <div class="row"><span>CFT anual (con seguro)</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual, con seguro</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel} (con seguro)</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -5772,12 +5745,10 @@ function recalcFixedHipotecario(){
   const tieneComision = val('in-fixedhipotecario-tiene-comision') === 'Sí';
   const commissionAmount = tieneComision ? computeComisionAmount('in-fixedhipotecario', capital) : 0;
   const seguroCfg = getSeguroConfig('in-fixedhipotecario');
-  const capitalEfectivo = computeCapitalConSeguro(capital, seguroCfg);
-
   const errBoxSeguro = document.getElementById('seguro-result-fixedhipotecario');
   if(errBoxSeguro){
     if(seguroCfg.tiene && seguroCfg.modalidad === 'unica'){
-      errBoxSeguro.innerHTML = `Capital financiado (préstamo + prima única): <b>${nf.format(computeCapitalConSeguro(capital, seguroCfg))} ${getMonedaLabel('in-fixedhipotecario')}</b>`;
+      errBoxSeguro.innerHTML = `Deuda inicial (préstamo + prima única financiada): <b>${nf.format(computeCapitalConSeguro(capital, seguroCfg))} ${getMonedaLabel('in-fixedhipotecario')}</b>`;
     } else {
       errBoxSeguro.innerHTML = '';
     }
@@ -5801,8 +5772,8 @@ function recalcFixedHipotecario(){
   for(const sys of SYSTEMS) if(state.chartsBuilt.has(`fixedhipotecario-${sys}`)) buildTaxChartsFx(`fixedhipotecario-${sys}`, schedules[sys]);
   if(state.chartsBuilt.has('fixedhipotecario-comp')) buildComparacionChartsTaxFx('fixedhipotecario', schedules);
 
-  const netCapitalConSeguro = Math.max(0, capitalEfectivo - commissionAmount);
   const netCapitalSinSeguroVal = Math.max(0, capital - commissionAmount);
+  const netCapitalConSeguro = netCapitalSinSeguroVal; // la prima única financiada no es dinero que recibe el prestatario
   state.data.fixedHipotecarioNetCapitalConSeguro = netCapitalConSeguro;
   state.data.fixedHipotecarioNetCapitalSinSeguro = netCapitalSinSeguroVal;
   state.data.fixedHipotecarioTieneSeguro = seguroCfg.tiene;
@@ -5949,13 +5920,13 @@ function renderSummaryCardsTaxFeeFx(regime, schedules, commissionAmount){
       <div class="card" style="--card-color:${COLORS[sys]}">
         <h3>${SYSTEM_LABELS[sys]}</h3>
         <div class="sub">${SYSTEM_DESC[sys].replace('servicio constante','servicio pura constante')} · con impuesto y comisión</div>
-        <div class="row"><span>Cuota de servicio con impuestos del primer ${noun}</span><span>${fmt(first.cuotaConImpuesto)}</span></div>
-        <div class="row"><span>Cuota de servicio con impuestos del último ${noun}</span><span>${fmt(last.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del primer ${noun}</span><span>${fmt(first.cuotaConImpuesto)}</span></div>
+        <div class="row"><span>Cuota de servicio no pura del último ${noun}</span><span>${fmt(last.cuotaConImpuesto)}</span></div>
         <div class="row"><span>Total de impuesto pagado</span><span>${fmt(totImpuesto)}</span></div>
         <div class="row"><span>Comisión / gastos administrativos</span><span>${fmt(commissionAmount)}</span></div>
         <div class="row"><span>Préstamo neto recibido por el Prestatario</span><span>${fmt(netCapital)}</span></div>
-        <div class="row"><span>Total pagado (con impuestos)</span><span>${fmt(totConImpuestos)}</span></div>
-        <div class="row"><span>CFT anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
+        <div class="row"><span>Total de cuotas de servicio no puras, a su valor histórico</span><span>${fmt(totConImpuestos)}</span></div>
+        <div class="row"><span>Costo Financiero Total (CFT) anual</span><span>${isFinite(cftAnual) ? pct(cftAnual*100) : '—'}</span></div>
         <div class="row"><span>CFT ${frecLabel}</span><span>${isFinite(cftPeriodo) ? pct(cftPeriodo*100) : '—'}</span></div>
       </div>`;
   }
@@ -5963,20 +5934,22 @@ function renderSummaryCardsTaxFeeFx(regime, schedules, commissionAmount){
 }
 
 function renderComparacionTableTaxFx(regime, schedules){
-  setComparacionHeaders(regime, 'Cuota de servicio con impuestos');
+  setComparacionHeaders(regime, 'Cuota de servicio no pura');
   const tbody = document.getElementById(`tbody-${regime}-comparacion`);
   const fmt = makeMoneyFx('in-' + regime);
+  const seguroCfg = regime === 'fixedhipotecario' ? getSeguroConfig('in-fixedhipotecario') : null;
   let html = '';
   for(const sys of SYSTEMS){
     const rows = schedules[sys];
     const first = rows[0], last = rows[rows.length-1];
     const totImpuesto = rows.reduce((a,r)=>a+r.impuesto,0);
     const totAmort = rows.reduce((a,r)=>a+r.amort,0);
-    const totConImpuestos = rows.reduce((a,r)=>a+r.cuotaConImpuesto,0);
+    const totNoPura = rows.reduce((a,r)=>a+cuotaNoPura(r),0);
+    const totSeguro = !seguroCfg ? 0 : (seguroCfg.tiene && seguroCfg.modalidad === 'unica' ? seguroCfg.montoUnica : rows.reduce((a,r)=>a+r.seguro,0));
     html += `<tr>
       <td class="sys-name"><span class="dot" style="background:${COLORS[sys]}"></span>${SYSTEM_LABELS[sys]}</td>
-      <td>${fmt(first.cuotaConImpuesto)}</td><td>${fmt(last.cuotaConImpuesto)}</td>
-      <td>${fmt(totImpuesto)}</td><td>${fmt(totAmort)}</td><td>${fmt(totConImpuestos)}</td>
+      <td>${fmt(cuotaNoPura(first))}</td><td>${fmt(cuotaNoPura(last))}</td>
+      <td>${fmt(totImpuesto)}</td>${seguroCfg ? `<td>${fmt(totSeguro)}</td>` : ''}<td>${fmt(totAmort)}</td><td>${fmt(totNoPura)}</td>
     </tr>`;
   }
   tbody.innerHTML = html;
@@ -6016,7 +5989,7 @@ function buildTaxChartsFx(ns, rows){
       type:'bar',
       data:{ labels, datasets:[
         {type:'bar', label:'Cuota de servicio pura', data:rows.map(r=>r.cuota), backgroundColor:COLORS.servicio, barThickness:12},
-        {type:'bar', label:'Cuota de servicio con impuestos', data:rows.map(r=>r.cuotaConImpuesto), backgroundColor:COLORS.totalImp, barThickness:12}
+        {type:'bar', label:'Cuota de servicio no pura', data:rows.map(r=>cuotaNoPura(r)), backgroundColor:COLORS.totalImp, barThickness:12}
       ]},
       options:{...CHART_DEFAULTS, plugins:{legend:{labels:{color:'#7C8A93', font:{family:"'Georgia',serif", size:11}}}}, layout:BAR_LAYOUT, scales:{x:BAR_X_SCALE, y:yScaleFx(symbol)}}
     });
@@ -6030,6 +6003,7 @@ function buildTaxChartsFx(ns, rows){
       data:{ labels, datasets:[
         {type:'bar', label:'Interés', data:rows.map(r=>r.interes), backgroundColor:COLORS.interes, stack:'s', barThickness:14},
         {type:'bar', label:'Impuesto', data:rows.map(r=>r.impuesto), backgroundColor:COLORS.impuesto, stack:'s', barThickness:14},
+        ...(rows.some(r => r.seguro > 0) ? [{type:'bar', label:'Seguro', data:rows.map(r=>r.seguro), backgroundColor:COLORS.seguro, stack:'s', barThickness:14}] : []),
         {type:'bar', label:'Amortización', data:rows.map(r=>r.amort), backgroundColor:COLORS.amort, stack:'s', barThickness:14}
       ]},
       options:{
@@ -6049,7 +6023,7 @@ function buildComparacionChartsTaxFx(regime, schedules){
   const labels = ['Francés','Alemán','Americano'];
   const symbol = getMonedaSymbol('in-' + regime);
   const totImp = SYSTEMS.map(s => schedules[s].reduce((a,r)=>a+r.impuesto,0));
-  const totPag = SYSTEMS.map(s => schedules[s].reduce((a,r)=>a+r.cuotaConImpuesto,0));
+  const totPag = SYSTEMS.map(s => schedules[s].reduce((a,r)=>a+cuotaNoPura(r),0));
   const colors = SYSTEMS.map(s => COLORS[s]);
 
   destroyChart(`c-${regime}-comp-totales`);
@@ -6064,7 +6038,7 @@ function buildComparacionChartsTaxFx(regime, schedules){
   const elP = document.getElementById(`c-${regime}-comp-totpag`);
   state.charts[`c-${regime}-comp-totpag`] = new Chart(elP.getContext('2d'), {
     type:'bar',
-    data:{labels, datasets:[{label:'Total pagado con impuestos', data:totPag, backgroundColor:colors, borderRadius:3, barThickness:60}]},
+    data:{labels, datasets:[{label:'Total de cuotas de servicio no puras', data:totPag, backgroundColor:colors, borderRadius:3, barThickness:60}]},
     options:{...CHART_DEFAULTS, plugins:{legend:{display:false}}, layout:BAR_LAYOUT, scales:{x:BAR_X_SCALE, y:yScaleFx(symbol)}}
   });
 
@@ -6073,11 +6047,11 @@ function buildComparacionChartsTaxFx(regime, schedules){
 
   destroyChart(`c-${regime}-comp-cuota`);
   const elC = document.getElementById(`c-${regime}-comp-cuota`);
-  setChartTitle(`c-${regime}-comp-cuota`, `Cuota de servicio con impuestos por ${getPeriodNounForRegime(regime)} (sin la última)`);
+  setChartTitle(`c-${regime}-comp-cuota`, `Cuota de servicio no pura por ${getPeriodNounForRegime(regime)} (sin la última)`);
   state.charts[`c-${regime}-comp-cuota`] = new Chart(elC.getContext('2d'), {
     type:'line',
     data:{labels:periodos.slice(0, -1), datasets:SYSTEMS.map(s=>({
-      label:SYSTEM_LABELS[s], data:schedules[s].slice(0, -1).map(r=>r.cuotaConImpuesto),
+      label:SYSTEM_LABELS[s], data:schedules[s].slice(0, -1).map(r=>cuotaNoPura(r)),
       borderColor:COLORS[s], backgroundColor:COLORS[s], borderDash:LINE_DASH[s],
       tension:0, pointRadius:2, pointHoverRadius:5, borderWidth:2
     }))},
@@ -6088,7 +6062,7 @@ function buildComparacionChartsTaxFx(regime, schedules){
   const elCU = document.getElementById(`c-${regime}-comp-cuota-ultima`);
   state.charts[`c-${regime}-comp-cuota-ultima`] = new Chart(elCU.getContext('2d'), {
     type:'bar',
-    data:{labels, datasets:[{label:'Última cuota', data:SYSTEMS.map(s=>schedules[s][schedules[s].length-1].cuotaConImpuesto), backgroundColor:colors, borderRadius:3, barThickness:36}]},
+    data:{labels, datasets:[{label:'Última cuota', data:SYSTEMS.map(s=>cuotaNoPura(schedules[s][schedules[s].length-1])), backgroundColor:colors, borderRadius:3, barThickness:36}]},
     options:{...CHART_DEFAULTS, plugins:{legend:{display:false}}, layout:BAR_LAYOUT, scales:{x:ULTIMA_X_SCALE, y:yScaleFx(symbol)}}
   });
 
@@ -6150,19 +6124,20 @@ function renderPesoSchedule(ns, rows){
   if(pesoTh) pesoTh.textContent = getPeriodNounForRegime(regime);
   let html = '';
   let shown = 0;
+  const conSeguro = regime === 'fixedhipotecario';
   if(st){
     for(let t = 1; t <= st.count; t++){
       const tcnEl = document.getElementById(`in-cotizacion-${ns}-${t}`);
       if(!tcnEl || tcnEl.value.trim() === '') break; // se muestran en orden, hasta la última cotización efectivamente cargada
       const tcn = parseArNumber(tcnEl.value);
       const r = rows[t-1];
-      html += `<tr><td>${t}</td><td>${money(tcn)}</td><td>${money(r.saldoInicial*tcn)}</td><td>${money(r.cuota*tcn)}</td><td>${money(r.cuotaConImpuesto*tcn)}</td><td>${money(r.interes*tcn)}</td><td>${money(r.impuesto*tcn)}</td><td>${money(r.amort*tcn)}</td><td>${money(r.saldoFinal*tcn)}</td></tr>`;
+      html += `<tr><td>${t}</td><td>${money(tcn)}</td><td>${money(r.saldoInicial*tcn)}</td><td>${money(r.cuota*tcn)}</td><td>${money(cuotaNoPura(r)*tcn)}</td><td>${money(r.interes*tcn)}</td><td>${money(r.impuesto*tcn)}</td>${conSeguro ? `<td>${money(r.seguro*tcn)}</td>` : ''}<td>${money(r.amort*tcn)}</td><td>${money(r.saldoFinal*tcn)}</td></tr>`;
       shown++;
     }
   }
   tbody.innerHTML = shown > 0
     ? html
-    : `<tr><td colspan="9" style="text-align:center; color:var(--text-faint); padding:22px 14px;">Cargá al menos una cotización para ver el cuadro de marcha en pesos.</td></tr>`;
+    : `<tr><td colspan="${conSeguro ? 10 : 9}" style="text-align:center; color:var(--text-faint); padding:22px 14px;">Cargá al menos una cotización para ver el cuadro de marcha en pesos.</td></tr>`;
   if(st) updateAddCotizacionButtonState(ns, rows.length);
 }
 
